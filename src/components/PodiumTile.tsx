@@ -156,7 +156,13 @@ export function PodiumTile({
   return (
     <button
       type="button"
-      className={veiled ? `${tileClassName(state)} tile--veiled` : tileClassName(state)}
+      className={[
+        tileClassName(state),
+        veiled ? 'tile--veiled' : '',
+        // The room's picks get a row of their own when they and the option
+        // will not share one (global.css, `.tile--crowd`).
+        arrivals.length > 0 ? 'tile--crowd' : '',
+      ].filter(Boolean).join(' ')}
       style={{ animationDelay: `${entranceDelayMs(order, led)}ms` }}
       disabled={disabled}
       aria-pressed={state === 'picked' || state === 'held'}

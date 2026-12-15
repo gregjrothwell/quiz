@@ -41,6 +41,7 @@ import {
   useCue,
   useSound,
 } from '../lib/sound';
+import { optionsAreWordy, promptClassName } from '../lib/textFit';
 import type { QuestionClock } from '../lib/useQuestionClock';
 import { useReducedMotion } from '../lib/useReducedMotion';
 import { BUZZ_CORRECT, BUZZ_WRONG, useBuzz } from '../lib/haptics';
@@ -856,7 +857,7 @@ export function QuestionScreen({
               {telling ? 'Tell us — there’s no right answer' : 'We asked the office…'}
             </p>
           ) : null}
-          <h1 key={question.id} className="prompt">
+          <h1 key={question.id} className={promptClassName(bonus ? BONUS_PROMPT : question.prompt)}>
             {bonus ? BONUS_PROMPT : question.prompt}
           </h1>
 
@@ -1087,7 +1088,7 @@ export function QuestionScreen({
               </p>
             ) : null}
 
-            <div className="podium">{tiles}</div>
+            <div className={optionsAreWordy(question.options) ? 'podium podium--wordy' : 'podium'}>{tiles}</div>
 
             </div>
           </div>
