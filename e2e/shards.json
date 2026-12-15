@@ -11,7 +11,8 @@
     "e2e/host-writes.spec.ts",
     "e2e/rig-probe.spec.ts",
     "e2e/quiz-wrapped.spec.ts",
-    "e2e/q1-trace.spec.ts"
+    "e2e/q1-trace.spec.ts",
+    "e2e/random-round.spec.ts"
   ],
   [
     "e2e/beat-the-chaser.spec.ts",

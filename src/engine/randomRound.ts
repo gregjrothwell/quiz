@@ -19,33 +19,86 @@ import {
 } from './state';
 
 /**
- * The packs the office plays. Fine Art, Classical and Flags are left out:
- * none of them had a round in the fortnight before 5 October 2026.
- * There is no Name the artist pack on this commit.
+ * What Random Round deals from, heaviest first (Greg, 15 December 2026).
  *
- * Sleeves left on 15 December 2026, with the pack itself (`RETIRED_PACK_IDS`):
- * a cover bears almost no relation to the album's title (Greg).
+ * Out: Sleeves (retired with the pack: a cover bears almost no relation to the
+ * album's title) and The Price Was Right (32% right inside Random Round, against
+ * 25% for a blind guess). In: Theme Tunes, Name the Artist, General Knowledge
+ * and Fine Art beside the four that played best. Higher or Lower was offered
+ * and left out. docs/decisions/random-round.md has the numbers.
+ *
+ * The order is the weight order, which is also who takes a short round's places
+ * and who wins a tie for an extra question.
  */
 export const RANDOM_SOURCES = [
   'screens',
-  'tunes',
   'catchphrase',
+  'tunes',
   'blanks',
-  'prices',
+  'themes',
+  'artists',
+  'general-knowledge',
+  'picture',
 ] as const;
 
 export type RandomSource = (typeof RANDOM_SOURCES)[number];
 
 /**
- * The sources a Random Round may end on. The Price Was Right is left out: the
- * last question carries the wager and the final, and a price is a lottery
- * there. Measured on the nine Random Rounds played 12–19 October 2026, all on
- * The Ladder: hard prices hit 6% (and a sleeve, then a source, 18%). Prices
- * still appear earlier in the round. Greg, 20 October 2026.
+ * How much of a round each source deals, after every source has had one
+ * question (Greg, 15 December 2026: "weighted"). 4 for the three that play best
+ * inside Random Round (On the box 82% right, Catchphrase 72%, Name that Tune 70%),
+ * 2 for Blankety Blank (69%), Theme Tunes (54% on its own) and Name the Artist
+ * (65% on its own, from one round), 1 for General Knowledge (46%) and Fine Art
+ * (49 questions, the thinnest). A judgement on those numbers, not a fit to them:
+ * 3/2/1 was tried first and dealt 2,2,2,2,2,2,2,1 in a round of 15, which is an
+ * even split in all but name. 4/2/1 deals 3,2,2,2,2,2,1,1.
+ */
+export const RANDOM_WEIGHTS: Readonly<Record<RandomSource, number>> = {
+  screens: 4,
+  catchphrase: 4,
+  tunes: 4,
+  blanks: 2,
+  themes: 2,
+  artists: 2,
+  'general-knowledge': 1,
+  picture: 1,
+};
+
+/**
+ * The longest a Theme Tunes clip may play inside Random Round. The pack itself
+ * runs at ten seconds because a sung theme sings the programme's name
+ * (`fixedDurationFor`); Random Round runs at the lobby's window, up to twenty.
+ * The title audit listened over fifteen (docs/decisions/tv-themes.md: 108 of
+ * 109 clean), so fifteen is as far as anything is known to be safe.
+ */
+export const THEME_CLIP_SECS = 15;
+
+/**
+ * The sources a Random Round may end on: the four that play best. The last
+ * question carries the wager and the final, so it is never a lottery. Greg,
+ * 20 October 2026, when a sleeve was last in seven of nine rounds; unchanged by
+ * the 15 December sources, none of which joins these four.
  */
 export const FINALE_SOURCES: readonly RandomSource[] = ['screens', 'tunes', 'catchphrase', 'blanks'];
 
 export type RandomPools = { [S in RandomSource]: readonly SealedQuestion[] };
+
+/**
+ * One value per source. Spelt out key by key, so adding a source to
+ * {@link RANDOM_SOURCES} fails the type check here until it is added below.
+ */
+export function perSource<T>(make: (source: RandomSource) => T): { [S in RandomSource]: T } {
+  return {
+    screens: make('screens'),
+    catchphrase: make('catchphrase'),
+    tunes: make('tunes'),
+    blanks: make('blanks'),
+    themes: make('themes'),
+    artists: make('artists'),
+    'general-knowledge': make('general-knowledge'),
+    picture: make('picture'),
+  };
+}
 
 export type RandomAsked = { [S in RandomSource]: ReadonlySet<string> };
 
@@ -67,29 +120,62 @@ export function questionPack(
 }
 
 /**
- * How many questions each source contributes, in {@link RANDOM_SOURCES} order.
+ * How many questions each source contributes, in the order of `weights`.
  *
- * As even as the length allows. The first sources take the remainder, so a
- * round of ten still includes every source and a round of fifteen gives the
- * first three one extra. The written list is shuffled afterwards; this order
- * is only who supplies the extra question.
+ * Every source once, while the round is long enough to give everybody one;
+ * the rest shared by weight, largest remainder first, ties to the earlier
+ * source. A round shorter than the number of sources goes to the first ones.
+ * Equal weights give the even split the deal always had: 15 over six sources
+ * is 3,3,3,2,2,2. The written list is shuffled afterwards.
  */
-export function quotasFor(count: number, sources: number): number[] {
-  if (sources <= 0 || count <= 0) return [];
-  const base = Math.floor(count / sources);
-  const extra = count % sources;
-  return Array.from({ length: sources }, (_, index) => base + (index < extra ? 1 : 0));
+export function quotasFor(count: number, weights: readonly number[]): number[] {
+  const sources = weights.length;
+  if (sources === 0 || count <= 0) return [];
+  if (count < sources) return weights.map((_, index) => (index < count ? 1 : 0));
+  const rest = count - sources;
+  const total = weights.reduce((sum, weight) => sum + weight, 0);
+  const exact = weights.map((weight) => (total > 0 ? (rest * weight) / total : 0));
+  const quotas = exact.map((share) => 1 + Math.floor(share));
+  let left = count - quotas.reduce((sum, quota) => sum + quota, 0);
+  const byRemainder = exact
+    .map((share, index) => ({ index, remainder: share - Math.floor(share) }))
+    .sort((a, b) => b.remainder - a.remainder || a.index - b.index);
+  for (const { index } of byRemainder) {
+    if (left <= 0) break;
+    quotas[index] = (quotas[index] ?? 0) + 1;
+    left -= 1;
+  }
+  return quotas;
 }
 
+/** Random Round's own shares: {@link quotasFor} over {@link RANDOM_WEIGHTS}. */
+export function randomQuotas(count: number): number[] {
+  return quotasFor(
+    count,
+    RANDOM_SOURCES.map((source) => RANDOM_WEIGHTS[source]),
+  );
+}
+
+/** The round lengths the lobby offers, for the supply number below. */
+const ROUND_LENGTHS = [10, 15, 20, 25] as const;
+
 /**
- * How many questions an even deal can take before the thinnest source runs out.
- * That source's depth times the number of sources: the lobby uses it the same way it uses a
- * real pack's count, so a level the scarcest source cannot fill is the one
- * that reads as thin.
+ * How many questions the deal can take before its scarcest source runs out, at
+ * the share each source is asked for: a source's depth over its share of the
+ * round, at whichever offered length asks the most of it, and the least of
+ * those. The lobby reads it as it reads a real pack's count, so a level the
+ * scarcest source cannot fill reads as thin.
  */
-function evenCapacity(amounts: readonly number[]): number {
-  if (amounts.length === 0) return 0;
-  return Math.min(...amounts) * amounts.length;
+function weightedCapacity(amounts: readonly number[]): number {
+  let capacity = Number.POSITIVE_INFINITY;
+  for (const length of ROUND_LENGTHS) {
+    const quotas = randomQuotas(length);
+    amounts.forEach((amount, index) => {
+      const quota = quotas[index] ?? 0;
+      if (quota > 0) capacity = Math.min(capacity, Math.floor((amount * length) / quota));
+    });
+  }
+  return Number.isFinite(capacity) ? capacity : 0;
 }
 
 /**
@@ -108,11 +194,11 @@ export function randomPackSummary(packs: readonly PackSummary[]): PackSummary | 
     id: 'random',
     title: PACK_META.random.title,
     blurb: PACK_META.random.blurb,
-    count: evenCapacity(sources.map((pack) => pack.count)),
+    count: weightedCapacity(sources.map((pack) => pack.count)),
     counts: {
-      easy: evenCapacity(sources.map((pack) => pack.counts.easy)),
-      medium: evenCapacity(sources.map((pack) => pack.counts.medium)),
-      hard: evenCapacity(sources.map((pack) => pack.counts.hard)),
+      easy: weightedCapacity(sources.map((pack) => pack.counts.easy)),
+      medium: weightedCapacity(sources.map((pack) => pack.counts.medium)),
+      hard: weightedCapacity(sources.map((pack) => pack.counts.hard)),
     },
   };
 }
@@ -168,6 +254,18 @@ function finaleSource(
 }
 
 /**
+ * A question as Random Round deals it: marked with its source, and a theme
+ * clip cut at {@link THEME_CLIP_SECS} whatever the room's window.
+ */
+function dealtFrom(source: RandomSource, question: QuizQuestion): QuizQuestion {
+  const dealt: QuizQuestion = { ...question, sourcePack: source };
+  if (source === 'themes') {
+    dealt.previewSeconds = Math.min(question.previewSeconds ?? THEME_CLIP_SECS, THEME_CLIP_SECS);
+  }
+  return dealt;
+}
+
+/**
  * Deals one mixed round.
  *
  * Each source is sampled with the same `buildQuizQuestions` a single pack
@@ -190,7 +288,7 @@ export function dealRandomRound(
   level: Level,
   rng: Rng,
 ): QuizQuestion[] {
-  const quotas = quotasFor(count, RANDOM_SOURCES.length);
+  const quotas = randomQuotas(count);
   const ending = finaleSource(pools, asked, quotas, level, rng);
   const dealt: QuizQuestion[] = [];
   let finale: QuizQuestion | undefined;
@@ -203,7 +301,7 @@ export function dealRandomRound(
       finale = dealFinale(pool, level, rng, asked[source]);
       if (finale) {
         const finaleId = finale.id;
-        finale = { ...finale, sourcePack: source };
+        finale = dealtFrom(source, finale);
         wanted -= 1;
         pool = pool.filter((question) => question.id !== finaleId);
       }
@@ -211,7 +309,7 @@ export function dealRandomRound(
     const selectionLevel: Level = level === 'ramp' ? 'mixed' : level;
     const questions = buildQuizQuestions(pool, wanted, selectionLevel, rng, asked[source]);
     for (const question of questions) {
-      dealt.push({ ...question, sourcePack: source });
+      dealt.push(dealtFrom(source, question));
     }
   }
 

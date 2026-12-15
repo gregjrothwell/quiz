@@ -1,5 +1,5 @@
 import { NO_HISTORY, type AskedHistory } from '../engine/askedHistory';
-import { dealRandomRound, RANDOM_SOURCES, type RandomSource } from '../engine/randomRound';
+import { dealRandomRound, perSource, RANDOM_SOURCES, type RandomSource } from '../engine/randomRound';
 import { buildQuizQuestions, ladderFallbackNotices, type Level, type QuizQuestion, type Rng } from '../engine/state';
 import { rateFor } from '../engine/chaser';
 import { dealSurveyRound } from '../engine/survey';
@@ -103,7 +103,7 @@ async function dealSurvey(ports: PackPorts, rng: Rng): Promise<Dealt> {
 }
 
 /**
- * Samples the six source packs and writes one list. Each source's history is
+ * Samples every source pack (`RANDOM_SOURCES`) and writes one list. Each source's history is
  * read and, when the read succeeded, written back — a `random` history would not
  * stop On the box serving the same still next round.
  */
@@ -129,20 +129,8 @@ async function dealRandom(
     return row;
   };
   const questions = dealRandomRound(
-    {
-      screens: take('screens').pool,
-      tunes: take('tunes').pool,
-      catchphrase: take('catchphrase').pool,
-      blanks: take('blanks').pool,
-      prices: take('prices').pool,
-    },
-    {
-      screens: take('screens').history.ids,
-      tunes: take('tunes').history.ids,
-      catchphrase: take('catchphrase').history.ids,
-      blanks: take('blanks').history.ids,
-      prices: take('prices').history.ids,
-    },
+    perSource((source) => take(source).pool),
+    perSource((source) => take(source).history.ids),
     count,
     level,
     rng,

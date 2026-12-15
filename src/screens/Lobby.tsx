@@ -316,8 +316,8 @@ export function Lobby({
       {muted ? (
         <div className="stack">
           <p className="muted hint">
-            Sound is off. Name that Tune and Classical are silent unless you turn it on,
-            and Sleeves plays a song from the album.
+            Sound is off. Name that Tune, Theme Tunes, Name the Artist and Classical are
+            silent unless you turn it on, and Random Round deals all three.
           </p>
           <div className="btn-row">
             <button type="button" className="btn" onClick={toggle}>

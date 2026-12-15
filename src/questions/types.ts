@@ -365,7 +365,7 @@ export const PACK_META: Record<PackId, { title: string; blurb: string }> = {
   },
   random: {
     title: 'Random Round',
-    blurb: 'A picture, a tune, a Catchphrase and a price, shuffled into one round.',
+    blurb: 'Film and TV, tunes and themes, Catchphrase, blanks, artists, a painting and a trivia question, in one round.',
   },
   tags: {
     title: 'The Price is Right',
