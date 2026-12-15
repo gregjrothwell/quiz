@@ -1,6 +1,6 @@
 # Handover — Vibe Quiz
 
-> **Owner: Greg Rothwell. Last updated: 27 November 2026. Budget: 150 lines.**
+> **Owner: Greg Rothwell. Last updated: 15 December 2026. Budget: 150 lines.**
 
 Real-time office quiz. Static site on GitHub Pages, Firebase for live rooms.
 Built to replace Polly in Teams.
@@ -17,7 +17,7 @@ Built to replace Polly in Teams.
 | If you're changing | Read |
 |---|---|
 | repeats and the question history; staking points on the last question; **the Share or Shaft final** (live with #60, 24 Sep); **finals on the seats** (live 21 Oct, #104) | [`repeats.md`](decisions/repeats.md) · [`wager.md`](decisions/wager.md) · [`share-or-shaft.md`](decisions/share-or-shaft.md) · [`final-tie-break.md`](decisions/final-tie-break.md) · [`finals-history.md`](decisions/finals-history.md) |
-| the vault, reveals, answer secrecy, **the answer window**, and **a reveal that stalls** | [`vault.md`](decisions/vault.md) · [`answer-window.md`](decisions/answer-window.md) · [`reveal-delays.md`](decisions/reveal-delays.md) |
+| the vault, reveals, answer secrecy, **the answer window**, and **a reveal that stalls**; **everyone locked in reveals at once** (15 Dec, not live — [`early-reveal.md`](decisions/early-reveal.md)) | [`vault.md`](decisions/vault.md) · [`answer-window.md`](decisions/answer-window.md) · [`reveal-delays.md`](decisions/reveal-delays.md) |
 | the season table, squads, `recordGame`, anything called `team`; the August board; squads **during** a round; **who you've beaten or lost to most** | [`season.md`](decisions/season.md) · [`season-shipped.md`](decisions/season-shipped.md) · [`live-squads.md`](decisions/live-squads.md) · [`rivals.md`](decisions/rivals.md) |
 | **the end of a round**, half-time, what the lobby remembers, How it ends; **why Geekend's option went** (PROJ-116) | [`round-end.md`](decisions/round-end.md) · **the lobby's one line, and what a device remembers** (PROJ-183, draft): [`house-round.md`](decisions/house-round.md) |
 | the opening titles, honours, rosettes | [`form-and-awards.md`](decisions/form-and-awards.md) |
@@ -27,7 +27,7 @@ Built to replace Polly in Teams.
 | scoring an answer that lands late; the review panel and the replay | [`late-answers.md`](decisions/late-answers.md) · [`review-replay.md`](decisions/review-replay.md) |
 | packs, harvesting, classification, **On the box / TMDB stills**; **Blankety Blank** and **The Price Was Right** (both blind); **Name the Artist** (259, seeded 12 Oct) | [`questions.md`](decisions/questions.md) · [`blankety-blank.md`](decisions/blankety-blank.md) · [`price-was-right.md`](decisions/price-was-right.md) · [`name-the-artist.md`](decisions/name-the-artist.md) · **Catchphrase drawing, the Mini:** [`catchphrase-batch-5.md`](decisions/catchphrase-batch-5.md) |
 | **a picture that does not turn up**, preloading, the box a still gets | [`decisions/picture-loading.md`](decisions/picture-loading.md) |
-| **an album cover that names its own album**, the sleeve audit; **a song from the album at half the clock** (live 29 Sep, #62) | [`decisions/sleeves-gate.md`](decisions/sleeves-gate.md) · [`sleeves-song.md`](decisions/sleeves-song.md) |
+| **Sleeves, retired 15 Dec** ([`random-round.md`](decisions/random-round.md#15-december-2026--sleeves-out-what-else-is-in-it-is-gregs-call)); **an album cover that names its own album**, the sleeve audit; **a song from the album at half the clock** (live 29 Sep, #62) | [`decisions/sleeves-gate.md`](decisions/sleeves-gate.md) · [`sleeves-song.md`](decisions/sleeves-song.md) |
 | voting on a question, retiring one; **first real data 14 Oct — 88 prompts cut off at a colon** | [`question-votes.md`](decisions/question-votes.md#the-first-real-data--14-october-2026) |
 | rules and App Check — Firestore and RTDB, then **auth**, then the debug token and why a deploy must not come off `master` | [`security.md`](decisions/security.md) · [`app-check-auth.md`](decisions/app-check-auth.md) · [`debug-token-leak.md`](decisions/debug-token-leak.md) |
 | **the vault oracle, `joinedAt`, the `at` stamp, presence names** | [`security-round-sept-2026.md`](decisions/security-round-sept-2026.md) |
@@ -37,11 +37,11 @@ Built to replace Polly in Teams.
 | what a question is worth, and why it is not a speed curve; **calling a Catchphrase** before the options (live 21 Oct, #104) | [`decisions/scoring.md`](decisions/scoring.md) · [`typed-answers.md`](decisions/typed-answers.md) |
 | the shareable result card, and how it gets to the player; **the What's new page** (live 22 Oct, #107; lobby link, New stickers, and the Beat the Chaser intro that opens question one after a few seconds — players see “Get ready — question one is coming up”, 23 Oct; live 23 Oct, #140) | [`decisions/final-card.md`](decisions/final-card.md) · [`updates-page.md`](decisions/updates-page.md) |
 | what to build next, what each idea costs, what was turned down; **the 22 Oct direction review** (security sweep, the Lab, five wow ideas); **the Slop Cannon and the error beacon** (live 26 Oct, #154) | [`slop-cannon.md`](decisions/slop-cannon.md) · [`direction-oct-2026.md`](decisions/direction-oct-2026.md) · [`what-to-build-next.md`](decisions/what-to-build-next.md) · [`picking-up.md`](decisions/picking-up.md) · [`ideas-review.md`](decisions/ideas-review.md) · [`scope.md`](decisions/scope.md) |
-| picture, music, jigsaw or steal rounds, **negative points**, why melody played badly; **a random round**; **Survey Says** (live 22 Oct, #131 — [`survey-says.md`](decisions/survey-says.md)); **Beat the Chaser**, **the Commentator**, **Quiz Wrapped** (live 22 Oct, #136 — [`beat-the-chaser.md`](decisions/beat-the-chaser.md), [`commentator.md`](decisions/commentator.md), [`quiz-wrapped.md`](decisions/quiz-wrapped.md)) | [`round-types.md`](decisions/round-types.md) · [`melody-round.md`](decisions/melody-round.md) · [`random-round.md`](decisions/random-round.md) |
+| picture, music, jigsaw or steal rounds, **negative points**, why melody played badly; **a random round** (five sources since 15 Dec; the rest is Greg's call); **Survey Says** (live 22 Oct, #131 — [`survey-says.md`](decisions/survey-says.md)); **Beat the Chaser**, **the Commentator**, **Quiz Wrapped** (live 22 Oct, #136 — [`beat-the-chaser.md`](decisions/beat-the-chaser.md), [`commentator.md`](decisions/commentator.md), [`quiz-wrapped.md`](decisions/quiz-wrapped.md)) | [`round-types.md`](decisions/round-types.md) · [`melody-round.md`](decisions/melody-round.md) · [`random-round.md`](decisions/random-round.md) |
 | **Name that Tune** clips that give it away; **the volume slider and the two autoplay gates**; **the lobby sound check**; **the Apple Music badge and Apple's terms**; **Name the Artist**; **Theme Tunes** (blind, 109 since 27 Nov) | [`tunes-round.md`](decisions/tunes-round.md) · [`tv-themes.md`](decisions/tv-themes.md) · [`tunes-title-gate.md`](decisions/tunes-title-gate.md) · [`audio-stack.md`](decisions/audio-stack.md) · [`sound-check.md`](decisions/sound-check.md) · [`known-limits.md`](decisions/known-limits.md) · [`name-the-artist.md`](decisions/name-the-artist.md) |
 | whether an answer can change and the spam exploit; `firstMs` and the snap guess | [`answer-spam.md`](decisions/answer-spam.md) · [`first-touch.md`](decisions/first-touch.md) |
 | what a finished round left behind, and reading it back | [`decisions/game-record.md`](decisions/game-record.md) |
-| upgrading `package.json`; the studio set and lighting cues; **the game-show moments** (reveal, podium, wipe — live 21 Oct, #100); **the question header's clock cell, the verdict in it, the entrance order** (PROJ-178) | [`dependencies.md`](decisions/dependencies.md) · [`lighting.md`](decisions/lighting.md) · [`game-show-moments.md`](decisions/game-show-moments.md) · [`question-screen.md`](decisions/question-screen.md) |
+| upgrading `package.json`; the studio set and lighting cues; **the game-show moments** (reveal, podium, wipe — live 21 Oct, #100); **long questions and long answers, and the picks on the reveal** (15 Dec, [`long-answers.md`](decisions/long-answers.md)); **the question header's clock cell, the verdict in it, the entrance order** (PROJ-178) | [`dependencies.md`](decisions/dependencies.md) · [`lighting.md`](decisions/lighting.md) · [`game-show-moments.md`](decisions/game-show-moments.md) · [`question-screen.md`](decisions/question-screen.md) |
 
 ## State as of 29 October 2026
 
@@ -133,7 +133,7 @@ importing `read-games` or `read-owed` breaks that, since each calls `main()` at 
 
 ## If you're picking this up cold
 
-**Release #218 is live (27 Nov)**, on Greg's "go live": PROJ-203 (Theme Tunes 109, Catchphrase 284) and PROJ-204 Done; its first rounds are the check (`read-games`). **Release #217 (26 Nov)**: PROJ-179, 182, 181 and 183 Done; **PROJ-180 stays open** until one office round
+**Not live: `feat/early-reveal-answer-layout-random-round` (15 Dec; PROJ-222, 223, 224)** — the early reveal (a rules change, `locks`), the long-answer layout, Sleeves retired; Random Round's make-up and the absent-seat question wait on Greg; after go-live `check-rules`, then `read-games`. **Release #218 is live (27 Nov)**, on Greg's "go live": PROJ-203 (Theme Tunes 109, Catchphrase 284) and PROJ-204 Done; its first rounds are the check (`read-games`). **Release #217 (26 Nov)**: PROJ-179, 182, 181 and 183 Done; **PROJ-180 stays open** until one office round
 is read with `read-traces`. After that round: `read-games` (182's gap against 11.5s), `read-traces`, `read-owed`. Next, not started: **PROJ-201**
 (W3's contract half, due since 14 Nov), **PROJ-202** (a more premium lock, gong and clock). Parked by Greg, do not start: PROJ-153, PROJ-76.
 Seen, no ticket: at 375px the volume slider sits over the clock cell. Pick-up: the 26 Nov entries of the clawd log.

@@ -18,6 +18,14 @@ export interface Update {
 
 export const UPDATES: readonly Update[] = [
   {
+    date: '2026-12-15',
+    lines: [
+      'Once everyone has locked in, the answer comes straight up. No more watching the clock run down when the whole room is in. If anyone is still deciding, the clock runs as before.',
+      'Long questions and long answers fit the screen. A wordy question sets itself smaller, everyone’s picks sit under an answer instead of squashing it, and picture rounds keep all four answers beside the picture without scrolling.',
+      'Sleeves has gone, from the lobby and from Random Round. An album cover rarely gives away its title, so it was mostly a guess.',
+    ],
+  },
+  {
     date: '2026-11-27',
     lines: [
       'More Theme Tunes and more Catchphrase. Theme Tunes now has 109 themes, up from 65, and Catchphrase has 284 puzzles, up from 233.',
