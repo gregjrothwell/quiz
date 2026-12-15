@@ -24,6 +24,10 @@ down breaks every relative link in it**: fourteen were, repaired 21 September.
 *Six paragraphs of split history condensed to this on 21 September — process
 notes, not chronology; every entry they described is still listed below by date.*
 
+## 2026-12-15 — Live: #226 (gh-pages `bcde384`): Vite 8.4.4, on its own (PROJ-221)
+
+Greg asked whether to wait for phase 1's rules work; recommended not, since master's lockfile reinstalled the vulnerable Vite in every fresh checkout and a bundler change beside the riskiest rules change gives two suspects. On his yes: merged `d57ef83` 18:51:37Z, rules republished unchanged, Pages 19:03:13Z; live `index-CBzWr_Ng`, 11/11 JS/CSS and `index.html` byte-identical; `rank-harness` green. Headless Chrome is refused by App Check on the live site (403 at the token exchange), so no browser seat; a visible window with the automation flag off was rightly refused as getting round bot detection. Same answer: the room lock defaults off (D39).
+
 ## 2026-12-15 — Two editions: the office keeps its stack (D36–D38)
 
 Greg asked whether to keep the current stack for private games, and chose two editions of one codebase. The office keeps `quiz-d686e`, `gregjrothwell.github.io/quiz/` (served from a new public `gregjrothwell.github.io` repo once this one is private) and the licensed rounds, and gets each release a day before the public. The public edition is the same commit on a new Firebase project. This supersedes the office's move and handover (D35) and the licensed-round cut for the office; W5 becomes six-monthly; Apple's risk is now permanent for the office edition. [`public-launch.md`](decisions/public-launch.md#two-editions--greg-15-december-2026-evening).
@@ -108,16 +112,10 @@ Alfred's brief, on Jira only (his notes never reached the Mac). Verify split so 
 
 Greg: "go live". One PR, three commits: the review's fixes (NEW sticker cascade, `color-scheme`, hover gated, focus ring, text floor, Start's hint), then the follow-ups (the "New leader" stamp wraps on phones; drawCard's `INK_DIM` and the select chevron caught up with the AA raise; **a `--ink: var(--ink)` cycle the first commit's token sweep had made**, caught by the drawCard colour test), then the scale (52 font-size declarations → 28, four breakpoints, 119 `rgb()` → `var()`/`color-mix()`, explicit Chakra Petch 600, dashed disabled buttons). Measured by snapshotting all 6,062 gallery elements before and after at 375 and 1280px — the snapshot caught the wordmark −15%, eyebrows +13%, the laptop question +10% and the podium numbers +15% before commit, all restored. Auto-merge on the `master: require CI` ruleset; merged `053af7e` 15:34Z; push run started itself; rules republished unchanged; Pages built 15:36:53Z, no hang. Live `index-0q-ot5PS.js`, 16/16 byte-identical; `check-rules` 164/0. PROJ-83 moved to Done by hand. Not seen in a live room.
 
-## 2026-10-29 — Live: release #179 (gh-pages `1598b08`): lock it in, and five more
+## 2026-10-02 to 2026-10-29 — archived, one line each
 
-Greg: "go live". `release-2026-10-29`, one merge commit each: #173 (PROJ-77 stale-chunk reload; prune-rooms exits, PROJ-79), #174 (PROJ-80 rivals caption: a lead of 2+, up to three names, Greg), #175 (PROJ-74 test rounds off the board), #177 (`read-owed` folds), #176 (PROJ-78 answers timed at the press: the 0ms was the 100ms tick), #178 (**lock it in**: a pick is local, Enter or a second tap locks it, final; unlocked auto-locks at 2s left, ranked last — [`lock-in.md`](decisions/lock-in.md)). On the branch: both What's new lines, and Enter in `test-run.spec.ts`. PR CI green; merged `726443a` 19:22Z; push run started itself; rules republished unchanged; Pages built 19:24:51Z, no hang. Live `index-DusPPoDJ.js`, 15/15 assets byte-identical; `check-rules` 164/0. CI's Jira job has no token, so the five tickets were moved by hand. Owed: the office's first locked round (`read-games`), and a phone.
-
-## 2026-10-29 — The beacon's first real catch: a tab open across a deploy (PROJ-77)
-
-`read-errors --since 4d`: 3KVN, 28 Oct 14:30, five minutes after #168 went live — one Windows tab still on `index-CtEv5OcI` failed 6× on `drawCard-BsAE5-Jk.js` and once on `Season-…js`, because `gh-pages -d dist` deletes the old chunks. Fix on `proj-77-stale-chunk-reload`: reload once on `vite:preloadError`, guarded for 30s in session storage so a chunk that is really gone cannot loop (`src/lib/staleChunk.ts`). Proved on a built `dist/` with Preview's chunk removed: one automatic reload, then none. Keeping old chunks on gh-pages was turned down: a deploy would then never remove anything. Same read: Higher or Lower 81%, the Double played, Cass's write 0.1–0.2s four days running — HANDOVER item 12 closed (Greg).
-
-## 2026-10-02 to 2026-10-28 — archived, one line each
-
+- **2026-10-29** — [Live: release #179 (gh-pages `1598b08`): lock it in, and five more](recall/2026-10.md#2026-10-29--live-release-179-gh-pages-1598b08-lock-it-in-and-five-more)
+- **2026-10-29** — [The beacon's first real catch: a tab open across a deploy (PROJ-77)](recall/2026-10.md#2026-10-29--the-beacons-first-real-catch-a-tab-open-across-a-deploy-proj-77)
 - **2026-10-28** — [Rivals backfill written, test rounds left out](recall/2026-10.md#2026-10-28--rivals-backfill-written-test-rounds-left-out)
 - **2026-10-28** — [Release #168 live: Rivals, lobby vote on the RTDB, podium repeat, Jira auto-Done](recall/2026-10.md#2026-10-28--release-168-live-rivals-lobby-vote-on-the-rtdb-podium-repeat-jira-auto-done)
 - **2026-10-28** — [Rivals: a seat is not a game played](recall/2026-10.md#2026-10-28--rivals-a-seat-is-not-a-game-played)

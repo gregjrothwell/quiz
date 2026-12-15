@@ -4,7 +4,7 @@
 > **Status: PLAN, decided 15 December 2026.** Jira epic **PROJ-225**. Greg answered all 27 calls of the
 > production review (a private page: https://claude.ai/artifact/6EZucYiUqYa31ASkkgBeVd), then four on the site
 > move (https://claude.ai/artifact/2tpJst85YfS6VEow4rvwuF), then three on an office edition
-> (https://claude.ai/artifact/EQDRv3a189eyGaQZ8XGvaR). Decisions run D7–D38, after [`public-scale.md`](public-scale.md)'s D1–D6. **This file replaces W4 and the
+> (https://claude.ai/artifact/EQDRv3a189eyGaQZ8XGvaR). Decisions run D7–D39, after [`public-scale.md`](public-scale.md)'s D1–D6. **This file replaces W4 and the
 > "Additive, on a trigger" table there.** W1–W3 are history; **W5 (re-fetch every TMDB still) stays
 > due 1 March 2027** while On the box is live for the office.
 
@@ -94,6 +94,7 @@ The one-off fold scripts are in `.cache/production-review/` (gitignored), with t
 | D36 | The office after launch | **Two editions of one codebase.** The office keeps `quiz-d686e`, its address and the licensed rounds; the public edition is the same commit on a new Firebase project with clean rounds |
 | D37 | Where the office edition lives | A new public repo, `gregjrothwell.github.io`, with the office build in `quiz/`: the same site, so every player keeps their record |
 | D38 | Release order | Office first, public a day later, unless a fix is urgent |
+| D39 | Room lock | Off by default; the host can lock a room. Anyone can join a round already running, as today (`planJoin`) |
 
 ## What the decisions changed
 
@@ -163,7 +164,7 @@ Each ships on its own; sizes are estimates. About 25–37 sessions.
 
 | Phase | Ticket | What | Size |
 |---|---|---|---|
-| 1 · Plumbing | PROJ-226 | PROJ-221 (Vite CVE); PROJ-201; six-character codes; room lock; Beat the Chaser and The Double on the game record; questions as data, in this repo; Sentry, report-a-problem, uptime, weekly ops email, analytics. No Blaze | 6–9 |
+| 1 · Plumbing | PROJ-226 | PROJ-221 (Vite CVE, **live 15 Dec**, #226); PROJ-201; six-character codes; room lock; Beat the Chaser and The Double on the game record; questions as data, in this repo; Sentry, report-a-problem, uptime, weekly ops email, analytics. No Blaze | 6–9 |
 | 2 · Two editions, then groups | PROJ-227 | Name, domain and register check first; the public Firebase project (App Check, sign-in, CI's keyless trust); edition settings and two deploys; public edition on Cloudflare; office build to `gregjrothwell.github.io/quiz/`; the repo private; owner sign-in; groups, invite links, co-hosts; teams; rolling seasons; per-group history, board, votes; the office a group in its own project | 9–13 |
 | 3 · Public content | PROJ-228 | D7–D14 and D24 in the public edition's pack list; renames on the register check; first drawn film and TV round | 3–4, plus drawing |
 | 4 · Public shell | PROJ-229 | Landing page; five sharing points; privacy, terms, deletion, age line, name filter; phone pass; accessibility audit; office copy out | 4–6 |

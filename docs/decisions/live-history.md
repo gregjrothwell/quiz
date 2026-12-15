@@ -8,6 +8,12 @@ handover keeps the current live bundle and the checks still owed; the chain of
 bundles before it, and the release records that were sitting in its Outstanding
 list, are here. Links were relative to `docs/`, so `decisions/` is dropped from them.
 
+## `index-DKFI5LWZ`, live until 15 December 2026
+
+Verbatim from the handover when #226 replaced it; only the links changed.
+
+**Live is `index-DKFI5LWZ`** (#223, 15 Dec, merge `62159cc` 12:28:35Z, gh-pages `028309b`, Pages 12:32:25Z; `index.html` and 11/11 JS/CSS byte-identical; **rules published by CI**; `check-rules` **177/0**, the early reveal's allow and the boot live; `rank-harness` green; `sync-harness 10` 10/10): **the answer comes up once everyone has locked in**, and **the quizmaster boots a silent seat** (PROJ-222, rules: `locks`, `benched` — [`early-reveal.md`](early-reveal.md)); **long questions and answers fit** (PROJ-223, [`long-answers.md`](long-answers.md)); **Sleeves retired; Random Round deals eight weighted sources, no prices** (PROJ-224, [`random-round.md`](random-round.md)). Earlier: #218 `index-B3ms84tt` ([`live-history.md`](live-history.md)). **Owed, after the first office rounds:** `read-games` — how many reveals came early (the `reveal` gate column), and Random Round's hit rate by source for Theme Tunes, Name the Artist, General Knowledge and Fine Art; still from #218 and #217: `read-games --pack themes`, the gap against 11.5s, `read-traces` (PROJ-180), `read-owed`. **Not proven live:** an early reveal or a boot in a real office room (the check is the live rules plus the emulator's two-browser spec); the one press from a reveal into the next question; a phone. **CI's Jira token (PROJ-76)** is still missing, so tickets move by hand.
+
 ## `index-B3ms84tt`, live until 15 December 2026
 
 Verbatim from the handover when release #223 replaced it; only the links changed.
