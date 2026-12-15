@@ -694,6 +694,29 @@ service cloud.firestore {
             && room().questions[room().index].id == questionId;
         }
 
+        // The early reveal (15 Dec 2026, docs/decisions/early-reveal.md): the
+        // window has not passed, but every seated player has locked in on this
+        // opening of this question. `locks/{questionId}` holds one field per
+        // player, each the room's `openedAt` as it stood when they locked, and
+        // the rule on `locks` below only lets a player write their own, and only
+        // once their answer to this question has landed. So every value equal
+        // to this `openedAt`, and a key for every seat, is a whole room that has
+        // answered: nobody is left to learn the answer before they commit.
+        //
+        // A stamp from an earlier opening (the same question in an earlier
+        // round, or a question re-opened) is a different `openedAt` and fails
+        // `hasOnly`, so a stale field refuses rather than allows. A seat that
+        // never answers keeps the room on the clock, as before.
+        function everyoneLocked() {
+          let locks = /databases/$(database)/documents/rooms/$(code)/locks/$(questionId);
+          return room().phase == 'question'
+            && room().openedAt is timestamp
+            && room().players.size() > 0
+            && exists(locks)
+            && get(locks).data.keys().hasAll(room().players.keys())
+            && get(locks).data.values().toSet().hasOnly([room().openedAt]);
+        }
+
         // W3: only the host asks the vault, in a room that has one.
         function mayReveal() {
           return room().get('hostUid', null) == null
@@ -709,7 +732,7 @@ service cloud.firestore {
           && request.resource.data.keys().hasOnly(['answer'])
           && request.resource.data.answer is string
           && isTheQuestionInPlay()
-          && windowClosed()
+          && (windowClosed() || everyoneLocked())
           && request.resource.data.answer
                == get(/databases/$(database)/documents/vault/$(questionId)).data.a;
 
@@ -726,6 +749,65 @@ service cloud.firestore {
         // preflight can exercise this path on every run instead of once ever.
         // Since W3, in a room with a host, only the host.
         allow delete: if signedIn() && mayReveal();
+      }
+
+      // ── Who has locked in (15 Dec 2026) ───────────────────────────────────
+      //
+      // `rooms/{code}/locks/{questionId}`: `{ <uid>: <the room's openedAt> }`,
+      // one field per player, written by that player once their answer has
+      // landed. The reveal rule above reads it to open the vault before the
+      // clock when the whole room is in. docs/decisions/early-reveal.md.
+      //
+      // Nothing secret is in it: who has locked is what the lamps already show
+      // everybody. The host listens; nobody else needs to.
+      //
+      // A write may add or restamp only the writer's own field, only with the
+      // `openedAt` of the question in play, and only once the writer's answer
+      // document is for this question and arrived after it opened (`at`, the
+      // server's stamp, so it cannot be backdated). That last is what makes a
+      // lock mean an answer: without it a player could mark themselves in and
+      // open the vault for the room without committing.
+      match /locks/{questionId} {
+        function lockRoom() {
+          return get(/databases/$(database)/documents/rooms/$(code)).data;
+        }
+
+        function ownAnswer() {
+          return get(/databases/$(database)/documents/rooms/$(code)/answers/$(request.auth.uid)).data;
+        }
+
+        function onlyMine() {
+          return resource == null
+            ? request.resource.data.keys().hasOnly([request.auth.uid])
+            : request.resource.data.diff(resource.data).affectedKeys().hasOnly([request.auth.uid]);
+        }
+
+        function answeredThisOpening() {
+          return exists(/databases/$(database)/documents/rooms/$(code)/answers/$(request.auth.uid))
+            && ownAnswer().questionIndex == lockRoom().index
+            && ownAnswer().get('at', null) is timestamp
+            && ownAnswer().at > lockRoom().openedAt;
+        }
+
+        allow read: if signedIn();
+
+        allow create, update: if signedIn()
+          && exists(/databases/$(database)/documents/rooms/$(code))
+          && lockRoom().phase == 'question'
+          && lockRoom().openedAt is timestamp
+          && lockRoom().questions.size() > lockRoom().index
+          && lockRoom().questions[lockRoom().index].id == questionId
+          && onlyMine()
+          && request.resource.data[request.auth.uid] == lockRoom().openedAt
+          && answeredThisOpening();
+
+        // The host may clear it, and anybody in a room made before W3, as with
+        // a reveal: deleting it only ever puts the room back on the clock.
+        // `check-rules` does, so one run's stamp cannot refuse the next run's
+        // early reveal. `prune-rooms` removes the rest with their room.
+        allow delete: if signedIn()
+          && exists(/databases/$(database)/documents/rooms/$(code))
+          && (lockRoom().get('hostUid', null) == null || lockRoom().hostUid == request.auth.uid);
       }
 
       // ── The host's heartbeat (W3) ─────────────────────────────────────────

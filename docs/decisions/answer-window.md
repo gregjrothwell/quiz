@@ -1,11 +1,14 @@
 # The configurable answer window
 
-> **Owner: Greg Rothwell. Last updated: 21 September 2026. Budget: 250 lines.**
+> **Owner: Greg Rothwell. Last updated: 15 December 2026. Budget: 250 lines.**
 
 Moved verbatim out of `docs/HANDOVER.md` on 20 August 2026, when that file reached
 2,422 lines. The text is unchanged; only where it lives is.
 
 ## The configurable answer window
+
+**15 Dec 2026:** a question now also ends when every seat has locked in; the window is the most it
+runs, not what it always runs ([`early-reveal.md`](early-reveal.md)).
 
 **Shipped.** The quizmaster picks 10, 15 or 20 seconds in the lobby, and it is
 fixed for the round. It earns its place more than a settings toggle usually

@@ -37,11 +37,12 @@ import { resolveHost } from '../src/engine/host';
 import type { Action } from '../src/engine/reducer';
 import { hasCommitted, openedPick, sealedPickDocFrom, type SealedPickDoc } from '../src/engine/sealedPick';
 import type { StandoffPick } from '../src/engine/standoff';
-import { questionDurationMs, type RoomState } from '../src/engine/state';
+import { currentQuestion, questionDurationMs, type RoomState } from '../src/engine/state';
 import {
   FRESH_MEMORY,
   began,
   dueNow,
+  everyoneLockedIn,
   failed,
   questionKey,
   reapDue,
@@ -54,7 +55,8 @@ import { logged, type GameLog } from '../src/host/gameLog';
 import { foldActions, perform, removePlayers } from '../src/host/moves';
 import type { HostPorts } from '../src/host/ports';
 import { keepGameRecord } from '../src/lib/gameRecords';
-import { answerDocFrom, liveAnswersFromRoom, toRoomState, toUpdate } from '../src/lib/roomDoc';
+import { lockStampsFrom } from '../src/lib/locks';
+import { answerDocFrom, liveAnswersFromRoom, openedAtMillis, toRoomState, toUpdate } from '../src/lib/roomDoc';
 import { resolveAnswer } from '../src/lib/vault';
 
 export interface NodeHostOptions {
@@ -100,6 +102,8 @@ export function startNodeHost({ db, lite, code, uid, rtdb, only, log = () => und
   let persisted: DocumentData | null = null;
   let answers: Record<string, AnswerDoc> = {};
   let answersReady = false;
+  // Who has locked in, per question id, as the server last said (the early reveal).
+  let locks: Record<string, Record<string, number>> = {};
   let picks: Record<string, SealedPickDoc> = {};
   let opened: { from: Record<string, SealedPickDoc>; picks: Record<string, StandoffPick | null> } | null = null;
   let memory: HostMemory = FRESH_MEMORY;
@@ -152,6 +156,15 @@ export function startNodeHost({ db, lite, code, uid, rtdb, only, log = () => und
       isHost: resolveHost(current) === uid,
       answersReady,
       clockExpired: asking && seen.key === key && now >= seen.at + durationMs,
+      everyoneLocked:
+        asking
+        && answersReady
+        && everyoneLockedIn(
+          current.players,
+          current.answers,
+          locks[currentQuestion(current)?.id ?? ''] ?? {},
+          openedAtMillis(persisted ?? undefined),
+        ),
       // This process does not watch lamps, so it cannot see an answer in flight.
       // The browser host does (`answerStillInFlight` in App.tsx) and waits.
       answerInFlight: false,
@@ -259,6 +272,18 @@ export function startNodeHost({ db, lite, code, uid, rtdb, only, log = () => und
       }
       answers = next;
       if (!snapshot.metadata.fromCache) answersReady = true;
+      evaluate();
+    }),
+  );
+
+  // The early reveal's locks, as `useRoom` hears them; a cached read could be
+  // ahead of the server, and the vault's rule reads the server's.
+  stops.push(
+    onSnapshot(collection(db, 'rooms', code, 'locks'), { includeMetadataChanges: true }, (snapshot) => {
+      if (snapshot.metadata.fromCache || snapshot.metadata.hasPendingWrites) return;
+      const next: Record<string, Record<string, number>> = {};
+      for (const document of snapshot.docs) next[document.id] = lockStampsFrom(document.data());
+      locks = next;
       evaluate();
     }),
   );

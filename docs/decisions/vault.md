@@ -1,6 +1,6 @@
 # The answer vault
 
-> **Owner: Greg Rothwell. Last updated: 22 October 2026. Budget: 250 lines.**
+> **Owner: Greg Rothwell. Last updated: 15 December 2026. Budget: 250 lines.**
 
 Moved verbatim out of `docs/HANDOVER.md` on 20 August 2026, when that file reached
 2,422 lines. The text is unchanged; only where it lives is.
@@ -139,6 +139,10 @@ is a `Promise.any`. Why is in [`reveal-stop-at-hit.md`](reveal-stop-at-hit.md).
 | **Money** | Nothing. Two rule `get()`s per reveal (both hit the same cached room read), about 40 extra reads and 60 extra writes per game, against 50k reads and 20k writes a day. |
 | **The early reveal** | Gone. The quizmaster can no longer cut a question short — no device holds the answer before the clock runs out, including theirs. The button shows `Reveal in Ns` and the round auto-reveals on expiry. This is the real price, and it is most of the reason the window is now selectable: it can be *chosen* short even though it cannot be cut short. |
 | **A round in progress** | Unchanged otherwise. The answer is written into the room at reveal, so the other clients learn it from the update they were already listening to rather than paying for their own read. |
+
+**Corrected 15 Dec 2026:** the early reveal is back in one form. The quizmaster still cannot cut a
+question short, but once every seat has locked in, the vault opens before the clock
+([`early-reveal.md`](early-reveal.md)).
 
 ### What it does *not* stop
 
