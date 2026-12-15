@@ -1,6 +1,7 @@
 # Public scale — strangers in the room, and money
 
-> **Owner: Greg Rothwell. Last updated: 15 October 2026. Budget: 250 lines.**
+> **Owner: Greg Rothwell. Last updated: 15 December 2026. Budget: 250 lines.**
+> **15 Dec 2026: W4 and the additive table below are replaced by [`public-launch.md`](public-launch.md) (D7–D33, PROJ-225).**
 
 **Status: PLAN, confirmed 15 October 2026.** W1 built on `tmdb-credit`, W2 on `rules-from-ci`; neither live. **The work, in order, and
 Greg's six decisions are at the bottom** ([15 October](#the-plan-15-october-2026)).
