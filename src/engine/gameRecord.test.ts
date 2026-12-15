@@ -149,7 +149,7 @@ describe('foldGameRecord', () => {
     });
     const record = foldGameRecord(room, WHOLE_LOG, 'greg');
     expect(record?.doubleOf).toBe('round-one');
-    expect(Object.keys(record ?? {}).sort()).toEqual([...GAME_RECORD_KEYS, 'doubleOf'].sort());
+    expect(Object.keys(record ?? {}).sort()).toEqual([...GAME_RECORD_KEYS, 'doubleOf', 'doubleEnabled'].sort());
   });
 
   test('round one of a double, and any ordinary round, carry no link', () => {
@@ -158,8 +158,47 @@ describe('foldGameRecord', () => {
     }
   });
 
-  test('the optional keys are the link and the Slop Cannon', () => {
-    expect(GAME_RECORD_OPTIONAL_KEYS).toEqual(['doubleOf', 'cannon']);
+  test('the optional keys are the link, the Slop Cannon, Mr Fries and the Double', () => {
+    expect(GAME_RECORD_OPTIONAL_KEYS).toEqual(['doubleOf', 'cannon', 'chaserEnabled', 'doubleEnabled']);
+  });
+
+  /*
+    PROJ-237 (D13): 1 March decides whether Beat the Chaser and The Double
+    stay, so both go on the record. Only ever `true`, never written `false`:
+    an ordinary round writes the shape it always did.
+  */
+  test('a round against Mr Fries keeps the flag and his pick on each question', () => {
+    // #given a finished round against Mr Fries: he took q1, the room took q2
+    const room = finishedRoom({
+      chaserEnabled: true,
+      questions: [
+        question('q1', { chaser: { pick: 1, roomTook: false } }),
+        question('q2', { chaser: { pick: 3, roomTook: true } }),
+      ],
+    });
+
+    // #when it is kept
+    const record = foldGameRecord(room, WHOLE_LOG, 'greg');
+
+    // #then the flag and both picks are on it
+    expect(record?.chaserEnabled).toBe(true);
+    expect(record?.questions.map((entry) => entry.chaser)).toEqual([
+      { pick: 1, roomTook: false },
+      { pick: 3, roomTook: true },
+    ]);
+  });
+
+  test('round one of a double is marked too, with no link', () => {
+    const record = foldGameRecord(finishedRoom({ doubleEnabled: true, double: null }), WHOLE_LOG, 'greg');
+    expect(record?.doubleEnabled).toBe(true);
+    expect(record).not.toHaveProperty('doubleOf');
+  });
+
+  test('an ordinary round writes neither flag, and no pick', () => {
+    const record = foldGameRecord(finishedRoom(), WHOLE_LOG, 'greg');
+    expect(record).not.toHaveProperty('chaserEnabled');
+    expect(record).not.toHaveProperty('doubleEnabled');
+    expect(record?.questions.some((entry) => 'chaser' in entry)).toBe(false);
   });
 
   test('keeps the Slop Cannon\'s shots when any were loaded, and writes nothing when none were (B5)', () => {

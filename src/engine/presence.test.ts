@@ -132,6 +132,23 @@ describe('reapAbsent', () => {
   });
 });
 
+describe('reapAbsent in a locked room (PROJ-236)', () => {
+  test('reaps nobody, so a dropped connection cannot cost a seat the lock would not give back', () => {
+    // #given a locked lobby where one player has been gone past the grace period
+    const result = reapAbsent({
+      players: room('host', 'sam'),
+      present: new Set(['host']),
+      absentSince: { sam: 0 },
+      now: STALE_GRACE_MS,
+      phase: 'lobby' as const,
+      locked: true,
+    });
+
+    // #then nobody is removed, and no absence clock is carried
+    expect(result).toEqual({ remove: [], absentSince: {} });
+  });
+});
+
 describe('reapAbsent outside the lobby', () => {
   const absentPlayers = {
     greg: { name: 'Greg', joinedAt: 100 },

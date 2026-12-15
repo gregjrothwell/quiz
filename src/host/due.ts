@@ -510,6 +510,7 @@ export function reapDue(
     absentSince: memory.absentSince,
     now: view.now,
     phase: view.room.phase,
+    locked: view.room.locked,
   });
   return { remove, memory: { ...memory, absentSince } };
 }

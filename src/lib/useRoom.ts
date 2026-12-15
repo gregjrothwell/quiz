@@ -200,6 +200,8 @@ export interface UseRoom {
    * only the host write it. docs/decisions/early-reveal.md.
    */
   benchSeat: (seat: string, booted: boolean) => Promise<void>;
+  /** The quizmaster locks the room (true) or opens it (false). */
+  lockRoom: (locked: boolean) => Promise<void>;
 }
 
 function roomDoc(code: string) {
@@ -260,6 +262,9 @@ const NO_ANSWERS: Record<string, AnswerDoc> = {};
  * the Google Cloud console names the field, never a duration.
  */
 const ROOM_RETENTION_MS = 30 * 24 * 60 * 60 * 1_000;
+
+/** What a player sees when the quizmaster has locked the room (PROJ-236; wording approved by Greg, 15 Dec 2026). */
+export const ROOM_LOCKED_MESSAGE = 'This room is locked. Ask the quizmaster to unlock it.';
 
 
 export function useRoom(): UseRoom {
@@ -837,6 +842,13 @@ export function useRoom(): UseRoom {
 
       const data = snapshot.data() as PersistedRoom;
 
+      // The quizmaster's lock (PROJ-236): nobody new takes a seat. Said here,
+      // before the write the rules would refuse, so the player reads why rather
+      // than a permission error. A seat already held is a rejoin, and goes on.
+      if (data.locked === true && !data.players[targetUid]) {
+        throw new Error(ROOM_LOCKED_MESSAGE);
+      }
+
       // The place this device already held **in this room**. `joinedAtRef`
       // outlives a room — it is what brings a quizmaster back from a reap with
       // their seat intact — so a value earned somewhere else is discarded here
@@ -926,7 +938,7 @@ export function useRoom(): UseRoom {
       if (!uid) throw new Error('Not signed in yet');
       adoptName(name);
 
-      // Retry on collision — 4-character codes collide occasionally.
+      // Retry on collision. Six characters make it rare; the loop costs nothing.
       for (let attempt = 0; attempt < 5; attempt += 1) {
         const candidate = randomRoomCode();
         const existing = await getDoc(roomDoc(candidate));
@@ -1304,6 +1316,15 @@ export function useRoom(): UseRoom {
     [code],
   );
 
+  /** The quizmaster's lock, one field, the way a boot is written. Host-only by the rules. */
+  const lockRoom = useCallback(
+    async (locked: boolean): Promise<void> => {
+      if (!code) return;
+      await updateDoc(roomDoc(code), { locked: locked ? true : deleteField() });
+    },
+    [code],
+  );
+
   const questionKey = room && room.phase === 'question' ? `${room.gameId ?? ''}:${room.index}` : null;
 
   return {
@@ -1339,5 +1360,6 @@ export function useRoom(): UseRoom {
     writeOwnVote,
     writeBrowsing,
     benchSeat,
+    lockRoom,
   };
 }

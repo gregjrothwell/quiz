@@ -16,6 +16,7 @@ import type { StandoffView } from '../lib/useStandoff';
 import { Final } from './Final';
 import { Landing } from './Landing';
 import { Lobby } from './Lobby';
+import { RoomLock } from '../components/RoomLock';
 import { QuestionScreen } from './QuestionScreen';
 import { Scoreboard } from './Scoreboard';
 import { ShareOrShaft } from './ShareOrShaft';
@@ -457,7 +458,7 @@ const EVERY_PACK: PackSummary[] = (
 
 function mockRoom(overrides: Partial<RoomState> = {}): RoomState {
   return {
-    ...createRoom('HKQ7'),
+    ...createRoom('HKQ7M4'),
     players: PLAYERS,
     packId: 'uk-leaning',
     packTitle: 'Best of British',
@@ -2339,6 +2340,26 @@ export function Preview() {
           onVote={noop}
           onBoot={noop}
         />
+      ),
+    },
+    // Appended so every `#/preview/N` index above keeps pointing where it did.
+    // The quizmaster's lock above a locked lobby, and the six-character code in
+    // two groups (PROJ-236, PROJ-235).
+    {
+      title: 'Lobby · quizmaster, room locked',
+      node: (
+        <>
+          <RoomLock locked onChange={noop} />
+          <Lobby
+            room={mockRoom({ phase: 'lobby', locked: true })}
+            youUid="greg"
+            isQuizmaster
+            packs={PACKS}
+            busy={false}
+            onStart={noop}
+            onLeave={noop}
+          />
+        </>
       ),
     },
   ];

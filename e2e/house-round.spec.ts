@@ -37,7 +37,7 @@ async function visit(device: BrowserContext): Promise<Page> {
 
 async function newRoom(page: Page): Promise<string> {
   await page.getByRole('button', { name: 'Start a new room' }).click();
-  const label = await page.getByLabel(/Room code [A-Z0-9]{4}/).getAttribute('aria-label');
+  const label = await page.getByLabel(/Room code [A-Z0-9]{6}/).getAttribute('aria-label');
   return (label ?? '').replace('Room code ', '');
 }
 

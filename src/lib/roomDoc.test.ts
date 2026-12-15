@@ -2,6 +2,7 @@ import { deleteField, Timestamp } from 'firebase/firestore';
 import { describe, expect, it } from 'vitest';
 
 import type { AnswerDoc } from '../engine/answers';
+import { reduce } from '../engine/reducer';
 import { createRoom } from '../engine/state';
 import { answerDocFrom, liveAnswersFromRoom, openedAtMillis, toPersisted, toRoomState, toUpdate } from './roomDoc';
 
@@ -263,5 +264,27 @@ describe('booted seats (15 Dec 2026)', () => {
     const after = { ...before, benched: {} };
     expect(toUpdate(after, before)).toMatchObject({ benched: deleteField() });
     expect(toUpdate(before, before)).toMatchObject({ benched: { bob: true } });
+  });
+});
+
+describe('the quizmaster’s lock (PROJ-236)', () => {
+  it('an open room writes no `locked`, and only `true` reads back as locked', () => {
+    expect(toPersisted(createRoom('KX7M4P'))).not.toHaveProperty('locked');
+    const base = toPersisted(createRoom('KX7M4P'));
+    expect(toRoomState('KX7M4P', { ...base, locked: true }, {}).locked).toBe(true);
+    expect(toRoomState('KX7M4P', { ...base, locked: 'yes' }, {}).locked).toBe(false);
+    expect(toRoomState('KX7M4P', base, {}).locked).toBe(false);
+  });
+
+  it('a dispatch keeps a locked room locked, and an unlocked one deletes the field', () => {
+    const locked = { ...createRoom('KX7M4P'), locked: true };
+    expect(toUpdate(locked, locked)).toMatchObject({ locked: true });
+    expect(toUpdate({ ...locked, locked: false }, locked)).toMatchObject({ locked: deleteField() });
+    expect(toUpdate(createRoom('KX7M4P'), createRoom('KX7M4P'))).not.toHaveProperty('locked');
+  });
+
+  it('Another round keeps the lock as the quizmaster left it (call 6)', () => {
+    const next = reduce({ ...createRoom('KX7M4P'), phase: 'finished', locked: true }, { type: 'reset' });
+    expect(next.locked).toBe(true);
   });
 });

@@ -201,9 +201,11 @@ export function Landing({
             <input
               className="input input--code"
               value={code}
-              onChange={(event) => setCode(normaliseRoomCode(event.target.value))}
-              placeholder="––––"
-              maxLength={ROOM_CODE_LENGTH}
+              // One more than the code, so a pasted `KX7 M4P` is not cut short
+              // before the gap is dropped; the slice keeps the code to six.
+              onChange={(event) => setCode(normaliseRoomCode(event.target.value).slice(0, ROOM_CODE_LENGTH))}
+              placeholder="––––––"
+              maxLength={ROOM_CODE_LENGTH + 1}
               inputMode="text"
               autoCapitalize="characters"
               autoCorrect="off"

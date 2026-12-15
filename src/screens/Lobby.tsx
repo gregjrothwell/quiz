@@ -5,7 +5,7 @@ import { RoomLink } from '../components/RoomLink';
 import { SoundCheck } from '../components/SoundCheck';
 import { TmdbNotice } from '../components/TmdbCredit';
 import { WhatsNewButton } from '../components/WhatsNewButton';
-import { joinLink } from '../engine/roomCode';
+import { joinLink, roomCodeGroups } from '../engine/roomCode';
 import type { Shot } from '../engine/cannon';
 import {
   availableFor,
@@ -342,10 +342,15 @@ export function Lobby({
         <div className="entry">
           <div>
             <p className="eyebrow">Room code</p>
+            {/* Two groups of three, for reading aloud (PROJ-235); typed without the gap. */}
             <div className="roomcode" aria-label={`Room code ${room.code}`}>
-              {[...room.code].map((character, position) => (
-                <span className="roomcode__char" key={`${character}-${position}`} aria-hidden="true">
-                  {character}
+              {roomCodeGroups(room.code).map((group, groupIndex) => (
+                <span className="roomcode__group" key={`${group}-${groupIndex}`} aria-hidden="true">
+                  {[...group].map((character, position) => (
+                    <span className="roomcode__char" key={`${character}-${position}`}>
+                      {character}
+                    </span>
+                  ))}
                 </span>
               ))}
             </div>

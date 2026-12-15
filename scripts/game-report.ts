@@ -139,6 +139,8 @@ export function summariseGame(
   if (record.wagerEnabled) flags.push('wager');
   if (record.stealEnabled) flags.push('steal');
   if (record.jigsawEnabled) flags.push('jigsaw');
+  if (record.doubleEnabled) flags.push(record.doubleOf ? 'double, round two' : 'double');
+  if (record.chaserEnabled) flags.push(chaserFlag(record.questions));
 
   const final = finalLine(record);
   if (final !== null) flags.push('final');
@@ -163,6 +165,22 @@ export function summariseGame(
     snaps: questions.reduce((sum, question) => sum + question.snaps, 0),
     final,
   };
+}
+
+/**
+ * `The office 7 – 5 Mr Fries`: the second scoreboard of a round against him, from
+ * the picks the record kept (PROJ-237). Counted as `chaserScore` counts it,
+ * over questions with an answer.
+ */
+export function chaserFlag(questions: readonly RecordedQuestion[]): string {
+  let room = 0;
+  let fries = 0;
+  for (const question of questions) {
+    if (!question.chaser || question.correctIndex === null) continue;
+    if (question.chaser.roomTook) room += 1;
+    if (question.chaser.pick === question.correctIndex) fries += 1;
+  }
+  return `The office ${String(room)} – ${String(fries)} Mr Fries`;
 }
 
 /** `Alex shaft (26,700) v Bea share (22,600)`, highest stake first. */
@@ -319,6 +337,7 @@ function parseQuestion(value: unknown): RecordedQuestion | null {
   const parsedDeltas = parseNumbers(deltas);
   if (!parsedDeltas) return null;
   const parsedReveal = parseReveal(reveal);
+  const parsedChaser = parseChaser(value.chaser);
 
   return {
     id,
@@ -331,7 +350,16 @@ function parseQuestion(value: unknown): RecordedQuestion | null {
     answers: parsedAnswers,
     deltas: parsedDeltas,
     ...(parsedReveal === null ? {} : { reveal: parsedReveal }),
+    ...(parsedChaser === null ? {} : { chaser: parsedChaser }),
   };
+}
+
+/** Mr Fries's pick on one question, or null — a half-written one is dropped, not printed. */
+function parseChaser(value: unknown): NonNullable<RecordedQuestion['chaser']> | null {
+  if (!isObject(value)) return null;
+  const { pick, roomTook } = value;
+  if (typeof pick !== 'number' || typeof roomTook !== 'boolean') return null;
+  return { pick, roomTook };
 }
 
 function parsePlayers(value: unknown): Record<string, RecordedPlayer> | null {
@@ -386,6 +414,9 @@ export function parseGameRecord(value: unknown): GameRecord | null {
   // Optional. A round two of The Double names round one here. Anything else
   // is ignored, so one bad field does not hide the rest of the round.
   const doubleOf = typeof value.doubleOf === 'string' ? value.doubleOf : undefined;
+  // Beat the Chaser and The Double (PROJ-237): only `true` counts.
+  const chaserEnabled = value.chaserEnabled === true;
+  const doubleEnabled = value.doubleEnabled === true;
 
   return {
     roomCode,
@@ -400,6 +431,8 @@ export function parseGameRecord(value: unknown): GameRecord | null {
     questions: parsedQuestions,
     writtenBy,
     ...(doubleOf === undefined ? {} : { doubleOf }),
+    ...(chaserEnabled ? { chaserEnabled: true as const } : {}),
+    ...(doubleEnabled ? { doubleEnabled: true as const } : {}),
   };
 }
 

@@ -2,6 +2,7 @@ import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
 import { ChaserIntro } from './components/ChaserIntro';
 import { ColdOpen } from './components/ColdOpen';
 import { RigCheck } from './components/RigCheck';
+import { RoomLock } from './components/RoomLock';
 import { Stage } from './components/Stage';
 import { arrivalFor, walkedIn, NO_ARRIVAL, type Arrival } from './engine/arrival';
 import { shouldAutoJoin } from './engine/autoJoin';
@@ -219,6 +220,7 @@ function Game() {
     writeOwnVote,
     writeBrowsing,
     benchSeat,
+    lockRoom,
   } = useRoom();
   const { packs, error: packsError } = usePackIndex();
 
@@ -928,6 +930,11 @@ function Game() {
   return (
     <Stage mood={room.phase}>
       {problem ? <p className="notice">{problem}</p> : null}
+
+      {/* The quizmaster's lock, in every phase (PROJ-236): off by default (D39). */}
+      {isQuizmaster ? (
+        <RoomLock locked={room.locked} onChange={(next) => void lockRoom(next).catch(report)} />
+      ) : null}
 
       {/*
         Presence is a tidying mechanism, not part of the game. Saying so plainly

@@ -40,6 +40,7 @@
     "e2e/reveal-line.spec.ts"
   ],
   [
-    "e2e/round-end.spec.ts"
+    "e2e/round-end.spec.ts",
+    "e2e/room-lock.spec.ts"
   ]
 ]

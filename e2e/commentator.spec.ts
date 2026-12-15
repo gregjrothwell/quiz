@@ -94,7 +94,7 @@ test('the Commentator: one caption on every screen, and no voice', async ({ brow
 
   const host = await seat(browser, 'Fen');
   await host.getByRole('button', { name: 'Start a new room' }).click();
-  const code = ((await host.getByLabel(/Room code [A-Z0-9]{4}/).getAttribute('aria-label')) ?? '').replace('Room code ', '');
+  const code = ((await host.getByLabel(/Room code [A-Z0-9]{6}/).getAttribute('aria-label')) ?? '').replace('Room code ', '');
   const gil = await seat(browser, 'Gil');
   const hux = await seat(browser, 'Hux');
   for (const page of [gil, hux]) {

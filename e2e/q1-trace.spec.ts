@@ -322,7 +322,7 @@ test('AC1–AC4 through the app: question one leaves one trace per device', asyn
 
   const host = await seat(browser, 'Host', { viewport: { width: 1_440, height: 900 }, deviceScaleFactor: 2 });
   await host.page.getByRole('button', { name: 'Start a new room' }).click();
-  const label = await host.page.getByLabel(/Room code [A-Z0-9]{4}/).getAttribute('aria-label');
+  const label = await host.page.getByLabel(/Room code [A-Z0-9]{6}/).getAttribute('aria-label');
   const code = label?.replace('Room code ', '') ?? '';
 
   const ann = await seat(browser, 'Ann', { viewport: { width: 1_280, height: 720 }, deviceScaleFactor: 1.25 });

@@ -39,7 +39,7 @@ export async function seat(browser: Browser, name: string): Promise<Page> {
 export async function twoSeats(browser: Browser): Promise<{ host: Page; other: Page; code: string }> {
   const host = await seat(browser, 'Ada');
   await host.getByRole('button', { name: 'Start a new room' }).click();
-  const code = ((await host.getByLabel(/Room code [A-Z0-9]{4}/).getAttribute('aria-label')) ?? '').replace('Room code ', '');
+  const code = ((await host.getByLabel(/Room code [A-Z0-9]{6}/).getAttribute('aria-label')) ?? '').replace('Room code ', '');
   const other = await seat(browser, 'Bea');
   await other.getByPlaceholder('––––').fill(code);
   await other.getByRole('button', { name: 'Join the round' }).click();

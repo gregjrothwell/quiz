@@ -31,9 +31,9 @@ test('a player votes, the quizmaster sees it counted, and the room sees the high
   // #given a quizmaster with a room open
   const host = await freshPlayer(browser, 'Host');
   await host.getByRole('button', { name: 'Start a new room' }).click();
-  const codeLabel = await host.getByLabel(/Room code [A-Z0-9]{4}/).getAttribute('aria-label');
+  const codeLabel = await host.getByLabel(/Room code [A-Z0-9]{6}/).getAttribute('aria-label');
   const code = codeLabel?.replace('Room code ', '') ?? '';
-  expect(code).toMatch(/^[A-Z0-9]{4}$/);
+  expect(code).toMatch(/^[A-Z0-9]{6}$/);
 
   // #and a second player in it
   const guest = await freshPlayer(browser, 'Guest');

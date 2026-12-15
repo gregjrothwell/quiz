@@ -66,9 +66,9 @@ test('the host vanishes mid-question and the room carries on', async ({ browser 
   // #given a creator with a room, and two players in it, Ann seated first
   const host = await seat(browser, 'Host');
   await host.page.getByRole('button', { name: 'Start a new room' }).click();
-  const label = await host.page.getByLabel(/Room code [A-Z0-9]{4}/).getAttribute('aria-label');
+  const label = await host.page.getByLabel(/Room code [A-Z0-9]{6}/).getAttribute('aria-label');
   const code = label?.replace('Room code ', '') ?? '';
-  expect(code).toMatch(/^[A-Z0-9]{4}$/);
+  expect(code).toMatch(/^[A-Z0-9]{6}$/);
 
   const ann = await seat(browser, 'Ann');
   await ann.page.getByPlaceholder('––––').fill(code);
@@ -157,7 +157,7 @@ test('an ordinary hosted round: the creator reveals with every answer counted (A
 
   const host = await seat(browser, 'Host');
   await host.page.getByRole('button', { name: 'Start a new room' }).click();
-  const label = await host.page.getByLabel(/Room code [A-Z0-9]{4}/).getAttribute('aria-label');
+  const label = await host.page.getByLabel(/Room code [A-Z0-9]{6}/).getAttribute('aria-label');
   const code = label?.replace('Room code ', '') ?? '';
 
   const ann = await seat(browser, 'Ann');
