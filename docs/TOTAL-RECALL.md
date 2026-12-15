@@ -24,6 +24,10 @@ down breaks every relative link in it**: fourteen were, repaired 21 September.
 *Six paragraphs of split history condensed to this on 21 September — process
 notes, not chronology; every entry they described is still listed below by date.*
 
+## 2026-12-15 — The site moves once, at phase 2 (D25 amended, D34, D35, D27)
+
+Greg asked for the trade-offs, then took all four calls as recommended. The move to Cloudflare happens at the start of phase 2 on the final name, flipping this repo private; joining the group is the handover (pick your name, a host confirms). No early split of the answers: 21 test files import one, which reverses the 25 Nov "C first". Paid-plan trigger: 25 groups we did not invite, each playing two weeks running, or a bill backstop. The review page had recommended phase 1 without carrying `cloudflare-move.md` forward. [`public-launch.md`](decisions/public-launch.md).
+
 ## 2026-12-15 — Public launch: Greg's 27 calls become the plan of record (PROJ-225)
 
 Greg asked for a full production review. Measured live: 115 real rounds since 9 Sep, Random Round 36; about 44% of questions answered came from iTunes or TMDB; Jigsaw played once, the Slop Cannon never; the free plan caps the project at about 16 rooms at once. Greg answered all 27 calls: licensed rounds out of the public game with no enquiries; groups owned by a signed-in host, players anonymous; per-group rolling seasons; the office's asked history migrated; Blaze at the first public link; he owns content and stops playing blind (the rule holds until he says so). Six phases, PROJ-226–231; dated checks PROJ-232 (26 Jan) and PROJ-233 (1 Mar). D25's move to Cloudflare in phase 1 clashes with `cloudflare-move.md` (identity is per address): amendment proposed. [`public-launch.md`](decisions/public-launch.md).
@@ -112,12 +116,9 @@ Greg: "go live". `release-2026-10-29`, one merge commit each: #173 (PROJ-77 stal
 
 Greg: "Remove test runs and go for it." `games/` held 11 test rounds: 5 harness games (`rank-`/`final-` ids) and 6 hand tests seated only with "test" names (`CC test`, `G TEST`, `Test Jo`). `testRunOf` skips both; one real name at the table keeps a round. `--go` wrote 24 season-2 rows (25 before the filter: `G TEST` dropped), and a re-run writes 0. Read back from Firestore: 24 of 35 rows hold rivals, no test row does, and no rival carries a test name. **The test season rows themselves (`CC test` ×2, `Claude`, `G TEST`) are still on the table.** Run again in a few days, per [`rivals.md`](decisions/rivals.md).
 
-## 2026-10-28 — Release #168 live: Rivals, lobby vote on the RTDB, podium repeat, Jira auto-Done
-
-Greg: "go live with everything". #167, #162, #165, #161 and #160 were each merged into `release-2026-10-28` with its own merge commit, then merged to master as `f698090`. Rules published and Pages deployed (gh-pages `74687ee`, `index-3smqKauF`). `check-rules` 164/0, with every new allow case passing: rivals on a season row, an RTDB vote and tap, the host minting `voteGen`. `sync-harness 10` 10/10. The `jira` job found the four keys and warned without a token, so PROJ-64/34/59 were moved by hand. **The release title named PROJ-72**, which the job would have closed. Release titles should name done tickets only. Rivals backfill dry run: 25 rows; `--go` waits for Greg.
-
 ## 2026-10-02 to 2026-10-28 — archived, one line each
 
+- **2026-10-28** — [Release #168 live: Rivals, lobby vote on the RTDB, podium repeat, Jira auto-Done](recall/2026-10.md#2026-10-28--release-168-live-rivals-lobby-vote-on-the-rtdb-podium-repeat-jira-auto-done)
 - **2026-10-28** — [Rivals: a seat is not a game played](recall/2026-10.md#2026-10-28--rivals-a-seat-is-not-a-game-played)
 - **2026-10-28** — [A PR names its Jira ticket (PROJ-66, live)](recall/2026-10.md#2026-10-28--a-pr-names-its-jira-ticket-proj-66-live)
 - **2026-10-27** — [The lobby vote moves onto the Realtime Database](recall/2026-10.md#2026-10-27--the-lobby-vote-moves-onto-the-realtime-database)
