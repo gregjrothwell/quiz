@@ -3,7 +3,8 @@
 > **Owner: Greg Rothwell. Last updated: 15 December 2026. Budget: 250 lines.**
 > **Status: PLAN, decided 15 December 2026.** Jira epic **PROJ-225**. Greg answered all 27 calls of the
 > production review (a private page: https://claude.ai/artifact/6EZucYiUqYa31ASkkgBeVd), then four on the site
-> move (https://claude.ai/artifact/2tpJst85YfS6VEow4rvwuF). Decisions run D7–D35, after [`public-scale.md`](public-scale.md)'s D1–D6. **This file replaces W4 and the
+> move (https://claude.ai/artifact/2tpJst85YfS6VEow4rvwuF), then three on an office edition
+> (https://claude.ai/artifact/EQDRv3a189eyGaQZ8XGvaR). Decisions run D7–D38, after [`public-scale.md`](public-scale.md)'s D1–D6. **This file replaces W4 and the
 > "Additive, on a trigger" table there.** W1–W3 are history; **W5 (re-fetch every TMDB still) stays
 > due 1 March 2027** while On the box is live for the office.
 
@@ -89,7 +90,10 @@ The one-off fold scripts are in `.cache/production-review/` (gitignored), with t
 | D32 | Order | As proposed; phase 1 starts now |
 | D33 | Record | This file and the PROJ-225 epic |
 | D34 | Split the answers out early | **No.** They stay in this repo until it goes private at the move |
-| D35 | Handover | Joining the group: pick your name from the office's moved-across board; a host confirms |
+| D35 | Handover | Joining the group: pick your name from the office's moved-across board; a host confirms. **Superseded by D36**: the office does not move |
+| D36 | The office after launch | **Two editions of one codebase.** The office keeps `quiz-d686e`, its address and the licensed rounds; the public edition is the same commit on a new Firebase project with clean rounds |
+| D37 | Where the office edition lives | A new public repo, `gregjrothwell.github.io`, with the office build in `quiz/`: the same site, so every player keeps their record |
+| D38 | Release order | Office first, public a day later, unless a fix is urgent |
 
 ## What the decisions changed
 
@@ -124,7 +128,7 @@ answers have been readable since August and stay so through phase 1. D23 is buil
 Free or Pro is decided at the move (Free drops the environments; the "require CI" ruleset on a private
 Free repo is unverified).
 
-**D7 with D20.** The office loses the four licensed rounds when phase 3 ships. Until then they stay live
+**D7 with D20** (*superseded by D36 the same evening: the office edition keeps them*). The office loses the four licensed rounds when phase 3 ships. Until then they stay live
 for it, and W5 stays due 1 March 2027 unless phase 3 ships first. *Corrected the same evening: this said
 "recreated as a group (phase 5)"; the office joins its group in phase 2.*
 
@@ -132,17 +136,38 @@ for it, and W5 stays due 1 March 2027 unless phase 3 ships first. *Corrected the
 Pointless and the TV themes stay out of chat and docs) **stays in force until Greg says he has stopped
 playing them.**
 
+## Two editions — Greg, 15 December 2026, evening
+
+Greg asked whether to keep the current stack for private games. Decided as recommended (D36–D38).
+An edition is mostly configuration: the app takes its Firebase project from `VITE_FIREBASE_*` at build
+(`src/firebase.ts`) and its pack list from `index.json` at runtime (`src/lib/usePacks.ts`); 17 scripts
+take the project from settings.
+
+- **Office edition:** `quiz-d686e`, `gregjrothwell.github.io/quiz/`, the licensed rounds, the free plan.
+  The office becomes a group inside its own project, keeping its player ids, so D20 has no claiming
+  step and D35 is not needed. W5 becomes a six-monthly re-fetch for as long as On the box is in it.
+  Apple's terms fail for a quiz whatever it earns: that risk is now permanent here. Whether TMDB counts
+  a free office edition beside a paid product as commercial is **not verified**.
+- **Public edition:** a new Firebase project (no office data, no pre-W3 rule), the new name on
+  Cloudflare, clean packs only, Blaze at the first public link.
+- **Greg's first brief changes:** "nothing specific to my office" now holds for the public edition and
+  the codebase; the office edition is office-specific by design.
+- **Costs:** about 2–3 sessions in phase 2 (estimate); then two deploys, two rules publishes and two
+  live checks per release, CI doing the deploys.
+- **Not verified:** which of the project site and a user-site `quiz/` folder wins while both exist;
+  test it before the repo goes private. CI pushing to the second repo needs a token.
+
 ## The phases
 
-Each ships on its own; sizes are estimates. About 24–36 sessions.
+Each ships on its own; sizes are estimates. About 25–37 sessions.
 
 | Phase | Ticket | What | Size |
 |---|---|---|---|
 | 1 · Plumbing | PROJ-226 | PROJ-221 (Vite CVE); PROJ-201; six-character codes; room lock; Beat the Chaser and The Double on the game record; questions as data, in this repo; Sentry, report-a-problem, uptime, weekly ops email, analytics. No Blaze | 6–9 |
-| 2 · The move and groups | PROJ-227 | Name, domain and register check first; Cloudflare, same repo private, allowlists, a redirect at the old address; owner sign-in; groups, invite links, co-hosts; teams; rolling seasons; per-group history, board, votes; the office joins by picking its names | 8–12 |
-| 3 · Public content | PROJ-228 | D7–D14 and D24; renames on the register check; first drawn film and TV round | 3–4, plus drawing |
+| 2 · Two editions, then groups | PROJ-227 | Name, domain and register check first; the public Firebase project (App Check, sign-in, CI's keyless trust); edition settings and two deploys; public edition on Cloudflare; office build to `gregjrothwell.github.io/quiz/`; the repo private; owner sign-in; groups, invite links, co-hosts; teams; rolling seasons; per-group history, board, votes; the office a group in its own project | 9–13 |
+| 3 · Public content | PROJ-228 | D7–D14 and D24 in the public edition's pack list; renames on the register check; first drawn film and TV round | 3–4, plus drawing |
 | 4 · Public shell | PROJ-229 | Landing page; five sharing points; privacy, terms, deletion, age line, name filter; phone pass; accessibility audit; office copy out | 4–6 |
-| 5 · Soft launch | PROJ-230 | Blaze, alerts, room cap, the bill backstop; 5–10 friendly groups; the £250 test | 3–5 |
+| 5 · Soft launch | PROJ-230 | Blaze on the public project, alerts, room cap, the bill backstop; 5–10 friendly groups; the £250 test | 3–5 |
 | 6 · Money | PROJ-231 | Host plan and event pass, on D27's trigger | later |
 
 **Phase 1's order**: PROJ-221 first (small, a security fix); then the rules work (PROJ-201, codes, the
