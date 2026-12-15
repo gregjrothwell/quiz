@@ -99,12 +99,17 @@ const PROBE_ROOM = 'rules-check-room';
  * A second probe room, this one owned by the checker, because the vault's time
  * gate can only be exercised against a room with a genuinely open question.
  *
- * Rooms cannot be deleted — deliberately, see firestore.rules — so this is a
- * fixed code reused on every run rather than a fresh room each time, which
- * would litter the project with one document per preflight. It is outside the
- * room-code alphabet, so nobody can reach it from the app.
+ * **Fresh per run, and hosted by this run's uid** (15 Dec 2026, PROJ-201). It
+ * used to be one fixed room, `rules-check-live`, reused on every run to avoid
+ * litter. That room was made the way rooms were before W3, with no `hostUid`,
+ * and each run took it over under the any-member rule. W3's contract half
+ * deletes that rule, so a fixed room cannot carry on: every run signs in as a
+ * new anonymous uid, and a host that stops existing when the process exits
+ * cannot be reused. So each run makes its own, expiring in an hour, and
+ * `prune-rooms` clears it with its subcollections. Outside the room-code
+ * alphabet, so nobody can reach it from the app.
  */
-const LIVE_ROOM = 'rules-check-live';
+const LIVE_ROOM = `rules-check-live-${Math.random().toString(36).slice(2, 8)}`;
 
 /** Seeded by `npm run seed-vault`. Its answer is 'The right one'. */
 const PROBE_QUESTION = 'rules-check-q';
@@ -195,9 +200,17 @@ async function openProbeQuestion(
     gameId: 'rules-check',
   };
 
+  // The creator names themselves host, as `createRoom` in the app does. Every
+  // later write here is an `updateDoc`, which keeps `hostUid` as it stands.
   const existing = await getDoc(room);
   if (!existing.exists()) {
-    await setDoc(room, { ...base, phase: 'lobby', questions: [] });
+    await setDoc(room, {
+      ...base,
+      phase: 'lobby',
+      questions: [],
+      hostUid: uid,
+      expiresAt: Timestamp.fromMillis(Date.now() + 60 * 60 * 1000),
+    });
   }
 
   // Back to the lobby first, so `openedAt` is genuinely being written by a
@@ -1932,8 +1945,7 @@ function buildChecks(probes: Probes): Check[] {
 
 /**
  * The early reveal (docs/decisions/early-reveal.md), both directions, on
- * LIVE_ROOM: a room made the way rooms were before W3, with one seat, this
- * client's. Each check opens the question afresh, so a lock left by an earlier
+ * LIVE_ROOM: a room this run made and hosts, with one seat, this client's. Each check opens the question afresh, so a lock left by an earlier
  * check, or an earlier run, belongs to another opening. The allow is the app's
  * own path: answer, `writeLock`, then the vault, inside a two-minute window.
  */
