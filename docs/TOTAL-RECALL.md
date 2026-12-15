@@ -24,6 +24,10 @@ down breaks every relative link in it**: fourteen were, repaired 21 September.
 *Six paragraphs of split history condensed to this on 21 September — process
 notes, not chronology; every entry they described is still listed below by date.*
 
+## 2026-12-15 — Live: #230 (gh-pages `cf54008`): the room closes — contract, six-character codes, the lock
+
+Greg: "yeah" to go live. PR CI shard 2 failed first: `slop-cannon.spec.ts` B4 created a hostless room by spread order (`toPersisted`'s null `hostUid` last), which the contract refused; fixed in the test (`f91d5e7`). Auto-merge merged `7539348`; rules published 20:09:56Z; Pages 20:12:51Z; live `index-CsTXakzL`, 11/11 byte-identical. `check-rules` 185/0, `rank-harness` green (NRG69U), `sync-harness 10` 10/10; `host-room` not run. Tickets Done by hand (PROJ-76). A plain `grep` of the bundle found none of the new strings and looked like a missing build; `grep -a` found them all.
+
 ## 2026-12-15 — Built, not live: the rules release that closes the room (PROJ-201, 235, 236, 237)
 
 Greg took all nine calls as recommended. **`check-rules`' own room had no host**: `rules-check-live`, made before W3, was taken over each run by the member rule PROJ-201 deletes, so it moved first (`276fba6`, a fresh hosted room per run, 177/0 live on today's rules). Then W3's contract half (five fallbacks out), six-character codes (four still join for 30 days), the quizmaster's lock (any time, no reaping while locked, kept across Another round), and Chaser and Double on `games/`. Emulator: 31/31 rules tests on the branch, and on master's rules exactly the three new ones fail. Live `check-rules` with the new cases on today's rules: the four expected flips fail. Waits for "go live". [`room-closing.md`](decisions/room-closing.md).

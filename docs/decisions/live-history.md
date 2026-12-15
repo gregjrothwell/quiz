@@ -8,6 +8,12 @@ handover keeps the current live bundle and the checks still owed; the chain of
 bundles before it, and the release records that were sitting in its Outstanding
 list, are here. Links were relative to `docs/`, so `decisions/` is dropped from them.
 
+## `index-CBzWr_Ng`, live until 15 December 2026
+
+Verbatim from the handover when #230 replaced it; only the links changed.
+
+**Live is `index-CBzWr_Ng`** (#226, 15 Dec, merge `d57ef83` 18:51:37Z, gh-pages `bcde384`, Pages 19:03:13Z; `index.html` and 11/11 JS/CSS byte-identical to master's build; rules republished unchanged; `rank-harness` green, room X44J): **Vite 8.3.5 → 8.4.4**, the KEV-listed dev-server hole (PROJ-221); players only re-download the app once. A headless Chrome seat is refused by App Check on the live site (403 at the token exchange, like the built-in browser), so the first office round is the browser check. Earlier: #223 `index-DKFI5LWZ` ([`live-history.md`](live-history.md)). **Owed, after the first office rounds:** `read-games` — how many reveals came early (the `reveal` gate column), and Random Round's hit rate by source for Theme Tunes, Name the Artist, General Knowledge and Fine Art; still from #218 and #217: `read-games --pack themes`, the gap against 11.5s, `read-traces` (PROJ-180), `read-owed`. **Not proven live:** an early reveal or a boot in a real office room (the check is the live rules plus the emulator's two-browser spec); the one press from a reveal into the next question; a phone. **CI's Jira token (PROJ-76)** is still missing, so tickets move by hand.
+
 ## `index-DKFI5LWZ`, live until 15 December 2026
 
 Verbatim from the handover when #226 replaced it; only the links changed.
