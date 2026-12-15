@@ -2309,6 +2309,38 @@ export function Preview() {
         />
       ),
     },
+    {
+      // The quizmaster's boot (15 Dec 2026): Bea and Rhian are still out, Tom
+      // has been booted, and the first tap on Rhian is asking.
+      title: 'Question · the quizmaster boots a silent seat',
+      node: (
+        <QuestionScreen
+          room={mockRoom({
+            phase: 'question',
+            questionOpenedAt: 1_000,
+            durationSecs: 15,
+            players: EIGHT,
+            answers: {
+              greg: { optionIndex: 0, elapsedMs: 2_100 },
+              sam: { optionIndex: 1, elapsedMs: 3_300 },
+              priya: { optionIndex: 3, elapsedMs: 4_000 },
+              alex: { optionIndex: 2, elapsedMs: 4_400 },
+              jo: { optionIndex: 0, elapsedMs: 5_200 },
+            },
+            benched: { tom: true },
+          })}
+          youUid="greg"
+          isQuizmaster
+          clock={CLOCK}
+          revealed={false}
+          onAnswer={noop}
+          onReveal={noop}
+          onNext={noop}
+          onVote={noop}
+          onBoot={noop}
+        />
+      ),
+    },
   ];
 
   const shown = only === null ? screens : screens.filter((_, index) => index === only);

@@ -250,3 +250,18 @@ describe('answers scored from the room snapshot', () => {
     });
   });
 });
+
+describe('booted seats (15 Dec 2026)', () => {
+  it('an ordinary room writes no `benched`, and reads one back as booted seats', () => {
+    expect(toPersisted(createRoom('ABCD'))).not.toHaveProperty('benched');
+    const read = toRoomState('ABCD', { ...toPersisted(createRoom('ABCD')), benched: { bob: true, junk: 'yes' } }, {});
+    expect(read.benched).toEqual({ bob: true });
+  });
+
+  it('a new round deletes the last round’s boots rather than leaving them on the room', () => {
+    const before = { ...createRoom('ABCD'), benched: { bob: true as const } };
+    const after = { ...before, benched: {} };
+    expect(toUpdate(after, before)).toMatchObject({ benched: deleteField() });
+    expect(toUpdate(before, before)).toMatchObject({ benched: { bob: true } });
+  });
+});

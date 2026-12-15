@@ -242,3 +242,35 @@ test('deny, then allow: a member of a hosted room cannot clear the locks; the ho
   await deleteDoc(doc(host.db, 'rooms', code, 'locks', QUESTIONS[0]!.id));
   expect((await admin().doc(`rooms/${code}/locks/${QUESTIONS[0]!.id}`).get()).exists).toBe(false);
 });
+
+test('allow: the host boots a silent seat, and the room reveals once everyone else is in', async () => {
+  const code = await roomOfThree();
+  // The app's boot: one field path, from the quizmaster's lamps.
+  await updateDoc(roomRef(host.db, code), { [`benched.${bob.uid}`]: true });
+  for (const each of [host, ann]) {
+    await answer(each, code);
+    await lock(each, code);
+  }
+  await reveal(host, code);
+});
+
+test('deny: a member cannot boot anybody, themself included', async () => {
+  const code = await roomOfThree();
+  expect(await denied(updateDoc(roomRef(ann.db, code), { [`benched.${bob.uid}`]: true }))).toBe(true);
+  expect(await denied(updateDoc(roomRef(ann.db, code), { [`benched.${ann.uid}`]: true }))).toBe(true);
+});
+
+test('deny: a boot is `true` and nothing else', async () => {
+  const code = await roomOfThree();
+  expect(await denied(updateDoc(roomRef(host.db, code), { [`benched.${bob.uid}`]: 'x'.repeat(500) }))).toBe(true);
+});
+
+test('deny: booting the whole room opens nothing while nobody has locked', async () => {
+  const code = await roomOfThree();
+  await updateDoc(roomRef(host.db, code), {
+    [`benched.${host.uid}`]: true,
+    [`benched.${ann.uid}`]: true,
+    [`benched.${bob.uid}`]: true,
+  });
+  expect(await denied(reveal(host, code))).toBe(true);
+});

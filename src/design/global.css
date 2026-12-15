@@ -4022,7 +4022,53 @@ select.input option {
   transform: translateY(-50%);
 }
 
+/*
+  The quizmaster's boot (docs/decisions/early-reveal.md): a waited-on name is a
+  button on their screen only. Same pill, same 44px hit area as the verdicts.
+  Asking is the amber of a pick not yet locked; booted is struck through.
+*/
+.lamp--boot {
+  cursor: pointer;
+  font: inherit;
+  font-family: var(--tech);
+  font-weight: 700;
+  font-size: var(--text-2xs);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  position: relative;
+}
+
+.lamp--boot::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 44px;
+  transform: translateY(-50%);
+}
+
+.lamp--boot:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
+}
+
+.lamp--asking {
+  border-color: var(--amber);
+  color: var(--amber-bright);
+}
+
+.lamp--out {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
 @media (hover: hover) {
+  .lamp--boot:hover:not(.lamp--asking) {
+    border-color: var(--amber);
+    color: var(--ink);
+  }
+
   .lamp--vote:hover:not(.lamp--in) {
     border-color: var(--cyan);
     color: var(--ink);

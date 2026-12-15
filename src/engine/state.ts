@@ -446,6 +446,13 @@ export interface RoomState {
    * writes the shape it always has. The rule bounds it to ≤ 8 keys, all `true`.
    */
   cannon: Loaded;
+  /**
+   * Seats the quizmaster has booted this round: the room stops waiting for them
+   * (docs/decisions/early-reveal.md). They stay seated and keep their points,
+   * and can still answer; the early reveal simply counts them as in. Host-written,
+   * cleared when a round starts, omitted from the document while empty.
+   */
+  benched: Record<string, true>;
 }
 
 /**
@@ -510,6 +517,7 @@ export function createRoom(code: string): RoomState {
     doubleEnabled: false,
     double: null,
     cannon: {},
+    benched: {},
     packVotes: {},
     voteTaps: {},
     browsing: null,

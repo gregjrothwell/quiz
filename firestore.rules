@@ -338,7 +338,19 @@ service cloud.firestore {
           && ownEntryOk()
           && ownVoteOk()
           && voteGenOk()
-          && cannonOk();
+          && cannonOk()
+          && benchedOk();
+      }
+
+      // The quizmaster's boots (15 Dec 2026, docs/decisions/early-reveal.md):
+      // absent, or a map of at most `maxPlayers()` keys whose every value is
+      // `true`. Only the host writes it, as with `cannon` (`selfWrite` keeps a
+      // member to their own keys), and the reveal rule below reads it.
+      function benchedOk() {
+        return !('benched' in request.resource.data)
+          || (request.resource.data.benched is map
+              && request.resource.data.benched.size() <= maxPlayers()
+              && request.resource.data.benched.values().hasOnly([true]));
       }
 
       // The Slop Cannon's loaded shots (docs/decisions/slop-cannon.md, B4):
@@ -706,14 +718,19 @@ service cloud.firestore {
         // A stamp from an earlier opening (the same question in an earlier
         // round, or a question re-opened) is a different `openedAt` and fails
         // `hasOnly`, so a stale field refuses rather than allows. A seat that
-        // never answers keeps the room on the clock, as before.
+        // never answers keeps the room on the clock until the quizmaster boots
+        // it: a key in the room's `benched` counts as in. Only the host writes
+        // `benched`, so the worst a host can do is boot the whole room and reveal
+        // on their own lock — the question spoilt, loudly, for nobody's gain.
         function everyoneLocked() {
           let locks = /databases/$(database)/documents/rooms/$(code)/locks/$(questionId);
           return room().phase == 'question'
             && room().openedAt is timestamp
             && room().players.size() > 0
             && exists(locks)
-            && get(locks).data.keys().hasAll(room().players.keys())
+            && get(locks).data.keys().toSet()
+                 .union(room().get('benched', {}).keys().toSet())
+                 .hasAll(room().players.keys())
             && get(locks).data.values().toSet().hasOnly([room().openedAt]);
         }
 

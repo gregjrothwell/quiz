@@ -2277,6 +2277,23 @@ function buildHostChecks(probes: HostProbes): Check[] {
         if (all.size !== 2) throw new Error(`host read ${all.size} answers, expected 2`);
       },
     },
+    {
+      // The boot (docs/decisions/early-reveal.md): a member booting the seats
+      // they are waiting on would open the vault early for themselves.
+      label: 'W3: a member cannot boot a seat',
+      expect: 'deny',
+      hint,
+      run: () => updateDoc(room(dbB), { [`benched.${uid}`]: true }),
+    },
+    {
+      label: 'W3: the host boots a seat, and brings it back',
+      expect: 'allow',
+      hint: 'firestore.rules refuses `benched` from the host — the quizmaster cannot boot a silent seat',
+      run: async () => {
+        await updateDoc(room(db), { [`benched.${uidB}`]: true });
+        return updateDoc(room(db), { [`benched.${uidB}`]: deleteField() });
+      },
+    },
     { label: 'W3: a member cannot move the phase', expect: 'deny', hint, run: () => updateDoc(room(dbB), { phase: 'reveal' }) },
     { label: 'W3: a member cannot move the index', expect: 'deny', hint, run: () => updateDoc(room(dbB), { index: 1 }) },
     {

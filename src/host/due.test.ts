@@ -137,6 +137,16 @@ describe('the early reveal: everyone locked in before the buzzer', () => {
     expect(everyoneLockedIn(players, both, { host: OPENED, ann: OPENED, guest: OPENED }, OPENED)).toBe(true);
   });
 
+  test('everyoneLockedIn: a booted seat is not waited for, and keeps nothing else from counting', () => {
+    const players = questionRoom().players;
+    // Ann never answered; the quizmaster booted her.
+    expect(everyoneLockedIn(players, { host: ANSWER }, { host: OPENED }, OPENED, { ann: true })).toBe(true);
+    expect(everyoneLockedIn(players, { host: ANSWER }, { host: OPENED }, OPENED, {})).toBe(false);
+    // Booting does not excuse a stale stamp, nor the need for one lock at all.
+    expect(everyoneLockedIn(players, { host: ANSWER }, { host: OPENED, ann: OPENED - 1 }, OPENED, { ann: true })).toBe(false);
+    expect(everyoneLockedIn(players, {}, {}, OPENED, { host: true, ann: true })).toBe(false);
+  });
+
   test('everyoneLockedIn: never for an empty room or an unknown opening', () => {
     expect(everyoneLockedIn({}, {}, {}, OPENED)).toBe(false);
     expect(everyoneLockedIn(questionRoom().players, both, { host: OPENED, ann: OPENED }, null)).toBe(false);

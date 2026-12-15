@@ -85,24 +85,28 @@ export function answerStillInFlight(
  * reveal need not wait for the clock (docs/decisions/early-reveal.md).
  *
  * The same test the vault's rule makes (`everyoneLocked` in `firestore.rules`),
- * so the host never asks for a reveal the rule would refuse: a lock for every
- * seat, and **every** lock in the document stamped with this `openedAt` — a
- * stale one from an earlier opening refuses there, so it refuses here. On top,
- * every seat's answer must be in this device's hands, or the fold would score a
- * room that has not reached it yet.
+ * so the host never asks for a reveal the rule would refuse: at least one lock,
+ * a lock for every seat the quizmaster has not booted, and **every** lock in the
+ * document stamped with this `openedAt` — a stale one from an earlier opening
+ * refuses there, so it refuses here. On top, every unbooted seat's answer must
+ * be in this device's hands, or the fold would score a room that has not
+ * reached it yet.
  *
- * A seat that never answers keeps the room on the clock, as before.
+ * A seat that never answers keeps the room on the clock until it is booted.
  */
 export function everyoneLockedIn(
   players: RoomState['players'],
   answers: RoomState['answers'],
   locks: Readonly<Record<string, number>>,
   openedAtMs: number | null,
+  benched: Readonly<Record<string, true>> = {},
 ): boolean {
-  const seats = Object.keys(players);
-  if (seats.length === 0 || openedAtMs === null) return false;
-  if (!Object.values(locks).every((stamp) => stamp === openedAtMs)) return false;
-  return seats.every((uid) => answers[uid] !== undefined && locks[uid] === openedAtMs);
+  if (Object.keys(players).length === 0 || openedAtMs === null) return false;
+  const stamps = Object.values(locks);
+  if (stamps.length === 0 || !stamps.every((stamp) => stamp === openedAtMs)) return false;
+  return Object.keys(players)
+    .filter((uid) => benched[uid] !== true)
+    .every((uid) => answers[uid] !== undefined && locks[uid] === openedAtMs);
 }
 
 /**

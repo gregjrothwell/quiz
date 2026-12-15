@@ -194,6 +194,12 @@ export interface UseRoom {
   writeOwnVote: (packId: PackId | null) => Promise<void>;
   /** The quizmaster's highlighted pack, shown to the room. */
   writeBrowsing: (packId: PackId | null) => Promise<void>;
+  /**
+   * The quizmaster boots a seat the room is waiting on, or brings it back. One
+   * field path, so it cannot clobber anything else on the room; the rules let
+   * only the host write it. docs/decisions/early-reveal.md.
+   */
+  benchSeat: (seat: string, booted: boolean) => Promise<void>;
 }
 
 function roomDoc(code: string) {
@@ -750,7 +756,13 @@ export function useRoom(): UseRoom {
       && answersReady
       && lockFeedKey !== ''
       && heardLocks.key === lockFeedKey
-      && everyoneLockedIn(room.players, room.answers, heardLocks.stamps, openedAtMillis(persisted ?? undefined)),
+      && everyoneLockedIn(
+        room.players,
+        room.answers,
+        heardLocks.stamps,
+        openedAtMillis(persisted ?? undefined),
+        room.benched,
+      ),
   );
 
   const lamps = useMemo<ReadonlySet<string>>(() => {
@@ -1284,6 +1296,14 @@ export function useRoom(): UseRoom {
     };
   }, [code, uid, watchingHost]);
 
+  const benchSeat = useCallback(
+    async (seat: string, booted: boolean): Promise<void> => {
+      if (!code) return;
+      await updateDoc(roomDoc(code), { [`benched.${seat}`]: booted ? true : deleteField() });
+    },
+    [code],
+  );
+
   const questionKey = room && room.phase === 'question' ? `${room.gameId ?? ''}:${room.index}` : null;
 
   return {
@@ -1318,5 +1338,6 @@ export function useRoom(): UseRoom {
     writeOwnSquad,
     writeOwnVote,
     writeBrowsing,
+    benchSeat,
   };
 }

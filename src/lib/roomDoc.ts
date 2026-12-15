@@ -21,7 +21,9 @@ import { isDurationAllowed, LEGACY_DURATION_SECS, type Answer, type Player, type
  * room-document update to every other client — that fan-out is what burns the
  * Firestore free tier.
  */
-export type PersistedRoom = Omit<RoomState, 'answers' | 'cannon' | 'rightAnswers' | 'packVotes' | 'voteTaps' | 'browsing'> & {
+export type PersistedRoom = Omit<RoomState, 'answers' | 'cannon' | 'benched' | 'rightAnswers' | 'packVotes' | 'voteTaps' | 'browsing'> & {
+  /** Omitted while nobody is booted, as `cannon` is. */
+  benched?: RoomState['benched'];
   /** Omitted while nobody has a right answer, as `cannon` is. */
   rightAnswers?: RoomState['rightAnswers'];
   /** Absent when nothing is loaded, so an ordinary round writes the shape it always has. */
@@ -160,8 +162,17 @@ export function toRoomState(code: string, data: DocumentData, answers: Record<st
     // Absent on every round with nothing loaded. The host writes it, but it is
     // read through the bounds rather than trusted, as the Ladder's notices are.
     cannon: readLoaded(data['cannon']),
+    benched: readBenched(data['benched']),
     rightAnswers: readRightAnswers(data['rightAnswers']),
   };
+}
+
+/** Booted seats, or none. Only `true` values count; absent on every room before the boot. */
+export function readBenched(value: unknown): Record<string, true> {
+  if (typeof value !== 'object' || value === null || Array.isArray(value)) return {};
+  const benched: Record<string, true> = {};
+  for (const [uid, on] of Object.entries(value as Record<string, unknown>)) if (on === true) benched[uid] = true;
+  return benched;
 }
 
 /** Right answers so far, or none. Absent on every room from before the tie-break. */
@@ -287,6 +298,8 @@ export function toPersisted(state: RoomState): PersistedRoom {
       : {}),
     // Omitted when nothing is loaded, for the same reason.
     ...(Object.keys(state.cannon).length > 0 ? { cannon: state.cannon } : {}),
+    // Omitted while nobody is booted, for the same reason.
+    ...(Object.keys(state.benched).length > 0 ? { benched: state.benched } : {}),
     // Omitted until somebody is right, so a room's lobby writes stay as they were.
     ...(Object.keys(state.rightAnswers).length > 0 ? { rightAnswers: state.rightAnswers } : {}),
   };
@@ -353,6 +366,11 @@ export function toUpdate(
   // the last round's shots on the room.
   if (update.cannon === undefined && previous && Object.keys(previous.cannon).length > 0) {
     update.cannon = deleteField();
+  }
+
+  // The boots the same way: a new round starts with nobody booted.
+  if (update.benched === undefined && previous && Object.keys(previous.benched).length > 0) {
+    update.benched = deleteField();
   }
 
   // The same again: a new round, or the only right answer being thrown out,

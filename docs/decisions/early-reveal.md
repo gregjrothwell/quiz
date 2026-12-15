@@ -46,11 +46,29 @@ one rule read per reveal, one host-only listener. No fan-out to the room.
 
 ## Who keeps the room on the clock
 
-- **A seat that never answers.** `players` is everyone seated; a player who closed the tab stays
-  seated in-round (`reapAbsent` is lobby only). 7 of 60 rounds had one. Rules cannot read RTDB
-  presence, so they cannot tell absent from thinking. **Greg to decide** whether that is acceptable.
+- **A seat that never answers**, until the quizmaster boots it (below). `players` is everyone
+  seated; a player who closed the tab stays seated in-round (`reapAbsent` is lobby only). 7 of 60
+  rounds had one. Rules cannot read RTDB presence, so they cannot tell absent from thinking.
 - **A mid-question joiner** until they answer.
 - **Survey Says** reveals without the vault and is unaffected either way.
+
+## The boot — Greg, 15 Dec 2026: "Let quiz master boot them"
+
+On the quizmaster's screen a name still waited on is a button (`AnswerLamps`): one tap asks
+"Boot Bea?", a second within four seconds boots. A booted name is struck through for everyone and
+taps back in on the quizmaster's.
+
+**Built as a bench, not a removal.** Deleting `players.{uid}` would have dropped that player's
+points so far from the season (`recordGame` reads `players`: the 6SVG failure in `useRoom`'s
+rejoin note), and an open tab puts itself straight back. So a boot is `benched.{uid}: true` on the
+room, one field path, host-only (`selfWrite` keeps members off it; `benchedOk()` bounds it to
+`true` values and `maxPlayers()` keys), cleared by `start` and `reset`. The reveal rule takes the
+union of the locks' keys and `benched`'s; `everyoneLockedIn` skips booted seats. The player keeps
+their seat and points and can still answer; the room just stops waiting for them.
+
+**Worst case:** a host boots everyone else and reveals on their own lock. They have already locked,
+so they gain nothing; the question is spoilt for the room, loudly — the class of thing a host can
+already do.
 
 ## What it does to the vault's threat model
 
@@ -83,6 +101,10 @@ rules on `master` before the site.
 Emulator runs used the 8085 workaround (`port-8080-blocks-local-e2e`). The emulator logs
 "Transaction lock timeout" on the vault's four parallel candidates; master's own CI (27 Nov, shard 3)
 logs the same, so it is pre-existing.
+
+**15 Dec, the boot:** emulator rules 29/29; on the previous rules the boot's allow case **fails**
+and so does "a boot is `true` and nothing else"; gallery scene "Question · the quizmaster boots a
+silent seat"; `check-rules` gains a member-denied and a host-allowed check.
 
 **Owed after go-live:** `npm run check-rules` (both directions, live); then the first office round in
 `read-games` — the `reveal` column's gate time should drop to about the last lock on most questions.

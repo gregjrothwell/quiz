@@ -164,6 +164,7 @@ export function startNodeHost({ db, lite, code, uid, rtdb, only, log = () => und
           current.answers,
           locks[currentQuestion(current)?.id ?? ''] ?? {},
           openedAtMillis(persisted ?? undefined),
+          current.benched,
         ),
       // This process does not watch lamps, so it cannot see an answer in flight.
       // The browser host does (`answerStillInFlight` in App.tsx) and waits.
