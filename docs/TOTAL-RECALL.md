@@ -24,6 +24,10 @@ down breaks every relative link in it**: fourteen were, repaired 21 September.
 *Six paragraphs of split history condensed to this on 21 September — process
 notes, not chronology; every entry they described is still listed below by date.*
 
+## 2026-12-15 — Live: #223 (gh-pages `028309b`): early reveal and the boot, long answers, Random Round's eight
+
+On Greg's "go live". First CI run failed one spec still voting for the retired Sleeves card (fixed, `bd60c8c`); auto-merge then merged `62159cc` at 12:28:35Z. Rules published by CI; live `index-DKFI5LWZ` byte-identical to master; `check-rules` 177/0 with the six new checks; `rank-harness` green; `sync-harness 10` 10/10. PROJ-222/223/224 Done by hand (PROJ-76).
+
 ## 2026-12-15 — Greg's calls: the boot, and Random Round's eight
 
 Answered on the calls page. **The boot**: the quizmaster taps a silent name twice; built as `benched` on the room (host-only, counted as in by the reveal rule), not a removal, which would drop their season points and be undone by an open tab — [`early-reveal.md`](decisions/early-reveal.md#the-boot--greg-15-dec-2026-let-quiz-master-boot-them). **Random Round**: Prices out; Theme Tunes, Name the Artist, General Knowledge, Fine Art in; weighted 4/4/4/2/2/2/1/1, every source once; a theme clip stops at 15s — [`random-round.md`](decisions/random-round.md).

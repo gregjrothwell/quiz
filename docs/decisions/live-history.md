@@ -1,12 +1,18 @@
 # What went live, and when
 
-> **Owner: Greg Rothwell. Last updated: 27 November 2026. Budget: 250 lines.**
+> **Owner: Greg Rothwell. Last updated: 15 December 2026. Budget: 250 lines.**
 
 Split out of [`HANDOVER.md`](../HANDOVER.md) on 24 October 2026, at 150 lines
 against a 150 budget. **Moved verbatim; only where it lives has changed.** The
 handover keeps the current live bundle and the checks still owed; the chain of
 bundles before it, and the release records that were sitting in its Outstanding
 list, are here. Links were relative to `docs/`, so `decisions/` is dropped from them.
+
+## `index-B3ms84tt`, live until 15 December 2026
+
+Verbatim from the handover when release #223 replaced it; only the links changed.
+
+**Live is `index-B3ms84tt`** (release #218, 27 Nov, merge `c45f67b`, gh-pages `39e8229`, Pages 21:19:43Z; `index.html`, 11/11 JS/CSS and the three changed pack files byte-identical; rules unchanged): **Theme Tunes 65 → 109** and **Catchphrase 233 → 284** (PROJ-203, both blind; vault seeded 95 added / 0 changed, read back 393/393; [`tv-themes.md`](tv-themes.md), [`catchphrase-batch-7.md`](catchphrase-batch-7.md)); **`freshness` counts Random Round's share** of its six sources (PROJ-204, [`pack-freshness.md`](pack-freshness.md)). Earlier: #217 `index-Cnx77XAE` ([`live-history.md`](live-history.md)). **Owed, after the first office rounds:** `read-games --pack themes` (about 46% expected; a hard theme near 100% means its clip gives the title away) and batch 7's Catchphrase hit rate; from #217, `read-games` for the gap between questions against 11.5s (182's criterion 5), `read-traces` for window sizes (PROJ-180 open until then), `read-owed`. **Not proven live:** a new id's reveal in a real round (`host-room` not run); the one press from a reveal into the next question; the stakes table in a browser; a phone (none in any trace); #168 in a real room (PROJ-75). **CI's Jira token (PROJ-76)** is still missing, so tickets move by hand.
 
 ## `index-Cnx77XAE`, live until 27 November 2026
 
