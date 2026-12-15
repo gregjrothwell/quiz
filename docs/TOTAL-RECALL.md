@@ -24,6 +24,10 @@ down breaks every relative link in it**: fourteen were, repaired 21 September.
 *Six paragraphs of split history condensed to this on 21 September — process
 notes, not chronology; every entry they described is still listed below by date.*
 
+## 2026-12-15 — Two editions: the office keeps its stack (D36–D38)
+
+Greg asked whether to keep the current stack for private games, and chose two editions of one codebase. The office keeps `quiz-d686e`, `gregjrothwell.github.io/quiz/` (served from a new public `gregjrothwell.github.io` repo once this one is private) and the licensed rounds, and gets each release a day before the public. The public edition is the same commit on a new Firebase project. This supersedes the office's move and handover (D35) and the licensed-round cut for the office; W5 becomes six-monthly; Apple's risk is now permanent for the office edition. [`public-launch.md`](decisions/public-launch.md#two-editions--greg-15-december-2026-evening).
+
 ## 2026-12-15 — The site moves once, at phase 2 (D25 amended, D34, D35, D27)
 
 Greg asked for the trade-offs, then took all four calls as recommended. The move to Cloudflare happens at the start of phase 2 on the final name, flipping this repo private; joining the group is the handover (pick your name, a host confirms). No early split of the answers: 21 test files import one, which reverses the 25 Nov "C first". Paid-plan trigger: 25 groups we did not invite, each playing two weeks running, or a bill backstop. The review page had recommended phase 1 without carrying `cloudflare-move.md` forward. [`public-launch.md`](decisions/public-launch.md).
@@ -112,12 +116,9 @@ Greg: "go live". `release-2026-10-29`, one merge commit each: #173 (PROJ-77 stal
 
 `read-errors --since 4d`: 3KVN, 28 Oct 14:30, five minutes after #168 went live — one Windows tab still on `index-CtEv5OcI` failed 6× on `drawCard-BsAE5-Jk.js` and once on `Season-…js`, because `gh-pages -d dist` deletes the old chunks. Fix on `proj-77-stale-chunk-reload`: reload once on `vite:preloadError`, guarded for 30s in session storage so a chunk that is really gone cannot loop (`src/lib/staleChunk.ts`). Proved on a built `dist/` with Preview's chunk removed: one automatic reload, then none. Keeping old chunks on gh-pages was turned down: a deploy would then never remove anything. Same read: Higher or Lower 81%, the Double played, Cass's write 0.1–0.2s four days running — HANDOVER item 12 closed (Greg).
 
-## 2026-10-28 — Rivals backfill written, test rounds left out
-
-Greg: "Remove test runs and go for it." `games/` held 11 test rounds: 5 harness games (`rank-`/`final-` ids) and 6 hand tests seated only with "test" names (`CC test`, `G TEST`, `Test Jo`). `testRunOf` skips both; one real name at the table keeps a round. `--go` wrote 24 season-2 rows (25 before the filter: `G TEST` dropped), and a re-run writes 0. Read back from Firestore: 24 of 35 rows hold rivals, no test row does, and no rival carries a test name. **The test season rows themselves (`CC test` ×2, `Claude`, `G TEST`) are still on the table.** Run again in a few days, per [`rivals.md`](decisions/rivals.md).
-
 ## 2026-10-02 to 2026-10-28 — archived, one line each
 
+- **2026-10-28** — [Rivals backfill written, test rounds left out](recall/2026-10.md#2026-10-28--rivals-backfill-written-test-rounds-left-out)
 - **2026-10-28** — [Release #168 live: Rivals, lobby vote on the RTDB, podium repeat, Jira auto-Done](recall/2026-10.md#2026-10-28--release-168-live-rivals-lobby-vote-on-the-rtdb-podium-repeat-jira-auto-done)
 - **2026-10-28** — [Rivals: a seat is not a game played](recall/2026-10.md#2026-10-28--rivals-a-seat-is-not-a-game-played)
 - **2026-10-28** — [A PR names its Jira ticket (PROJ-66, live)](recall/2026-10.md#2026-10-28--a-pr-names-its-jira-ticket-proj-66-live)
