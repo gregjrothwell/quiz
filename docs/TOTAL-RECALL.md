@@ -24,6 +24,10 @@ down breaks every relative link in it**: fourteen were, repaired 21 September.
 *Six paragraphs of split history condensed to this on 21 September — process
 notes, not chronology; every entry they described is still listed below by date.*
 
+## 2026-12-15 — Greg's calls: the boot, and Random Round's eight
+
+Answered on the calls page. **The boot**: the quizmaster taps a silent name twice; built as `benched` on the room (host-only, counted as in by the reveal rule), not a removal, which would drop their season points and be undone by an open tab — [`early-reveal.md`](decisions/early-reveal.md#the-boot--greg-15-dec-2026-let-quiz-master-boot-them). **Random Round**: Prices out; Theme Tunes, Name the Artist, General Knowledge, Fine Art in; weighted 4/4/4/2/2/2/1/1, every source once; a theme clip stops at 15s — [`random-round.md`](decisions/random-round.md).
+
 ## 2026-12-15 — Built, not live: the early reveal, long answers that fit, Sleeves retired
 
 Greg: reveal as soon as everyone has locked in; a long answer hid the room's picks; too much scrolling, worst on picture rounds; drop the album round; rethink Random Round. **Early reveal** needs the rules: `locks/{questionId}` (own field, this opening's `openedAt`, only after your answer lands) and `windowClosed() || everyoneLocked()` — [`early-reveal.md`](decisions/early-reveal.md); 87% of 814 questions had every seat in, median 2.8s saved. **Layout:** prompt steps by length, picks on their own row, compact picture lecterns — [`long-answers.md`](decisions/long-answers.md). **Sleeves** retired (`RETIRED_PACK_IDS`); Random Round is five sources; Prices hits 32% inside it, near a blind 25% — Greg's call, [`random-round.md`](decisions/random-round.md).

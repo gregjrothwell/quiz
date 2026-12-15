@@ -21,8 +21,10 @@ export const UPDATES: readonly Update[] = [
     date: '2026-12-15',
     lines: [
       'Once everyone has locked in, the answer comes straight up. No more watching the clock run down when the whole room is in. If anyone is still deciding, the clock runs as before.',
+      'Somebody gone quiet? The quizmaster can tap their name twice to stop waiting for them. They keep their points, and can still answer if they come back.',
       'Long questions and long answers fit the screen. A wordy question sets itself smaller, everyone’s picks sit under an answer instead of squashing it, and picture rounds keep all four answers beside the picture without scrolling.',
       'Sleeves has gone, from the lobby and from Random Round. An album cover rarely gives away its title, so it was mostly a guess.',
+      'Random Round has a new mix: On the box, Catchphrase, Name that Tune, Blankety Blank, Theme Tunes, Name the Artist, a General Knowledge question and a painting. More of the ones the office does best at, and no more prices.',
     ],
   },
   {

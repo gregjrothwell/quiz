@@ -133,7 +133,7 @@ importing `read-games` or `read-owed` breaks that, since each calls `main()` at 
 
 ## If you're picking this up cold
 
-**Not live: `feat/early-reveal-answer-layout-random-round` (15 Dec; PROJ-222, 223, 224)** — the early reveal (a rules change, `locks`), the long-answer layout, Sleeves retired; Random Round's make-up and the absent-seat question wait on Greg; after go-live `check-rules`, then `read-games`. **Release #218 is live (27 Nov)**, on Greg's "go live": PROJ-203 (Theme Tunes 109, Catchphrase 284) and PROJ-204 Done; its first rounds are the check (`read-games`). **Release #217 (26 Nov)**: PROJ-179, 182, 181 and 183 Done; **PROJ-180 stays open** until one office round
+**Not live: `feat/early-reveal-answer-layout-random-round` (15 Dec; PROJ-222, 223, 224)** — the early reveal (a rules change, `locks`) with the quizmaster's boot (`benched`), the long-answer layout, Sleeves retired, Random Round's eight weighted sources — all as Greg decided on the 15 Dec calls page; after go-live `check-rules`, then `read-games`. **Release #218 is live (27 Nov)**, on Greg's "go live": PROJ-203 (Theme Tunes 109, Catchphrase 284) and PROJ-204 Done; its first rounds are the check (`read-games`). **Release #217 (26 Nov)**: PROJ-179, 182, 181 and 183 Done; **PROJ-180 stays open** until one office round
 is read with `read-traces`. After that round: `read-games` (182's gap against 11.5s), `read-traces`, `read-owed`. Next, not started: **PROJ-201**
 (W3's contract half, due since 14 Nov), **PROJ-202** (a more premium lock, gong and clock). Parked by Greg, do not start: PROJ-153, PROJ-76.
 Seen, no ticket: at 375px the volume slider sits over the clock cell. Pick-up: the 26 Nov entries of the clawd log.
