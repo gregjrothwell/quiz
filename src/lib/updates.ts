@@ -18,6 +18,12 @@ export interface Update {
 
 export const UPDATES: readonly Update[] = [
   {
+    date: '2026-12-16',
+    lines: [
+      'Room codes are six characters now. The quizmaster can lock a room so nobody new can join.',
+    ],
+  },
+  {
     date: '2026-12-15',
     lines: [
       'Once everyone has locked in, the answer comes straight up. No more watching the clock run down when the whole room is in. If anyone is still deciding, the clock runs as before.',

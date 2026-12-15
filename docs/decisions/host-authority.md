@@ -1,6 +1,11 @@
 # Host authority — W3's story
 
-> **Owner: Greg Rothwell. Last updated: 22 October 2026. Budget: 250 lines.**
+> **Owner: Greg Rothwell. Last updated: 15 December 2026. Budget: 250 lines.**
+
+**15 December 2026: the contract half is built, not live** (PROJ-201), with the room lock,
+six-character codes and the game record as one rules release:
+[`room-closing.md`](room-closing.md). `check-rules` moved off `rules-check-live` first,
+which had no host and would have failed for the wrong reason.
 
 **Status: LIVE, expand half, 15 October 2026 21:40 BST** (#88, gh-pages
 `7d42c0e`; rules published by CI). e2e 15/15; live `check-rules` 119/119. The

@@ -24,6 +24,10 @@ down breaks every relative link in it**: fourteen were, repaired 21 September.
 *Six paragraphs of split history condensed to this on 21 September — process
 notes, not chronology; every entry they described is still listed below by date.*
 
+## 2026-12-15 — Built, not live: the rules release that closes the room (PROJ-201, 235, 236, 237)
+
+Greg took all nine calls as recommended. **`check-rules`' own room had no host**: `rules-check-live`, made before W3, was taken over each run by the member rule PROJ-201 deletes, so it moved first (`276fba6`, a fresh hosted room per run, 177/0 live on today's rules). Then W3's contract half (five fallbacks out), six-character codes (four still join for 30 days), the quizmaster's lock (any time, no reaping while locked, kept across Another round), and Chaser and Double on `games/`. Emulator: 31/31 rules tests on the branch, and on master's rules exactly the three new ones fail. Live `check-rules` with the new cases on today's rules: the four expected flips fail. Waits for "go live". [`room-closing.md`](decisions/room-closing.md).
+
 ## 2026-12-15 — Live: #226 (gh-pages `bcde384`): Vite 8.4.4, on its own (PROJ-221)
 
 Greg asked whether to wait for phase 1's rules work; recommended not, since master's lockfile reinstalled the vulnerable Vite in every fresh checkout and a bundler change beside the riskiest rules change gives two suspects. On his yes: merged `d57ef83` 18:51:37Z, rules republished unchanged, Pages 19:03:13Z; live `index-CBzWr_Ng`, 11/11 JS/CSS and `index.html` byte-identical; `rank-harness` green. Headless Chrome is refused by App Check on the live site (403 at the token exchange), so no browser seat; a visible window with the automation flag off was rightly refused as getting round bot detection. Same answer: the room lock defaults off (D39).
@@ -104,16 +108,10 @@ Correction to Outstanding 12's close of 29 Oct: those four fast rounds were shor
 
 Greg's first round back (Theme Tunes E3JM): 22 of 99 answers auto-locked at 10.0s, five of seven players, and read as a broken clock; he kept lock-in and the reveal now says "not locked" (#189, [`lock-in.md`](decisions/lock-in.md)). #187 (PROJ-96): `lacksItsMaterial` (266 of 43,269 pool) and `US_SUBJECT` filters, seven retired by hand, 97 text ids seeded; Theme Tunes 21 out (041 heard as a random song, 20 from a private metadata review) and 21 in (101–128, privately found and second-reviewed, numbers only), still 65, seeded. #188 (PROJ-97): a worktree push had flipped the real repo to `bare`. On "go live": `release-2026-11-02`, merged `5e8240c`, rules unchanged, Pages 13:45:05Z, live `index-5KgGMvMQ`, 28/28 byte-identical. A sed during the theme work printed answers to themes 001, 003, 005 in a collapsed tool result. [`question-votes.md`](decisions/question-votes.md).
 
-## 2026-10-31 — Live: #184 (no new gh-pages commit): PR CI 8m25s → 6m11s (PROJ-93)
+## 2026-10-02 to 2026-10-31 — archived, one line each
 
-Alfred's brief, on Jira only (his notes never reached the Mac). Verify split so the shards wait on the build alone; `node_modules` and Chromium cached (`actions/cache` v5.1.0, pinned); seven shards, the Commentator's 258s the floor. First PR run 8m35s, **worse**, because dropping setup-node's `~/.npm` made a miss fetch from the registry (72–80s); restored. Cache hit 6m11s. Greg, "yeah to all": a master `warm` job, since master never builds and so never saved a cache, and `.githooks/pre-push` (installed by `prepare`, docs-only pushes skip, 15s green). The classifier refused auto-merge as a production deploy; on "go live", merged `8b9ebea`; Plan reused the PR's dist; site bytes unchanged, so gh-pages stays `b7871e4`, live `index-0q-ot5PS.js`. Master caches saved 17:55Z. PROJ-93 Done by hand. Rules files untouched, so no `check-rules`. [`ci-speed.md`](decisions/ci-speed.md).
-
-## 2026-10-30 — Live: #182 (gh-pages `b7871e4`): the styling pass (PROJ-83)
-
-Greg: "go live". One PR, three commits: the review's fixes (NEW sticker cascade, `color-scheme`, hover gated, focus ring, text floor, Start's hint), then the follow-ups (the "New leader" stamp wraps on phones; drawCard's `INK_DIM` and the select chevron caught up with the AA raise; **a `--ink: var(--ink)` cycle the first commit's token sweep had made**, caught by the drawCard colour test), then the scale (52 font-size declarations → 28, four breakpoints, 119 `rgb()` → `var()`/`color-mix()`, explicit Chakra Petch 600, dashed disabled buttons). Measured by snapshotting all 6,062 gallery elements before and after at 375 and 1280px — the snapshot caught the wordmark −15%, eyebrows +13%, the laptop question +10% and the podium numbers +15% before commit, all restored. Auto-merge on the `master: require CI` ruleset; merged `053af7e` 15:34Z; push run started itself; rules republished unchanged; Pages built 15:36:53Z, no hang. Live `index-0q-ot5PS.js`, 16/16 byte-identical; `check-rules` 164/0. PROJ-83 moved to Done by hand. Not seen in a live room.
-
-## 2026-10-02 to 2026-10-29 — archived, one line each
-
+- **2026-10-31** — [Live: #184 (no new gh-pages commit): PR CI 8m25s → 6m11s (PROJ-93)](recall/2026-10.md#2026-10-31--live-184-no-new-gh-pages-commit-pr-ci-8m25s--6m11s-proj-93)
+- **2026-10-30** — [Live: #182 (gh-pages `b7871e4`): the styling pass (PROJ-83)](recall/2026-10.md#2026-10-30--live-182-gh-pages-b7871e4-the-styling-pass-proj-83)
 - **2026-10-29** — [Live: release #179 (gh-pages `1598b08`): lock it in, and five more](recall/2026-10.md#2026-10-29--live-release-179-gh-pages-1598b08-lock-it-in-and-five-more)
 - **2026-10-29** — [The beacon's first real catch: a tab open across a deploy (PROJ-77)](recall/2026-10.md#2026-10-29--the-beacons-first-real-catch-a-tab-open-across-a-deploy-proj-77)
 - **2026-10-28** — [Rivals backfill written, test rounds left out](recall/2026-10.md#2026-10-28--rivals-backfill-written-test-rounds-left-out)
