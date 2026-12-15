@@ -52,6 +52,8 @@ export interface HostInputs {
   isHost: boolean;
   answersReady: boolean;
   clockExpired: boolean;
+  /** Every seat locked in on this opening, as the vault will see it. See `everyoneLockedIn`. */
+  everyoneLocked: boolean;
   /** A lamp is lit and that player's answer has not landed. See `answerStillInFlight`. */
   answerInFlight: boolean;
   confirmedAt: number | null;
@@ -98,6 +100,7 @@ function viewOf(inputs: HostInputs, now: number): HostView | null {
     isHost: inputs.isHost,
     answersReady: inputs.answersReady,
     clockExpired: inputs.clockExpired,
+    everyoneLocked: inputs.everyoneLocked,
     answerInFlight: inputs.answerInFlight,
     confirmedAt: inputs.confirmedAt,
     durationMs: inputs.durationMs,
@@ -110,7 +113,8 @@ function viewOf(inputs: HostInputs, now: number): HostView | null {
 }
 
 export function useHost(inputs: HostInputs): Host {
-  const { code, uid, room, isHost, answersReady, clockExpired, answerInFlight, confirmedAt, durationMs } = inputs;
+  const { code, uid, room, isHost, answersReady, clockExpired, everyoneLocked, answerInFlight, confirmedAt, durationMs } =
+    inputs;
   const { gameLog, finalTable, committed, opened, report } = inputs;
 
   const memoryRef = useRef<HostMemory>(FRESH_MEMORY);
@@ -199,6 +203,7 @@ export function useHost(inputs: HostInputs): Host {
     isHost,
     answersReady,
     clockExpired,
+    everyoneLocked,
     answerInFlight,
     confirmedAt,
     durationMs,

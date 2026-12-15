@@ -205,6 +205,7 @@ function Game() {
     played,
     lamps,
     answersReady,
+    everyoneLocked,
     presenceWorking,
     questionConfirmedAt,
     questionOriginAt,
@@ -217,6 +218,7 @@ function Game() {
     writeOwnSquad,
     writeOwnVote,
     writeBrowsing,
+    benchSeat,
   } = useRoom();
   const { packs, error: packsError } = usePackIndex();
 
@@ -368,6 +370,7 @@ function Game() {
     isHost: isQuizmaster,
     answersReady,
     clockExpired: clock.expired,
+    everyoneLocked,
     answerInFlight: room !== null && answerStillInFlight(room.players, room.answers, lamps),
     confirmedAt: questionConfirmedAt,
     durationMs,
@@ -997,6 +1000,7 @@ function Game() {
             onNext={() => void dispatch({ type: 'next', at: Date.now() }).catch(report)}
             onTable={() => void dispatch({ type: 'showTable' }).catch(report)}
             onVote={handleVote}
+            onBoot={(seat, booted) => void benchSeat(seat, booted).catch(report)}
             streak={uid ? streakOf(gameLog, uid, skippedIndices(room)) : 0}
           />
         )) ||

@@ -109,10 +109,14 @@ describe('freshness counts what Random Round takes from each source', () => {
   // Only Random Rounds in the window: two of fifteen and one of ten.
   const onlyRandom = [round('random', 1, 15), round('random', 2, 15), round('random', 3, 10)];
 
-  test('each source gets its quota of every Random Round: 3,3,3,2,2,2 of 15 and 2,2,2,2,1,1 of 10', () => {
+  test('each source gets its weighted share of every Random Round', () => {
+    // Eight weighted sources since 15 Dec 2026: 15 is 3,2,2,2,2,2,1,1 and 10 is
+    // 2,2,1,1,1,1,1,1. A fortnight that spans the change is counted at the new
+    // deal, so On the box reads a little busier than it was: an alarm early.
     const rows = freshness({
       packs: [
         { id: 'screens', title: 'On the box', ids: ids('m', 400) },
+        { id: 'picture', title: 'Fine Art', ids: ids('f', 49) },
         { id: 'sleeves', title: 'Sleeves', ids: ids('s', 200) },
         { id: 'prices', title: 'The Price Was Right', ids: ids('p', 150) },
       ],
@@ -121,18 +125,19 @@ describe('freshness counts what Random Round takes from each source', () => {
       now: NOW,
     });
     const row = (pack: string) => rows.find((entry) => entry.pack === pack);
-    // Sleeves is second in RANDOM_SOURCES: 3 + 3 + 2 = 8 in a fortnight.
-    expect(row('sleeves')).toMatchObject({ played: 3, playedRandom: 3, perWeek: 4 });
-    // The Price Was Right is last: 2 + 2 + 1 = 5.
-    expect(row('prices')).toMatchObject({ played: 3, playedRandom: 3, perWeek: 2.5 });
-    expect(row('screens')).toMatchObject({ perWeek: 4 });
+    // On the box, heaviest: 3 + 3 + 2 = 8 in a fortnight. Fine Art, lightest: 1 + 1 + 1.
+    expect(row('screens')).toMatchObject({ played: 3, playedRandom: 3, perWeek: 4 });
+    expect(row('picture')).toMatchObject({ played: 3, playedRandom: 3, perWeek: 1.5 });
+    // No longer sources, so Random Round takes nothing from them.
+    expect(row('sleeves')).toMatchObject({ played: 0, playedRandom: 0, perWeek: 0 });
+    expect(row('prices')).toMatchObject({ played: 0, playedRandom: 0, perWeek: 0 });
   });
 
   test('arms the alarm on a pack played only through Random Round', () => {
     // Before PROJ-204 this read played 0, so it could never be low.
     const [row] = freshness({
-      packs: [{ id: 'sleeves', title: 'Sleeves', ids: ids('s', 212) }],
-      asked: { sleeves: ids('s', 190) },
+      packs: [{ id: 'blanks', title: 'Blankety Blank', ids: ids('b', 148) }],
+      asked: { blanks: ids('b', 126) },
       rounds: onlyRandom,
       now: NOW,
     });
@@ -140,11 +145,11 @@ describe('freshness counts what Random Round takes from each source', () => {
   });
 
   test('a pack that is not a Random source gets nothing from them', () => {
-    // Fine Art is not in RANDOM_SOURCES. One question left and three Random
+    // Flags is not in RANDOM_SOURCES. One question left and three Random
     // Rounds in the window: still unplayed, still not low.
     const [row] = freshness({
-      packs: [{ id: 'picture', title: 'Fine Art', ids: ids('p', 49) }],
-      asked: { picture: ids('p', 48) },
+      packs: [{ id: 'flags', title: 'Flags', ids: ids('p', 76) }],
+      asked: { flags: ids('p', 75) },
       rounds: onlyRandom,
       now: NOW,
     });
@@ -152,18 +157,18 @@ describe('freshness counts what Random Round takes from each source', () => {
   });
 
   test('a short Random Round leaves out the sources its quota skips', () => {
-    // Four questions: 1,1,1,1,0,0, so Blankety Blank and The Price Was Right supply none.
+    // Four questions: 1,1,1,1,0,0,0,0, so Theme Tunes onwards supply none.
     const rows = freshness({
       packs: [
-        { id: 'catchphrase', title: 'Catchphrase', ids: ids('c', 50) },
         { id: 'blanks', title: 'Blankety Blank', ids: ids('b', 50) },
+        { id: 'themes', title: 'Theme Tunes', ids: ids('t', 50) },
       ],
       asked: {},
       rounds: [round('random', 1, 4)],
       now: NOW,
     });
-    expect(rows.find((row) => row.pack === 'catchphrase')).toMatchObject({ played: 1, perWeek: 0.5 });
-    expect(rows.find((row) => row.pack === 'blanks')).toMatchObject({ played: 0, perWeek: 0 });
+    expect(rows.find((row) => row.pack === 'blanks')).toMatchObject({ played: 1, perWeek: 0.5 });
+    expect(rows.find((row) => row.pack === 'themes')).toMatchObject({ played: 0, perWeek: 0 });
   });
 
   test('a share is not a round of that pack: round length stays its own rounds’ median', () => {
@@ -186,8 +191,8 @@ describe('freshness counts what Random Round takes from each source', () => {
 
   test('a Random Round older than the window counts for nothing', () => {
     const [row] = freshness({
-      packs: [{ id: 'sleeves', title: 'Sleeves', ids: ids('s', 212) }],
-      asked: { sleeves: ids('s', 190) },
+      packs: [{ id: 'blanks', title: 'Blankety Blank', ids: ids('b', 148) }],
+      asked: { blanks: ids('b', 126) },
       rounds: [round('random', 15)],
       now: NOW,
     });

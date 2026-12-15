@@ -75,6 +75,21 @@ export const HAND_BUILT_PACK_IDS = [
 ] as const;
 
 /**
+ * Packs no longer offered. Still in {@link PACK_IDS}, because kept rounds, the
+ * season and the asked history name them; their JSON stays published so a
+ * browser holding an old index can finish a round it started. Never in the
+ * lobby, never dealt by Random Round, and left out of `index.json`.
+ *
+ * Sleeves, 15 December 2026 (Greg): an album's cover bears almost no relation
+ * to its title, so the round played as a pick at random.
+ */
+export const RETIRED_PACK_IDS: readonly string[] = ['sleeves'];
+
+export function isRetiredPack(id: string): boolean {
+  return RETIRED_PACK_IDS.includes(id);
+}
+
+/**
  * Packs that play a sound a player must hear.
  *
  * Sleeves since 29 September 2026: a song from the album plays with the
@@ -350,7 +365,7 @@ export const PACK_META: Record<PackId, { title: string; blurb: string }> = {
   },
   random: {
     title: 'Random Round',
-    blurb: 'A picture, a tune, a Catchphrase and a price, shuffled into one round.',
+    blurb: 'Film and TV, tunes and themes, Catchphrase, blanks, artists, a painting and a trivia question, in one round.',
   },
   tags: {
     title: 'The Price is Right',

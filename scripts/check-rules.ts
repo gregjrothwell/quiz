@@ -61,6 +61,7 @@ import { planJoin } from '../src/engine/join';
 import type { Q1TraceDoc } from '../src/engine/q1Trace';
 import { reduce, type Action } from '../src/engine/reducer';
 import { createRoom, type QuizQuestion, type RoomState } from '../src/engine/state';
+import { writeLock } from '../src/lib/locks';
 import { toPersisted, toRoomState, toUpdate } from '../src/lib/roomDoc';
 
 /**
@@ -1899,6 +1900,7 @@ function buildChecks(probes: Probes): Check[] {
       run: () => get(ref(rtdb, '/')),
     },
     ...lobbyVoteChecks(rtdb, uid, `rules-check-${probeGameId}`),
+    ...earlyRevealChecks(db, uid, hostJoinedAt),
     {
       // Last, because it waits out a real gate. This is the direction that
       // ruins a quiz night rather than merely leaking one: if the vault never
@@ -1923,6 +1925,78 @@ function buildChecks(probes: Probes): Check[] {
         await setDoc(reveal, { answer: 'The right one' });
         // Deletable by design, so the next run can prove this again.
         return deleteDoc(reveal);
+      },
+    },
+  ];
+}
+
+/**
+ * The early reveal (docs/decisions/early-reveal.md), both directions, on
+ * LIVE_ROOM: a room made the way rooms were before W3, with one seat, this
+ * client's. Each check opens the question afresh, so a lock left by an earlier
+ * check, or an earlier run, belongs to another opening. The allow is the app's
+ * own path: answer, `writeLock`, then the vault, inside a two-minute window.
+ */
+function earlyRevealChecks(db: Firestore, uid: string, hostJoinedAt: number): Check[] {
+  const ownAnswer = doc(db, 'rooms', LIVE_ROOM, 'answers', uid);
+  const locks = doc(db, 'rooms', LIVE_ROOM, 'locks', PROBE_QUESTION);
+  const reveal = doc(db, 'rooms', LIVE_ROOM, 'reveal', PROBE_QUESTION);
+  const openedAt = async (): Promise<Timestamp> => {
+    const value: unknown = (await getDoc(doc(db, 'rooms', LIVE_ROOM))).get('openedAt');
+    if (!(value instanceof Timestamp)) throw new Error('LIVE_ROOM has no openedAt');
+    return value;
+  };
+  const answer = (): Promise<void> =>
+    setDoc(ownAnswer, { optionIndex: 0, elapsedMs: 4000, questionIndex: 0, at: serverTimestamp() });
+
+  return [
+    {
+      label: 'Firestore   · lock in for somebody else',
+      expect: 'deny',
+      hint: 'firestore.rules lets a player lock another seat in — one player could open the vault for the room',
+      run: async () => {
+        await openProbeQuestion(db, uid, LONG_WINDOW_SECS, hostJoinedAt);
+        await answer();
+        return writeLock(db, LIVE_ROOM, PROBE_QUESTION, 'not-my-uid', await openedAt());
+      },
+    },
+    {
+      label: 'Firestore   · lock in with no answer to this opening',
+      expect: 'deny',
+      hint: 'firestore.rules lets a lock stand without an answer to this question — a player could open '
+        + 'the vault for the room without committing to anything',
+      run: async () => {
+        // Re-opened: the answer above belongs to the opening before.
+        await openProbeQuestion(db, uid, LONG_WINDOW_SECS, hostJoinedAt);
+        return writeLock(db, LIVE_ROOM, PROBE_QUESTION, uid, await openedAt());
+      },
+    },
+    {
+      label: 'Firestore   · reveal before the clock with a seat not locked in',
+      expect: 'deny',
+      hint: 'firestore.rules opens the vault early without every seat locked in — the answer can be had '
+        + 'while somebody is still deciding',
+      run: async () => {
+        await openProbeQuestion(db, uid, LONG_WINDOW_SECS, hostJoinedAt);
+        await deleteDoc(locks);
+        await answer();
+        return setDoc(reveal, { answer: 'The right one' });
+      },
+    },
+    {
+      label: 'Firestore   · reveal before the clock once every seat has locked in',
+      expect: 'allow',
+      hint: 'the early reveal cannot complete — publish firestore.rules with `everyoneLocked` and the '
+        + '/locks block; the room then waits out the clock as it did before',
+      run: async () => {
+        await openProbeQuestion(db, uid, LONG_WINDOW_SECS, hostJoinedAt);
+        await deleteDoc(locks);
+        await answer();
+        await writeLock(db, LIVE_ROOM, PROBE_QUESTION, uid, await openedAt());
+        await setDoc(reveal, { answer: 'The right one' });
+        // Both deletable, so the next run can prove this again.
+        await deleteDoc(reveal);
+        return deleteDoc(locks);
       },
     },
   ];
@@ -2201,6 +2275,23 @@ function buildHostChecks(probes: HostProbes): Check[] {
       run: async () => {
         const all = await getDocs(collection(db, 'rooms', code, 'answers'));
         if (all.size !== 2) throw new Error(`host read ${all.size} answers, expected 2`);
+      },
+    },
+    {
+      // The boot (docs/decisions/early-reveal.md): a member booting the seats
+      // they are waiting on would open the vault early for themselves.
+      label: 'W3: a member cannot boot a seat',
+      expect: 'deny',
+      hint,
+      run: () => updateDoc(room(dbB), { [`benched.${uid}`]: true }),
+    },
+    {
+      label: 'W3: the host boots a seat, and brings it back',
+      expect: 'allow',
+      hint: 'firestore.rules refuses `benched` from the host — the quizmaster cannot boot a silent seat',
+      run: async () => {
+        await updateDoc(room(db), { [`benched.${uidB}`]: true });
+        return updateDoc(room(db), { [`benched.${uidB}`]: deleteField() });
       },
     },
     { label: 'W3: a member cannot move the phase', expect: 'deny', hint, run: () => updateDoc(room(dbB), { phase: 'reveal' }) },

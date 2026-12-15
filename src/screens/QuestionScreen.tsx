@@ -41,6 +41,7 @@ import {
   useCue,
   useSound,
 } from '../lib/sound';
+import { optionsAreWordy, promptClassName } from '../lib/textFit';
 import type { QuestionClock } from '../lib/useQuestionClock';
 import { useReducedMotion } from '../lib/useReducedMotion';
 import { BUZZ_CORRECT, BUZZ_WRONG, useBuzz } from '../lib/haptics';
@@ -125,6 +126,11 @@ interface QuestionScreenProps {
    * omitted.
    */
   onVote: (verdict: Verdict) => void;
+  /**
+   * The quizmaster's boot from the lamps: stop waiting for a seat, or bring it
+   * back (docs/decisions/early-reveal.md). Ignored on every other device.
+   */
+  onBoot?: (uid: string, booted: boolean) => void;
   /** Office date, `YYYY-MM-DD`. Defaults to today in London. */
   today?: string;
 }
@@ -179,6 +185,7 @@ export function QuestionScreen({
   onNext,
   onTable,
   onVote,
+  onBoot,
   streak = 0,
   today = todayIso(),
 }: QuestionScreenProps) {
@@ -856,7 +863,7 @@ export function QuestionScreen({
               {telling ? 'Tell us — there’s no right answer' : 'We asked the office…'}
             </p>
           ) : null}
-          <h1 key={question.id} className="prompt">
+          <h1 key={question.id} className={promptClassName(bonus ? BONUS_PROMPT : question.prompt)}>
             {bonus ? BONUS_PROMPT : question.prompt}
           </h1>
 
@@ -1087,7 +1094,7 @@ export function QuestionScreen({
               </p>
             ) : null}
 
-            <div className="podium">{tiles}</div>
+            <div className={optionsAreWordy(question.options) ? 'podium podium--wordy' : 'podium'}>{tiles}</div>
 
             </div>
           </div>
@@ -1140,6 +1147,8 @@ export function QuestionScreen({
             players={room.players}
             lit={lamps ?? new Set(Object.keys(room.answers))}
             youUid={youUid}
+            benched={room.benched}
+            onBoot={isQuizmaster ? onBoot : undefined}
           />
         )}
 

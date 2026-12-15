@@ -1,6 +1,6 @@
 # Random Round
 
-> **Owner: Greg Rothwell. Last updated: 20 October 2026. Budget: 250 lines.**
+> **Owner: Greg Rothwell. Last updated: 15 December 2026. Budget: 250 lines.**
 
 One round that deals questions from different round types — a picture, a tune, a Catchphrase, a price — instead of one pack. Parked 6 October 2026 ([`parked-ideas.md`](parked-ideas.md)); built 9 October on `cursor/random-round`, not played, not deployed.
 
@@ -65,3 +65,61 @@ No live Firebase: no `seed-vault`, `host-room`, `check-rules`, or `sync-harness`
 | 2,000 Ladder deals each at 10, 15 and 20, real packs | last question ~25% each across the four; 100% `hard` |
 
 **Not covered.** Whether a hard Blankety Blank or Tunes question is fair as a finale: four hard blanks and no hard tunes were played in the nine rounds. The next office rounds are the check (`read-games --pack random`). The deal is client-only: no rules change, nothing seeded.
+
+## 15 December 2026 — Sleeves out; what else is in it is Greg's call
+
+**Greg:** remove the album round altogether, "album covers bear almost no relation to the name so it's
+almost like a random pick"; and rethink what Random Round deals.
+
+**Built:** Sleeves is retired (`RETIRED_PACK_IDS` in `src/questions/types.ts`): out of `index.json`,
+the lobby (also from a stale cached index) and `RANDOM_SOURCES`. The id, `PACK_META` and
+`sleeves.json` stay, because kept rounds and the season name it and an open old bundle may still
+deal it. Random Round is now **five** sources, 2 each in a round of 10; the lobby's supply is five
+times the thinnest. `FINALE_SOURCES` is unchanged.
+
+**Measured** (130 kept rounds, 9 Sep–15 Dec; `.cache/early-reveal/random-mix.ts`; hit = right over
+seats, so a silent seat is a miss; a blind guess at four options is 25%):
+
+| Source | In Random: questions, hit | On its own: questions, hit |
+|---|---|---|
+| On the box | 114, **82%** | 160, 83% |
+| Catchphrase | 87, 72% | 125, 78% |
+| Name that Tune | 101, 70% | 145, 67% |
+| Blankety Blank | 78, 69% | 30, 72% |
+| Sleeves (retired) | 112, **36%** | 95, 44% |
+| The Price Was Right | 78, **32%** | 35, 44% |
+| Theme Tunes (not a source) | — | 60, 54% |
+| Name the Artist (not a source) | — | 10, 65% |
+| Higher or Lower (not a source, two options) | — | 15, 80% |
+
+Random Round is the most-played pack: 36 of 130 rounds. **The Price Was Right inside it hits 32%,
+next to Sleeves' 36% — the same complaint.** The open calls are on the decision page linked from the
+15 Dec clawd log; nothing beyond Sleeves was changed.
+
+## 15 December 2026, later — decided: eight sources, weighted
+
+**Greg**, on the decision page: take The Price Was Right out; add Theme Tunes, Name the Artist,
+General Knowledge and Fine Art; leave Higher or Lower out; weighted, not even; Sleeves retired,
+not deleted.
+
+**Built:** `RANDOM_SOURCES` is On the box, Catchphrase, Name that Tune, Blankety Blank, Theme
+Tunes, Name the Artist, General Knowledge, Fine Art. `quotasFor(count, weights)`: every source once,
+the rest by weight (`RANDOM_WEIGHTS` 4/4/4/2/2/2/1/1), largest remainder. A round of 10 is
+2,2,1,1,1,1,1,1; 15 is 3,2,2,2,2,2,1,1; 20 is 4,3,3,2,2,2,2,2; 25 is 4,4,4,3,3,3,2,2. 3/2/1 was
+tried first and gave 2,2,2,2,2,2,2,1 at 15, an even split in all but name. `FINALE_SOURCES` is
+unchanged (the four strongest).
+
+**A theme clip stops at 15s** inside Random Round (`THEME_CLIP_SECS`): the pack runs at 10 because
+a sung theme sings its name, Random Round runs at the lobby's window (up to 20), and the title audit
+listened over 15 ([`tv-themes.md`](tv-themes.md): 108 of 109 clean). Tunes keep their own
+`previewSeconds` (that audit covered the widest window).
+
+**Lobby supply:** the scarcest source at the share it is asked for, at the length that asks most:
+490 overall (Fine Art, 49 at 1 of 10), medium 220, easy 40 (Catchphrase, 8 easy at 2 of 10), hard
+0 (Fine Art has none; Random Round offers no hard level). **Freshness** counts each source at the
+new deal, so for a fortnight On the box reads a little busier than it was.
+
+**Checked:** no question id is shared between the eight sources (3,218 ids). `e2e/random-round.spec.ts`
+deals a round of 10 from `dist/`'s packs and checks the shares, the theme cap, and that no shelf
+shows Sleeves. **Not covered:** whether a hard Fine Art or General Knowledge question suits The
+Ladder's climb; neither can end the round.

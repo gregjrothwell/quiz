@@ -81,6 +81,35 @@ export function answerStillInFlight(
 }
 
 /**
+ * Whether the whole room has locked in on this opening of the question, so the
+ * reveal need not wait for the clock (docs/decisions/early-reveal.md).
+ *
+ * The same test the vault's rule makes (`everyoneLocked` in `firestore.rules`),
+ * so the host never asks for a reveal the rule would refuse: at least one lock,
+ * a lock for every seat the quizmaster has not booted, and **every** lock in the
+ * document stamped with this `openedAt` — a stale one from an earlier opening
+ * refuses there, so it refuses here. On top, every unbooted seat's answer must
+ * be in this device's hands, or the fold would score a room that has not
+ * reached it yet.
+ *
+ * A seat that never answers keeps the room on the clock until it is booted.
+ */
+export function everyoneLockedIn(
+  players: RoomState['players'],
+  answers: RoomState['answers'],
+  locks: Readonly<Record<string, number>>,
+  openedAtMs: number | null,
+  benched: Readonly<Record<string, true>> = {},
+): boolean {
+  if (Object.keys(players).length === 0 || openedAtMs === null) return false;
+  const stamps = Object.values(locks);
+  if (stamps.length === 0 || !stamps.every((stamp) => stamp === openedAtMs)) return false;
+  return Object.keys(players)
+    .filter((uid) => benched[uid] !== true)
+    .every((uid) => answers[uid] !== undefined && locks[uid] === openedAtMs);
+}
+
+/**
  * How long Mr Fries's card stays up before the host opens question one.
  * The answering clock starts at that open, so the wait is not part of it.
  * Not {@link IN_FLIGHT_HOLD_MS}, which waits for a lit lamp after the clock.
@@ -107,6 +136,11 @@ export interface HostView {
   answersReady: boolean;
   /** The question clock, as this device counts it. */
   clockExpired: boolean;
+  /**
+   * Every seat has locked in and the vault will say so: {@link everyoneLockedIn}
+   * over the locks this device heard from the server. The reveal is due at once.
+   */
+  everyoneLocked: boolean;
   /**
    * A seated player's lamp is lit and their answer has not landed. The clock
    * reveal waits for it — see {@link IN_FLIGHT_HOLD_MS}. The Reveal button
@@ -257,7 +291,10 @@ function retryFor(memory: HostMemory, key: string): HostMemory['retry'] {
  */
 export function revealDue(view: HostView, memory: HostMemory): OneDue {
   const { room, now } = view;
-  if (!view.isHost || room.phase !== 'question' || !view.clockExpired) {
+  // Everyone in before the buzzer: the vault's rule opens on the locks, not the
+  // clock, so neither the gate wait nor the in-flight hold below applies.
+  const early = !view.clockExpired && view.everyoneLocked;
+  if (!view.isHost || room.phase !== 'question' || !(view.clockExpired || early)) {
     return { move: null, memory, wakeInMs: null };
   }
 
@@ -277,10 +314,12 @@ export function revealDue(view: HostView, memory: HostMemory): OneDue {
     next = { ...next, timings };
   }
 
-  const wait = msUntilRevealGate({ confirmedAt: view.confirmedAt, durationMs: view.durationMs, now });
-  // The server has not acknowledged the question yet; the view changes when it does.
-  if (wait === null) return { move: null, memory: next, wakeInMs: null };
-  if (wait > 0) return { move: null, memory: next, wakeInMs: wait };
+  if (!early) {
+    const wait = msUntilRevealGate({ confirmedAt: view.confirmedAt, durationMs: view.durationMs, now });
+    // The server has not acknowledged the question yet; the view changes when it does.
+    if (wait === null) return { move: null, memory: next, wakeInMs: null };
+    if (wait > 0) return { move: null, memory: next, wakeInMs: wait };
+  }
 
   if (retry.exhausted) return { move: null, memory: next, wakeInMs: null };
   if (retry.notBefore !== null && now < retry.notBefore) {
@@ -290,7 +329,7 @@ export function revealDue(view: HostView, memory: HostMemory): OneDue {
   // Only the first attempt waits. A retry is a vault that already refused, and
   // holding it again would pile this wait onto the backoff.
   const notStarted = retry.n === 0 && retry.notBefore === null;
-  if (notStarted && view.answerInFlight && view.confirmedAt !== null) {
+  if (!early && notStarted && view.answerInFlight && view.confirmedAt !== null) {
     const holdEnds = view.confirmedAt + view.durationMs + REVEAL_GATE_SLACK_MS + IN_FLIGHT_HOLD_MS;
     if (now < holdEnds) return { move: null, memory: next, wakeInMs: holdEnds - now };
   }

@@ -39,6 +39,8 @@ import {
 } from '../engine/host';
 import { reduce, type Action } from '../engine/reducer';
 import { foldActions } from '../host/moves';
+import { everyoneLockedIn } from '../host/due';
+import { lockDocPath, lockStampsFrom, writeLock } from './locks';
 import { carryFirstMs, firstTouchOf, type AnswerDoc } from '../engine/answers';
 import {
   answerDocFrom,
@@ -146,6 +148,13 @@ export interface UseRoom {
    */
   answersReady: boolean;
   /**
+   * The early reveal (docs/decisions/early-reveal.md): every seat has locked in on
+   * this opening of the question in play, as the server's locks document says and
+   * as the vault's rule will read it, and every answer is in this device's hands.
+   * Heard only on the device that reveals; false everywhere else.
+   */
+  everyoneLocked: boolean;
+  /**
    * False when this device cannot write its presence entry, which means players
    * who close a tab will linger in the lobby. The game itself is unaffected.
    */
@@ -185,6 +194,12 @@ export interface UseRoom {
   writeOwnVote: (packId: PackId | null) => Promise<void>;
   /** The quizmaster's highlighted pack, shown to the room. */
   writeBrowsing: (packId: PackId | null) => Promise<void>;
+  /**
+   * The quizmaster boots a seat the room is waiting on, or brings it back. One
+   * field path, so it cannot clobber anything else on the room; the rules let
+   * only the host write it. docs/decisions/early-reveal.md.
+   */
+  benchSeat: (seat: string, booted: boolean) => Promise<void>;
 }
 
 function roomDoc(code: string) {
@@ -705,6 +720,51 @@ export function useRoom(): UseRoom {
 
   const isQuizmaster = Boolean(uid && room && resolveHost(room) === uid);
 
+  /*
+    The early reveal's locks, on the one device that reveals. One document per
+    question, so the listener moves with the question. Server snapshots only: a
+    cached or pending copy could say "everyone" before the vault's rule would.
+    A refused listener leaves the room on the clock, which is how it played
+    before this existed, so the error only clears what was heard.
+  */
+  const persistedPhase = persisted?.phase ?? null;
+  const persistedIndex = persisted?.index ?? 0;
+  const lockQuestionId =
+    persistedPhase === 'question' ? (persisted?.questions?.[persistedIndex]?.id ?? null) : null;
+  const lockFeedKey = code && lockQuestionId && isQuizmaster ? `${code}:${lockQuestionId}` : '';
+  const [heardLocks, setHeardLocks] = useState<{ key: string; stamps: Record<string, number> }>({
+    key: '',
+    stamps: {},
+  });
+  useEffect(() => {
+    if (!code || !lockQuestionId || !isQuizmaster) return;
+    const key = `${code}:${lockQuestionId}`;
+    return onSnapshot(
+      doc(firestore(), ...lockDocPath(code, lockQuestionId)),
+      { includeMetadataChanges: true },
+      (snapshot) => {
+        if (snapshot.metadata.fromCache || snapshot.metadata.hasPendingWrites) return;
+        setHeardLocks({ key, stamps: lockStampsFrom(snapshot.data()) });
+      },
+      () => setHeardLocks({ key, stamps: {} }),
+    );
+  }, [code, lockQuestionId, isQuizmaster]);
+
+  const everyoneLocked = Boolean(
+    room
+      && room.phase === 'question'
+      && answersReady
+      && lockFeedKey !== ''
+      && heardLocks.key === lockFeedKey
+      && everyoneLockedIn(
+        room.players,
+        room.answers,
+        heardLocks.stamps,
+        openedAtMillis(persisted ?? undefined),
+        room.benched,
+      ),
+  );
+
   const lamps = useMemo<ReadonlySet<string>>(() => {
     if (!room || room.phase !== 'question') return NO_LAMPS;
     const key = `${room.code}/${lampKey(room.gameId, room.index)}`;
@@ -1177,8 +1237,18 @@ export function useRoom(): UseRoom {
         true,
       ).catch(() => undefined);
       await written;
+
+      // The early reveal's lock, once the answer it vouches for has landed: the
+      // rule on `locks` reads that answer. Best-effort, as the lamp is: a lock
+      // that fails leaves the room on the clock, the way every round played
+      // before this, and never costs the answer. docs/decisions/early-reveal.md.
+      const openedAt = (persisted as { openedAt?: unknown } | null)?.openedAt;
+      const answered = currentQuestion(room);
+      if (answered && openedAt instanceof Timestamp) {
+        void writeLock(firestore(), code, answered.id, uid, openedAt).catch(() => undefined);
+      }
     },
-    [code, uid, room, tracer],
+    [code, uid, room, persisted, tracer],
   );
 
   /*
@@ -1226,6 +1296,14 @@ export function useRoom(): UseRoom {
     };
   }, [code, uid, watchingHost]);
 
+  const benchSeat = useCallback(
+    async (seat: string, booted: boolean): Promise<void> => {
+      if (!code) return;
+      await updateDoc(roomDoc(code), { [`benched.${seat}`]: booted ? true : deleteField() });
+    },
+    [code],
+  );
+
   const questionKey = room && room.phase === 'question' ? `${room.gameId ?? ''}:${room.index}` : null;
 
   return {
@@ -1239,6 +1317,7 @@ export function useRoom(): UseRoom {
     played: openedAtMillis(persisted ?? undefined) !== null,
     lamps,
     answersReady,
+    everyoneLocked,
     presenceWorking,
     questionConfirmedAt:
       questionKey !== null && questionConfirmed.key === questionKey ? questionConfirmed.at : null,
@@ -1259,5 +1338,6 @@ export function useRoom(): UseRoom {
     writeOwnSquad,
     writeOwnVote,
     writeBrowsing,
+    benchSeat,
   };
 }

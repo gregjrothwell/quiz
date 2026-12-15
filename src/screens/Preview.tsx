@@ -223,6 +223,50 @@ const LONG_ROUND: QuizQuestion[] = Array.from({ length: 15 }, (_, index) => ({
   difficulty: index > 9 ? 'hard' : index > 4 ? 'medium' : 'easy',
 }));
 
+/**
+ * A made-up question shaped like the wordiest the harvested packs hold:
+ * a prompt past 200 characters and options up to 80. Invented, so no vault
+ * answer reaches the bundle.
+ */
+const WORDY: QuizQuestion[] = [
+  {
+    id: 'wordy',
+    prompt:
+      'Railway historians have long argued over which of the early lines deserves the title. Counting only routes that carried fare-paying passengers behind a steam locomotive, which of these opened first in Britain?',
+    options: [
+      'The Stockton and Darlington Railway.',
+      'The Canterbury and Whitstable Railway, in Kent.',
+      'The Liverpool and Manchester Railway, the first to run entirely on a timetable.',
+      'The Swansea and Mumbles Railway, which began life as a horse-drawn tramway.',
+    ],
+    correctIndex: 0,
+    category: 'History',
+    difficulty: 'medium',
+  },
+];
+
+const EIGHT = Object.fromEntries(
+  ['Greg', 'Sam', 'Priya', 'Alex', 'Jo', 'Nadia', 'Tom', 'Rhian'].map((name, i) => [
+    name.toLowerCase(),
+    { name, joinedAt: 100 + i },
+  ]),
+);
+
+const WORDY_ANSWERS: RoomState['answers'] = {
+  greg: { optionIndex: 0, elapsedMs: 9_800 },
+  sam: { optionIndex: 1, elapsedMs: 6_300 },
+  priya: { optionIndex: 3, elapsedMs: 7_100 },
+  alex: { optionIndex: 2, elapsedMs: 11_200 },
+  jo: { optionIndex: 0, elapsedMs: 12_400 },
+  nadia: { optionIndex: 2, elapsedMs: 8_900 },
+  tom: { optionIndex: 3, elapsedMs: 13_600 },
+  rhian: { optionIndex: 2, elapsedMs: 10_400 },
+};
+
+const WORDY_DELTAS: Record<string, number> = {
+  greg: 1_000, sam: 0, priya: 0, alex: 0, jo: 900, nadia: 0, tom: 0, rhian: 0,
+};
+
 const CROWD = Object.fromEntries(
   ['Greg', 'Sam', 'Priya', 'Alex', 'Jo', 'Nadia', 'Tom', 'Rhian', 'Marcus', 'Bea'].map((name) => [
     name.toLowerCase(),
@@ -2180,6 +2224,120 @@ export function Preview() {
           shots={[TEST_SHOT]}
           onStart={noop}
           onLeave={noop}
+        />
+      ),
+    },
+    {
+      // Appended, so no scene the decision docs name by number moves. The shape
+      // of Science C4H5 question 4 (15 Dec 2026): a 207-character prompt and
+      // options up to 80, where the lecterns ran below the fold.
+      title: 'Question · a long question, long answers',
+      node: (
+        <QuestionScreen
+          room={mockRoom({
+            phase: 'question',
+            questionOpenedAt: 1_000,
+            durationSecs: 15,
+            questions: WORDY,
+            players: EIGHT,
+            answers: {
+              sam: { optionIndex: 1, elapsedMs: 6_300 },
+              priya: { optionIndex: 3, elapsedMs: 7_100 },
+            },
+          })}
+          youUid="nadia"
+          isQuizmaster={false}
+          clock={CLOCK}
+          revealed={false}
+          onAnswer={noop}
+          onReveal={noop}
+          onNext={noop}
+          onVote={noop}
+        />
+      ),
+    },
+    {
+      // The same question revealed: the long answers must not push the room's
+      // picks off the screen.
+      title: 'Reveal · long answers',
+      node: (
+        <QuestionScreen
+          room={mockRoom({
+            phase: 'reveal',
+            durationSecs: 15,
+            questions: WORDY,
+            players: EIGHT,
+            answers: WORDY_ANSWERS,
+            lastDeltas: WORDY_DELTAS,
+          })}
+          youUid="nadia"
+          isQuizmaster={false}
+          clock={CLOCK}
+          revealed
+          onAnswer={noop}
+          onReveal={noop}
+          onNext={noop}
+          onVote={noop}
+        />
+      ),
+    },
+    {
+      // A picture puts the four lecterns in one narrow column on its right,
+      // which is where the room's picks squeezed the options hardest (Greg,
+      // 15 Dec 2026). The fixture's invented sayings, a full office.
+      title: 'Reveal · a picture, eight picks',
+      node: (
+        <QuestionScreen
+          room={mockRoom({
+            phase: 'reveal',
+            durationSecs: 15,
+            packId: 'catchphrase',
+            packTitle: 'Catchphrase',
+            questions: [{ ...CATCHPHRASE_QUESTION, correctIndex: 3 }],
+            players: EIGHT,
+            answers: WORDY_ANSWERS,
+            lastDeltas: { greg: 0, sam: 0, priya: 1_000, alex: 0, jo: 0, nadia: 0, tom: 800, rhian: 0 },
+          })}
+          youUid="nadia"
+          isQuizmaster={false}
+          clock={CLOCK}
+          revealed
+          onAnswer={noop}
+          onReveal={noop}
+          onNext={noop}
+          onVote={noop}
+        />
+      ),
+    },
+    {
+      // The quizmaster's boot (15 Dec 2026): Bea and Rhian are still out, Tom
+      // has been booted, and the first tap on Rhian is asking.
+      title: 'Question · the quizmaster boots a silent seat',
+      node: (
+        <QuestionScreen
+          room={mockRoom({
+            phase: 'question',
+            questionOpenedAt: 1_000,
+            durationSecs: 15,
+            players: EIGHT,
+            answers: {
+              greg: { optionIndex: 0, elapsedMs: 2_100 },
+              sam: { optionIndex: 1, elapsedMs: 3_300 },
+              priya: { optionIndex: 3, elapsedMs: 4_000 },
+              alex: { optionIndex: 2, elapsedMs: 4_400 },
+              jo: { optionIndex: 0, elapsedMs: 5_200 },
+            },
+            benched: { tom: true },
+          })}
+          youUid="greg"
+          isQuizmaster
+          clock={CLOCK}
+          revealed={false}
+          onAnswer={noop}
+          onReveal={noop}
+          onNext={noop}
+          onVote={noop}
+          onBoot={noop}
         />
       ),
     },

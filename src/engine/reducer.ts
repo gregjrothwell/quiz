@@ -336,6 +336,8 @@ function start(
     lastSteal: null,
     lastPicks: {},
     rightAnswers: {},
+    // A boot lasts the round it was made in.
+    benched: {},
     // The titles have done their job the moment the first question is up, and
     // leaving them on the document would put them back on screen at the end of
     // the round, when `reset` returns the room to the lobby. The chaser card
@@ -783,6 +785,7 @@ function reset(state: RoomState): RoomState {
     lastSteal: null,
     lastPicks: {},
     rightAnswers: {},
+    benched: {},
     form: null,
     chaserIntro: null,
     scores: Object.fromEntries(Object.keys(state.players).map((uid) => [uid, 0])),

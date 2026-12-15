@@ -12,6 +12,7 @@ import {
   IN_FLIGHT_HOLD_MS,
   answerStillInFlight,
   dueNow,
+  everyoneLockedIn,
   failed,
   keepDue,
   openQuestionMove,
@@ -62,6 +63,7 @@ function baseView(overrides: Partial<HostView> = {}): HostView {
     isHost: true,
     answersReady: true,
     clockExpired: true,
+    everyoneLocked: false,
     answerInFlight: false,
     confirmedAt: CONFIRMED_AT,
     durationMs: DURATION_MS,
@@ -84,6 +86,72 @@ const opens = (moves: HostMove[]): HostMove[] => moves.filter((move) => move.kin
 function beaten(at: number): HostMemory {
   return { ...FRESH_MEMORY, beatAt: at };
 }
+
+describe('the early reveal: everyone locked in before the buzzer', () => {
+  // docs/decisions/early-reveal.md. The vault's rule opens on the locks, so the
+  // host asks at once, with no gate wait and no in-flight hold.
+  const OPENED = 50_000;
+  const ANSWER = { optionIndex: 0, elapsedMs: 3_000 };
+  const both = { host: ANSWER, ann: ANSWER };
+
+  test('is due at once, mid-clock, when every seat is locked', () => {
+    const now = CONFIRMED_AT + 4_000;
+    const due = dueNow(view({ clockExpired: false, everyoneLocked: true, now }), beaten(now));
+    expect(reveals(due.moves)).toEqual([{ kind: 'reveal', key: 'g1:0', questionId: 'q0', manual: false }]);
+  });
+
+  test('does not wait for the gate or the in-flight hold', () => {
+    const now = CONFIRMED_AT + 4_000;
+    const due = dueNow(view({ clockExpired: false, everyoneLocked: true, answerInFlight: true, now }), beaten(now));
+    expect(reveals(due.moves)).toHaveLength(1);
+  });
+
+  test('not while anyone is still out: the clock decides, as before', () => {
+    const now = CONFIRMED_AT + 4_000;
+    expect(reveals(dueNow(view({ clockExpired: false, everyoneLocked: false, now }), beaten(now)).moves)).toEqual([]);
+  });
+
+  test('still only on the host, and only once the answers have been heard', () => {
+    const now = CONFIRMED_AT + 4_000;
+    const early = { clockExpired: false, everyoneLocked: true, now };
+    expect(reveals(dueNow(view({ ...early, isHost: false }), beaten(now)).moves)).toEqual([]);
+    expect(reveals(dueNow(view({ ...early, answersReady: false }), beaten(now)).moves)).toEqual([]);
+  });
+
+  test('everyoneLockedIn: every seat answered and locked on this opening', () => {
+    const players = questionRoom().players;
+    expect(everyoneLockedIn(players, both, { host: OPENED, ann: OPENED }, OPENED)).toBe(true);
+  });
+
+  test('everyoneLockedIn: false with a seat unlocked, unanswered, or on an earlier opening', () => {
+    const players = questionRoom().players;
+    expect(everyoneLockedIn(players, both, { host: OPENED }, OPENED)).toBe(false);
+    expect(everyoneLockedIn(players, { host: ANSWER }, { host: OPENED, ann: OPENED }, OPENED)).toBe(false);
+    expect(everyoneLockedIn(players, both, { host: OPENED, ann: OPENED - 1 }, OPENED)).toBe(false);
+  });
+
+  test('everyoneLockedIn: a stale lock from somebody not seated refuses, as the vault does', () => {
+    // The rule checks every value in the document, not only the seats'.
+    const players = questionRoom().players;
+    expect(everyoneLockedIn(players, both, { host: OPENED, ann: OPENED, gone: OPENED - 9_000 }, OPENED)).toBe(false);
+    expect(everyoneLockedIn(players, both, { host: OPENED, ann: OPENED, guest: OPENED }, OPENED)).toBe(true);
+  });
+
+  test('everyoneLockedIn: a booted seat is not waited for, and keeps nothing else from counting', () => {
+    const players = questionRoom().players;
+    // Ann never answered; the quizmaster booted her.
+    expect(everyoneLockedIn(players, { host: ANSWER }, { host: OPENED }, OPENED, { ann: true })).toBe(true);
+    expect(everyoneLockedIn(players, { host: ANSWER }, { host: OPENED }, OPENED, {})).toBe(false);
+    // Booting does not excuse a stale stamp, nor the need for one lock at all.
+    expect(everyoneLockedIn(players, { host: ANSWER }, { host: OPENED, ann: OPENED - 1 }, OPENED, { ann: true })).toBe(false);
+    expect(everyoneLockedIn(players, {}, {}, OPENED, { host: true, ann: true })).toBe(false);
+  });
+
+  test('everyoneLockedIn: never for an empty room or an unknown opening', () => {
+    expect(everyoneLockedIn({}, {}, {}, OPENED)).toBe(false);
+    expect(everyoneLockedIn(questionRoom().players, both, { host: OPENED, ann: OPENED }, null)).toBe(false);
+  });
+});
 
 describe('the reveal on the clock', () => {
   test('is due once the clock has run out and the gate is open', () => {

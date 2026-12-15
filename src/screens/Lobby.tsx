@@ -316,8 +316,8 @@ export function Lobby({
       {muted ? (
         <div className="stack">
           <p className="muted hint">
-            Sound is off. Name that Tune and Classical are silent unless you turn it on,
-            and Sleeves plays a song from the album.
+            Sound is off. Name that Tune, Theme Tunes, Name the Artist and Classical are
+            silent unless you turn it on, and Random Round deals all three.
           </p>
           <div className="btn-row">
             <button type="button" className="btn" onClick={toggle}>
@@ -517,17 +517,18 @@ export function Lobby({
                     })}
                   </div>
                   {/*
-                    Worth saying, because it is the one thing about this game that
-                    surprises people who have played Polly: nobody can cut a question
-                    short, including the quizmaster. The answer is not on any device
-                    until the window has closed. See docs/decisions/answer-window.md.
+                    Worth saying, because it surprises people who have played Polly:
+                    the quizmaster cannot cut a question short. The answer is not on
+                    any device until the window has closed, or until everyone has
+                    locked in (15 Dec 2026). See docs/decisions/answer-window.md and
+                    docs/decisions/early-reveal.md.
                   */}
                   <p className="muted hint">
                     {lockedDuration !== null
                       ? `${selected?.title ?? 'This pack'} always runs at ${lockedDuration} seconds — any longer and the clips start singing their own titles. `
                       : null}
-                    Every question runs the full {plan.durationSecs} seconds — the answer is locked away
-                    until then, so it can&rsquo;t be revealed early.
+                    Each question runs {plan.durationSecs} seconds, or until everyone has locked in — the
+                    answer is locked away until then, so the quizmaster can&rsquo;t reveal it early.
                   </p>
                 </div>
 

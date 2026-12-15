@@ -23,7 +23,7 @@ export const SHOW_ROUNDS: readonly PackId[] = [
   'tunes',
   'themes',
   'catchphrase',
-  'sleeves',
+  // Sleeves retired 15 December 2026 (`RETIRED_PACK_IDS`).
   'artists',
   'blanks',
   'prices',

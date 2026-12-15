@@ -8,7 +8,7 @@
  * stopped being picked. docs/decisions/pack-freshness.md.
  */
 
-import { RANDOM_SOURCES, quotasFor } from '../src/engine/randomRound';
+import { RANDOM_SOURCES, randomQuotas } from '../src/engine/randomRound';
 
 /** A published pack: its id, its title, and the ids of every question in it. */
 export interface PackIds {
@@ -82,14 +82,16 @@ const floorTenth = (value: number) => Math.floor(value * 10) / 10;
  * What one round took from each pack: all of it from its own pack, or, for a
  * Random Round, each source's share.
  *
- * **The share is the engine's own {@link quotasFor} over {@link RANDOM_SOURCES}**,
- * so a change to the deal changes this too: 15 is 3,3,3,2,2,2 and 10 is
- * 2,2,2,2,1,1. It is what the deal asks of each source; one that ran short
- * would have supplied less, which the record cannot show.
+ * **The share is the engine's own {@link randomQuotas} over {@link RANDOM_SOURCES}**,
+ * so a change to the deal changes this too, for rounds already played as well:
+ * since 15 December 2026, eight weighted sources, so 10 is 2,2,1,1,1,1,1,1 and
+ * 15 is 3,2,2,2,2,2,1,1. A fortnight that spans a change is counted at the new
+ * deal. It is what the deal asks of each source; one that ran short would have
+ * supplied less, which the record cannot show.
  */
 export function takenBy(round: PlayedRound): Taken[] {
   if (round.packId !== 'random') return [{ pack: round.packId, questions: round.questions, random: false }];
-  const quotas = quotasFor(round.questions, RANDOM_SOURCES.length);
+  const quotas = randomQuotas(round.questions);
   return RANDOM_SOURCES.flatMap((source, index) => {
     const share = quotas[index] ?? 0;
     return share > 0 ? [{ pack: source, questions: share, random: true }] : [];

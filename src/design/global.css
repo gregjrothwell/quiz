@@ -78,6 +78,11 @@
   /* The question on a laptop, where it has to sit above the fold at 1280×720
      with four options under it. Its own step rather than the nearest. */
   --display-question: clamp(2.1rem, 3.4vw, 3rem);
+  /* The same question when it is long: two steps down, by its length
+     (`src/lib/textFit.ts`). A 207-character prompt at the step above ran to six
+     lines on a laptop and put the lecterns under the bottom bar (15 Dec 2026). */
+  --display-question-long: clamp(1.25rem, 2.4vw, 2.1rem);
+  --display-question-longer: clamp(1.15rem, 1.9vw, 1.7rem);
   /* The countdown ring, and the height its cell in the question header keeps
      once the ring has gone (`.qhead__clock`). One number so they cannot drift. */
   --clock-size: clamp(3.6rem, 12vw, 5.4rem);
@@ -1784,6 +1789,19 @@ select.input option {
   text-shadow: 0 2px 24px rgb(0 0 0 / 0.9);
 }
 
+/* A long question steps down rather than pushing its lecterns off the screen.
+   Two classes, so it outranks the laptop's `.prompt` size further down. */
+.prompt.prompt--long {
+  font-size: var(--display-question-long);
+  line-height: 1.2;
+}
+
+.prompt.prompt--longer {
+  font-size: var(--display-question-longer);
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
 .still {
   margin: 0.5rem 0 0;
   max-width: min(100%, 28rem);
@@ -2063,6 +2081,40 @@ select.input option {
      opposite of the complaint — and squares were never the small ones. */
   .qsplit--split .still--square {
     max-width: min(100%, 28rem);
+  }
+
+  /* Four lecterns stacked in the narrow column were taller than the picture
+     beside them: before anybody answered, the last one sat under the bottom bar
+     on a 1536 × 730 laptop (Catchphrase 107px, Sleeves 50px, 15 Dec 2026). The
+     same lecterns, tighter, and without the hover key hint, which took a fifth
+     of the text's width here; the legend under the round still says A–D. */
+  .qsplit--split .podium {
+    gap: 0.5rem;
+  }
+
+  .qsplit--split .tile {
+    padding: 0.75rem 1rem 0.9rem;
+    gap: 0.75rem;
+  }
+
+  .qsplit--split .tile__letter {
+    width: 2.4rem;
+    height: 2.4rem;
+    font-size: var(--text-xl);
+  }
+
+  .qsplit--split .tile__text {
+    font-size: var(--text-md);
+  }
+
+  .qsplit--split .tile__key {
+    display: none;
+  }
+
+  /* At the reveal the picks row is what stacks up, four times over. */
+  .qsplit--split .tile--crowd {
+    row-gap: 0.3rem;
+    padding-bottom: 0.75rem;
   }
 }
 
@@ -2548,6 +2600,31 @@ select.input option {
      it, rather than the crowd holding its width and spilling past the edge.
      The option text gives way first (`.tile__text`). */
   min-width: 0;
+}
+
+/*
+ * The room's picks on a lectern, at the reveal. When they and the option cannot
+ * share a row, the picks take a row of their own under it, still at the trailing
+ * edge, instead of squeezing the option to a word a line. On 15 December 2026 an
+ * 80-character option beside three picks stood 318px tall and pushed the room's
+ * picks under the bottom bar; in a picture round's narrow column, four words
+ * beside two picks took four lines. Gallery: "Reveal · long answers" and
+ * "Reveal · a picture, eight picks".
+ */
+.tile--crowd {
+  flex-wrap: wrap;
+  row-gap: 0.45rem;
+}
+
+/* The option keeps at least this much beside the picks, or the picks move down.
+   One pick beside a short option still shares the row, as it always did. */
+.tile--crowd .tile__text {
+  flex: 1 100 9rem;
+}
+
+/* On a row of its own the crowd may use all of it. */
+.tile--crowd .tile__crowd {
+  max-width: 100%;
 }
 
 .tile__pick {
@@ -3945,7 +4022,53 @@ select.input option {
   transform: translateY(-50%);
 }
 
+/*
+  The quizmaster's boot (docs/decisions/early-reveal.md): a waited-on name is a
+  button on their screen only. Same pill, same 44px hit area as the verdicts.
+  Asking is the amber of a pick not yet locked; booted is struck through.
+*/
+.lamp--boot {
+  cursor: pointer;
+  font: inherit;
+  font-family: var(--tech);
+  font-weight: 700;
+  font-size: var(--text-2xs);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  position: relative;
+}
+
+.lamp--boot::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 44px;
+  transform: translateY(-50%);
+}
+
+.lamp--boot:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
+}
+
+.lamp--asking {
+  border-color: var(--amber);
+  color: var(--amber-bright);
+}
+
+.lamp--out {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
 @media (hover: hover) {
+  .lamp--boot:hover:not(.lamp--asking) {
+    border-color: var(--amber);
+    color: var(--ink);
+  }
+
   .lamp--vote:hover:not(.lamp--in) {
     border-color: var(--cyan);
     color: var(--ink);
@@ -4331,6 +4454,12 @@ select.input option {
 
   .tile__text {
     font-size: var(--text-lg);
+  }
+
+  /* An option past 40 characters wrapped to three lines at the size above
+     (`src/lib/textFit.ts`); every lectern steps down together, so they match. */
+  .podium--wordy .tile__text {
+    font-size: var(--text-md);
   }
 
   /* Keyboard hint, revealed on hover so it never competes with the answer. */
