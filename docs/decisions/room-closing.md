@@ -2,8 +2,8 @@
 
 > **Owner: Greg Rothwell. Last updated: 15 December 2026. Budget: 250 lines.**
 
-**Status: BUILT, not live** (15 Dec 2026, branch `feat/close-the-room-PROJ-201`).
-Merging deploys, so it waits for "go live". Four parts, one rules release, because three
+**Status: LIVE, 15 December 2026** (#230, merge `7539348`, rules published by CI 20:09:56Z,
+gh-pages `cf54008`, live `index-CsTXakzL`, byte-identical to master's build), on Greg's go-live. Four parts, one rules release, because three
 of them edit `firestore.rules`: PROJ-201 (W3's contract half), PROJ-235 (six-character
 codes), PROJ-236 (the quizmaster's lock), PROJ-237 (Beat the Chaser and The Double on
 the game record). Phase 1 of [`public-launch.md`](public-launch.md), under D13, D22 and D39.
@@ -81,7 +81,7 @@ reaper leaves a locked room alone and only Leave removes a seat.
 | C5 | `presence.test.ts`: a locked lobby reaps nobody | unit |
 | B1–B3 | `roomCode.test.ts`: six made, four and six accepted, five and seven refused, a typed gap dropped, links, groups | unit |
 | D1–D4 | `gameRecord.test.ts`, `game-report.test.ts`; "PROJ-237" through `foldGameRecord` + `keepGameRecord` in the emulator; `beat-the-chaser.spec.ts` reads the kept record after a real round | unit, emulator |
-| live | `check-rules` both ways, `host-room`, `rank-harness`, `sync-harness 10` after the publish (B4); the first office round (`read-errors`, `read-games`) | **after "go live"** |
+| live | After the publish: `check-rules` **185/0** (every flip now passes); `rank-harness` green in six-character room NRG69U and `sync-harness 10` 10/10 (B4). `host-room` **not run**: it needs a browser joiner, and App Check refuses this machine's automated browsers. The first office round (`read-errors`, `read-games`) is the browser check | live 15 Dec; **office round to come** |
 
 **Before and after, emulator.** Against master's rules the three new rules tests fail, and
 nothing else does: create with no host is allowed; a lock that is not a bool is accepted
@@ -97,6 +97,11 @@ failing only because the wrongly allowed stranger was still seated; that case no
 leftover seat first. The deny "chaserEnabled written false" passes on today's rules for the
 wrong reason (an unknown key), and only means something once the rule exists. Each run before
 the publish leaves a `rules-check-n-*` room already expired, which `prune-rooms` clears.
+
+**PR CI caught one more hostless room** (shard 2): `slop-cannon.spec.ts` B4 built its room as
+`{ ...base, ...toPersisted(loaded) }`, so `toPersisted`'s null `hostUid` overwrote the host. The
+contract refused it, correctly; the test now puts `hostUid` after the spread (`f91d5e7`). The
+local run had not included that spec. A grep for the spread-last pattern found no other.
 
 **A and C only tighten**, so no allow case can fail before them: every allow for those two
 passes before and after, through the client's own path. D's allow is the one that flips.
