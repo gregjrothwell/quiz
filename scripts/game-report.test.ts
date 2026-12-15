@@ -2,6 +2,7 @@ import { describe, expect, test } from 'vitest';
 import type { GameRecord, RecordedQuestion } from '../src/engine/gameRecord';
 import {
   median,
+  chaserFlag,
   parseGameRecord,
   revealCost,
   summariseGame,
@@ -173,6 +174,43 @@ describe('parseGameRecord', () => {
   test('keeps doubleOf, which is how round two names round one', () => {
     expect(parseGameRecord({ ...FOUR_SEATS, doubleOf: 'round-one' })?.doubleOf).toBe('round-one');
     expect(parseGameRecord({ ...FOUR_SEATS, doubleOf: 4 })).toEqual(FOUR_SEATS);
+  });
+
+  test('keeps Mr Fries and the Double, and drops a malformed flag or pick (PROJ-237)', () => {
+    // #given a round against Mr Fries, round one of a double, with one pick on q1
+    const [first, ...rest] = FOUR_SEATS.questions;
+    if (!first) throw new Error('fixture has no questions');
+    const kept = {
+      ...FOUR_SEATS,
+      chaserEnabled: true as const,
+      doubleEnabled: true as const,
+      questions: [{ ...first, chaser: { pick: 2, roomTook: true } }, ...rest],
+    };
+
+    // #then it reads back whole
+    expect(parseGameRecord(kept)).toEqual(kept);
+
+    // #and a flag that is not `true`, or a half-written pick, is left off
+    const bent = parseGameRecord({
+      ...FOUR_SEATS,
+      chaserEnabled: 'yes',
+      doubleEnabled: false,
+      questions: [{ ...first, chaser: { pick: 'B' } }, ...rest],
+    });
+    expect(bent).toEqual(FOUR_SEATS);
+  });
+
+  test('summarises a round against Mr Fries as the office against him', () => {
+    // #given one question the room took and Mr Fries got, one neither did
+    const [first] = FOUR_SEATS.questions;
+    if (!first) throw new Error('fixture has no questions');
+    const questions = [
+      { ...first, correctIndex: 1, chaser: { pick: 1, roomTook: true } },
+      { ...first, id: 'q-two', correctIndex: 0, chaser: { pick: 3, roomTook: false } },
+    ];
+
+    // #then each side has one
+    expect(chaserFlag(questions)).toBe('The office 1 – 1 Mr Fries');
   });
 
   test('ignores the server stamp, which is not part of the record', () => {

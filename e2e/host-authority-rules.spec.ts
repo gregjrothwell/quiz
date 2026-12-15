@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test';
 import { ref as rtdbRef, get as rtdbGet, set as rtdbSet } from 'firebase/database';
 import {
   collection,
+  deleteDoc,
   deleteField,
   doc,
   getDoc,
@@ -21,6 +22,8 @@ import { planJoin } from '../src/engine/join';
 import { reduce, type Action } from '../src/engine/reducer';
 import { randomRoomCode } from '../src/engine/roomCode';
 import { createRoom, type QuizQuestion, type RoomState } from '../src/engine/state';
+import { foldGameRecord } from '../src/engine/gameRecord';
+import { keepGameRecord } from '../src/lib/gameRecords';
 import { toPersisted, toRoomState, toUpdate } from '../src/lib/roomDoc';
 import { isolateFiles } from './isolate';
 import { admin, player, seedVault, type Player } from './nodeClient';
@@ -91,13 +94,15 @@ async function hostedRoom(host: Player, code = randomRoomCode()): Promise<string
   return code;
 }
 
-/** A room as every client before W3 made one: no `hostUid`. */
+/**
+ * A room as every client before W3 made one: no `hostUid`. Made with the Admin
+ * SDK, because the create rule has refused one since the contract (PROJ-201).
+ */
 async function legacyRoom(host: Player, code = randomRoomCode()): Promise<string> {
   const fresh = reduce(createRoom(code), { type: 'join', uid: host.uid, name: 'Host', at: Date.now() });
-  await setDoc(roomRef(host.db, code), {
-    ...toPersisted(fresh),
-    expiresAt: Timestamp.fromMillis(Date.now() + 60 * 60 * 1000),
-  });
+  await admin()
+    .doc(`rooms/${code}`)
+    .set({ ...toPersisted(fresh), expiresAt: AdminTimestamp.fromMillis(Date.now() + 60 * 60 * 1000) });
   return code;
 }
 
@@ -454,14 +459,137 @@ test('AC8/AC9: a claim is refused while the beat is fresh and allowed once it is
   expect(await denied(updateDoc(roomRef(host.db, code), { phase: 'scoreboard' }))).toBe(true);
 });
 
-test('AC11: a room made before the deploy plays on under the member rule', async () => {
+/*
+  PROJ-201, W3's contract half (15 Dec 2026). Until then a room with no host
+  fell back to the any-member rule in five places: create, update, listing the
+  answers, the vault reveal, and clearing locks. Each deny below passed the
+  other way before the change. The allow cases are the rest of this file: every
+  hosted path still runs, through the client's own `reduce` + `toUpdate`.
+*/
+test('PROJ-201: a room with no host can be read, and nothing else', async () => {
+  // A1: the create rule wants the creator as host.
+  const bare = randomRoomCode();
+  const fresh = reduce(createRoom(bare), { type: 'join', uid: host.uid, name: 'Host', at: Date.now() });
+  expect(await denied(setDoc(roomRef(host.db, bare), toPersisted(fresh))), 'create with no host').toBe(true);
+  expect(
+    await denied(setDoc(roomRef(host.db, bare), { ...toPersisted(fresh), hostUid: ann.uid })),
+    'create naming somebody else',
+  ).toBe(true);
+  await setDoc(roomRef(host.db, bare), { ...toPersisted(fresh), hostUid: host.uid });
+
+  // A2: a room made the old way, with a question open and its window closed.
   const code = await legacyRoom(host);
-  await join(ann, code, 'Ann');
-  await start(host, code, 60);
-  await answer(ann, code, 0);
-  // Any member may still move the game on and read every answer.
-  await updateDoc(roomRef(ann.db, code), { phase: 'reveal' });
-  expect((await getDocs(collection(ann.db, 'rooms', code, 'answers'))).size).toBe(1);
+  await admin()
+    .doc(`rooms/${code}`)
+    .update({
+      phase: 'question',
+      questions: QUESTIONS,
+      index: 0,
+      durationSecs: 5,
+      openedAt: AdminTimestamp.fromMillis(Date.now() - 30_000),
+    });
+  await seedVault(code);
+  await admin().doc(`rooms/${code}/answers/${host.uid}`).set({ optionIndex: 0, elapsedMs: 1200, questionIndex: 0 });
+  await admin().doc(`rooms/${code}/locks/${QUESTIONS[0]!.id}`).set({ [host.uid]: AdminTimestamp.now() });
+
+  // Readable, as any room is: joining reads before it writes.
+  expect((await state(host, code)).phase).toBe('question');
+  expect((await getDoc(doc(host.db, 'rooms', code, 'answers', host.uid))).exists()).toBe(true);
+
+  // Nothing else, not even from the member who made it.
+  expect(await denied(updateDoc(roomRef(host.db, code), { phase: 'reveal' })), 'member write').toBe(true);
+  expect(await denied(join(ann, code, 'Ann')), 'join').toBe(true);
+  expect(await denied(getDocs(collection(host.db, 'rooms', code, 'answers'))), 'list the answers').toBe(true);
+  expect(
+    await denied(setDoc(doc(host.db, 'rooms', code, 'reveal', QUESTIONS[0]!.id), { answer: 'First' })),
+    'ask the vault',
+  ).toBe(true);
+  expect(
+    await denied(deleteDoc(doc(host.db, 'rooms', code, 'locks', QUESTIONS[0]!.id))),
+    'clear the locks',
+  ).toBe(true);
+});
+
+/*
+  PROJ-236, the quizmaster's lock (D22, D39). Off by default; while it is on,
+  nobody new takes a seat. The deny (a stranger into a locked room) passed the
+  other way before the change; the allows are what a real room does around it.
+*/
+test('PROJ-236: the lock is off by default, the host\'s alone, and keeps strangers out', async () => {
+  const code = await hostedRoom(host);
+  const carol = await player();
+  try {
+    // C1: open by default, and a round already running can be joined (D39).
+    await join(ann, code, 'Ann');
+    await start(host, code, 60);
+    await join(bob, code, 'Bob');
+
+    // C2: a member cannot lock it; the host can, the way `lockRoom` writes it.
+    expect(await denied(updateDoc(roomRef(ann.db, code), { locked: true })), 'member locks').toBe(true);
+    expect(await denied(updateDoc(roomRef(host.db, code), { locked: 'yes' })), 'not a bool').toBe(true);
+    await updateDoc(roomRef(host.db, code), { locked: true });
+    expect((await state(host, code)).locked).toBe(true);
+
+    // C3: nobody new takes a seat.
+    expect(await denied(join(carol, code, 'Carol')), 'stranger joins a locked room').toBe(true);
+
+    // C4: a seated player's rejoin and answer still land.
+    await join(ann, code, 'Ann');
+    await answer(ann, code, 1);
+
+    // The host opens it again, and the stranger is in.
+    await updateDoc(roomRef(host.db, code), { locked: deleteField() });
+    await join(carol, code, 'Carol');
+    expect(Object.keys((await state(host, code)).players)).toContain(carol.uid);
+  } finally {
+    await carol.close();
+  }
+});
+
+/*
+  PROJ-237 (D13): Beat the Chaser and The Double on the record. The allow is
+  the client's own fold and write (`foldGameRecord`, `keepGameRecord`), which
+  `gameOk` refused before the change for keys it did not know.
+*/
+test('PROJ-237: a round against Mr Fries, in a Double, is kept; a bent flag is not', async () => {
+  const code = randomRoomCode();
+  const room: RoomState = {
+    ...createRoom(code),
+    phase: 'finished',
+    players: { [host.uid]: { name: 'Host', joinedAt: 1 }, [ann.uid]: { name: 'Ann', joinedAt: 2 } },
+    packId: 'general-knowledge',
+    packTitle: 'General Knowledge',
+    questions: [{ ...QUESTIONS[0]!, correctIndex: 0, chaser: { pick: 2, roomTook: true } }],
+    scores: { [host.uid]: 1000, [ann.uid]: 0 },
+    gameId: `e2e-chaser-${Date.now()}`,
+    chaserEnabled: true,
+    doubleEnabled: true,
+  };
+  const log = [{
+    index: 0,
+    correctIndex: 0,
+    answers: { [host.uid]: { optionIndex: 0, elapsedMs: 3000 }, [ann.uid]: { optionIndex: 1, elapsedMs: 4000 } },
+    deltas: { [host.uid]: 1000, [ann.uid]: 0 },
+  }];
+  const record = foldGameRecord(room, log, host.uid);
+  expect(record?.chaserEnabled).toBe(true);
+  expect(record?.doubleEnabled).toBe(true);
+  expect(record?.questions[0]?.chaser).toEqual({ pick: 2, roomTook: true });
+
+  const id = room.gameId ?? '';
+  expect(await keepGameRecord(host.db, id, record!)).toBe('kept');
+  const kept = (await admin().doc(`games/${id}`).get()).data();
+  expect(kept?.chaserEnabled).toBe(true);
+  expect(kept?.questions?.[0]?.chaser).toEqual({ pick: 2, roomTook: true });
+
+  expect(
+    await denied(setDoc(doc(host.db, 'games', `${id}-bent`), { ...record, chaserEnabled: false, finishedAt: serverTimestamp() })),
+    'chaserEnabled written false',
+  ).toBe(true);
+  expect(
+    await denied(setDoc(doc(host.db, 'games', `${id}-bent2`), { ...record, doubleEnabled: 'yes', finishedAt: serverTimestamp() })),
+    'doubleEnabled not a bool',
+  ).toBe(true);
 });
 
 // ── S2, what goes in a lobby vote (22 October 2026) ───────────────────────

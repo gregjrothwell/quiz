@@ -44,7 +44,7 @@ test('a Survey Says round: the room is the answer, start to podium', async ({ br
 
   const host = await seat(browser, 'Host');
   await host.getByRole('button', { name: 'Start a new room' }).click();
-  const code = ((await host.getByLabel(/Room code [A-Z0-9]{4}/).getAttribute('aria-label')) ?? '').replace('Room code ', '');
+  const code = ((await host.getByLabel(/Room code [A-Z0-9]{6}/).getAttribute('aria-label')) ?? '').replace('Room code ', '');
   const ann = await seat(browser, 'Ann');
   const bob = await seat(browser, 'Bob');
   for (const page of [ann, bob]) {

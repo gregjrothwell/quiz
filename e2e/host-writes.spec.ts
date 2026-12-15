@@ -95,8 +95,8 @@ test('the host makes the same writes, start to podium, through a Share or Shaft 
 
   const host = await seat(browser, 'Hal');
   await host.getByRole('button', { name: 'Start a new room' }).click();
-  const code = ((await host.getByLabel(/Room code [A-Z0-9]{4}/).getAttribute('aria-label')) ?? '').replace('Room code ', '');
-  expect(code).toMatch(/^[A-Z0-9]{4}$/);
+  const code = ((await host.getByLabel(/Room code [A-Z0-9]{6}/).getAttribute('aria-label')) ?? '').replace('Room code ', '');
+  expect(code).toMatch(/^[A-Z0-9]{6}$/);
   const ann = await seat(browser, 'Ivy');
   const bob = await seat(browser, 'Jo');
   for (const page of [ann, bob]) {

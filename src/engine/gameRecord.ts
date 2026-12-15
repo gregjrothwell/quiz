@@ -72,6 +72,12 @@ export interface RecordedQuestion {
   /** Absent when this device did not reveal the question, or it was skipped. */
   reveal?: RevealTiming;
   survey?: SurveyRef;
+  /**
+   * Mr Fries's pick and whether the room took the question, on a round against
+   * him only (PROJ-237, D13): what `chaserScore` adds up, kept so 1 March is
+   * decided on data rather than on rooms not yet pruned.
+   */
+  chaser?: { pick: number; roomTook: boolean };
 }
 
 export interface RecordedPlayer {
@@ -133,6 +139,13 @@ export interface GameRecord {
    * B5), so `read-games` and `read-cannon` can say which rounds carried which.
    */
   cannon?: Readonly<Record<string, true>>;
+  /** A round against Mr Fries (PROJ-237, D13). Only ever `true`; absent otherwise. */
+  chaserEnabled?: true;
+  /**
+   * Either round of The Double (PROJ-237, D13). Round two also names round one
+   * in `doubleOf`; this is what marks round one, and a Double left after it.
+   */
+  doubleEnabled?: true;
 }
 
 /**
@@ -159,7 +172,12 @@ export const GAME_RECORD_KEYS = [
  * `hasAll`: a bundle from before one of these writes no such key, and the rule
  * must not refuse every round a stale bundle keeps.
  */
-export const GAME_RECORD_OPTIONAL_KEYS = ['doubleOf', 'cannon'] as const satisfies readonly (keyof GameRecord)[];
+export const GAME_RECORD_OPTIONAL_KEYS = [
+  'doubleOf',
+  'cannon',
+  'chaserEnabled',
+  'doubleEnabled',
+] as const satisfies readonly (keyof GameRecord)[];
 
 /** What the stored document carries, which is the fold plus the server's stamp. */
 export const GAME_DOCUMENT_KEYS = [...GAME_RECORD_KEYS, 'finishedAt'] as const;
@@ -306,6 +324,8 @@ export function foldGameRecord(
       // Both halves of a Survey Says prompt, so `read-games` can show how the
       // room split and what it guessed (R2).
       ...(question.survey ? { survey: question.survey } : {}),
+      // Mr Fries's pick, on a round against him, once the reveal has set it.
+      ...(question.chaser ? { chaser: { pick: question.chaser.pick, roomTook: question.chaser.roomTook } } : {}),
     });
   }
 
@@ -326,5 +346,8 @@ export function foldGameRecord(
     // Omitted, never written empty, outside round two of a double.
     ...(room.double ? { doubleOf: room.double.gameId } : {}),
     ...(Object.keys(room.cannon).length > 0 ? { cannon: { ...room.cannon } } : {}),
+    // Omitted, never written false, on a round that played neither (PROJ-237).
+    ...(room.chaserEnabled ? { chaserEnabled: true as const } : {}),
+    ...(room.doubleEnabled ? { doubleEnabled: true as const } : {}),
   };
 }

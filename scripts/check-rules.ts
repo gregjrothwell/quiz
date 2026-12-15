@@ -99,12 +99,24 @@ const PROBE_ROOM = 'rules-check-room';
  * A second probe room, this one owned by the checker, because the vault's time
  * gate can only be exercised against a room with a genuinely open question.
  *
- * Rooms cannot be deleted — deliberately, see firestore.rules — so this is a
- * fixed code reused on every run rather than a fresh room each time, which
- * would litter the project with one document per preflight. It is outside the
- * room-code alphabet, so nobody can reach it from the app.
+ * **Fresh per run, and hosted by this run's uid** (15 Dec 2026, PROJ-201). It
+ * used to be one fixed room, `rules-check-live`, reused on every run to avoid
+ * litter. That room was made the way rooms were before W3, with no `hostUid`,
+ * and each run took it over under the any-member rule. W3's contract half
+ * deletes that rule, so a fixed room cannot carry on: every run signs in as a
+ * new anonymous uid, and a host that stops existing when the process exits
+ * cannot be reused. So each run makes its own, expiring in an hour, and
+ * `prune-rooms` clears it with its subcollections. Outside the room-code
+ * alphabet, so nobody can reach it from the app.
  */
-const LIVE_ROOM = 'rules-check-live';
+const LIVE_ROOM = `rules-check-live-${Math.random().toString(36).slice(2, 8)}`;
+
+/**
+ * The room every run used before PROJ-201, made before W3 with no `hostUid`.
+ * Kept (`prune-rooms` reserves it) as the contract's live deny case: a member's
+ * write to it must be refused.
+ */
+const HOSTLESS_ROOM = 'rules-check-live';
 
 /** Seeded by `npm run seed-vault`. Its answer is 'The right one'. */
 const PROBE_QUESTION = 'rules-check-q';
@@ -195,9 +207,17 @@ async function openProbeQuestion(
     gameId: 'rules-check',
   };
 
+  // The creator names themselves host, as `createRoom` in the app does. Every
+  // later write here is an `updateDoc`, which keeps `hostUid` as it stands.
   const existing = await getDoc(room);
   if (!existing.exists()) {
-    await setDoc(room, { ...base, phase: 'lobby', questions: [] });
+    await setDoc(room, {
+      ...base,
+      phase: 'lobby',
+      questions: [],
+      hostUid: uid,
+      expiresAt: Timestamp.fromMillis(Date.now() + 60 * 60 * 1000),
+    });
   }
 
   // Back to the lobby first, so `openedAt` is genuinely being written by a
@@ -1738,6 +1758,35 @@ function buildChecks(probes: Probes): Check[] {
       },
     },
     {
+      // PROJ-237 (D13): the fold writes these on a round against Mr Fries, in
+      // a Double. Refused for unknown keys before the change.
+      label: 'Firestore   · keep a round against Mr Fries, in a Double',
+      expect: 'allow',
+      hint: 'firestore.rules does not know chaserEnabled or doubleEnabled — every '
+        + 'Beat the Chaser and Double round fails to save, and 1 March has no data',
+      run: async () => {
+        const reference = doc(db, 'games', `${probeGameId}-chaser`);
+        const base = probeGame(uid, { [uid]: { name: 'Rules check' } });
+        const questions = (base['questions'] as Record<string, unknown>[]).map((entry) => ({
+          ...entry,
+          chaser: { pick: 1, roomTook: true },
+        }));
+        await setDoc(reference, { ...base, questions, chaserEnabled: true, doubleEnabled: true });
+        return deleteDoc(reference);
+      },
+    },
+    {
+      label: 'Firestore   · keep a round with chaserEnabled written false',
+      expect: 'deny',
+      hint: 'firestore.rules accepts a Mr Fries flag that is not `true` — the fold '
+        + 'never writes one, so anything else is not the client',
+      run: () =>
+        setDoc(doc(db, 'games', `${probeGameId}-chaser-false`), {
+          ...probeGame(uid, { [uid]: { name: 'Rules check' } }),
+          chaserEnabled: false,
+        }),
+    },
+    {
       label: 'Firestore   · read a kept round',
       expect: 'deny',
       hint: 'firestore.rules grants read on games — the collection is written and '
@@ -1932,8 +1981,7 @@ function buildChecks(probes: Probes): Check[] {
 
 /**
  * The early reveal (docs/decisions/early-reveal.md), both directions, on
- * LIVE_ROOM: a room made the way rooms were before W3, with one seat, this
- * client's. Each check opens the question afresh, so a lock left by an earlier
+ * LIVE_ROOM: a room this run made and hosts, with one seat, this client's. Each check opens the question afresh, so a lock left by an earlier
  * check, or an earlier run, belongs to another opening. The allow is the app's
  * own path: answer, `writeLock`, then the vault, inside a two-minute window.
  */
@@ -2133,6 +2181,107 @@ interface HostProbes {
  * The claim's allow case waits out the real 75 s of beat silence, because only
  * the Admin SDK could age the beat and this script never holds a key.
  */
+/**
+ * W3's contract half (PROJ-201) and the quizmaster's lock (PROJ-236), both
+ * directions, through the client's own writes: `writeSelfIntoRoom` for a seat,
+ * `lockRoom` for the lock. In a room of its own, made this run, hosted by uid.
+ *
+ * The two contract denies passed the other way until the contract was
+ * published: a room with no host took any member's write, and a room could be
+ * made with none. Run before the publish, they fail, and that is the proof the
+ * published rules are being read.
+ */
+function buildClosingChecks(probes: {
+  code: string;
+  uid: string;
+  db: Firestore;
+  uidB: string;
+  dbB: Firestore;
+}): Check[] {
+  const { code, uid, db, uidB, dbB } = probes;
+  const room = (as: Firestore) => doc(as, 'rooms', code);
+  const seatB = (joinedAt: number) =>
+    updateDoc(room(dbB), { [`players.${uidB}`]: { name: 'Rules check B', joinedAt }, [`scores.${uidB}`]: 0 });
+  const hint = 'firestore.rules: the contract (PROJ-201) or the lock (PROJ-236) is not what is published';
+  const bJoinedAt = Date.now();
+
+  return [
+    {
+      label: 'PROJ-201: a member writes their seat into a room with no host',
+      expect: 'deny',
+      hint: 'firestore.rules still lets any member write a room made before W3 — the contract is not published',
+      run: () =>
+        updateDoc(doc(dbB, 'rooms', HOSTLESS_ROOM), {
+          [`players.${uidB}`]: { name: 'Rules check B', joinedAt: Date.now() },
+        }),
+    },
+    {
+      label: 'PROJ-201: create a room that names no host',
+      expect: 'deny',
+      hint: 'firestore.rules still accepts a room with no hostUid — the contract is not published',
+      run: () => {
+        const bare = `rules-check-n-${Math.random().toString(36).slice(2, 8)}`;
+        const fresh = reduce(createRoom(bare), { type: 'join', uid, name: 'Rules check', at: Date.now() });
+        // Already expired, so a run before the publish leaves nothing prune-rooms keeps.
+        return setDoc(doc(db, 'rooms', bare), { ...toPersisted(fresh), expiresAt: Timestamp.now() });
+      },
+    },
+    {
+      label: 'PROJ-236: the host makes a room, and a stranger joins it while it is open',
+      expect: 'allow',
+      hint,
+      run: async () => {
+        const fresh = reduce(createRoom(code), { type: 'join', uid, name: 'Rules check', at: Date.now() });
+        await setDoc(room(db), {
+          ...toPersisted(fresh),
+          hostUid: uid,
+          expiresAt: Timestamp.fromMillis(Date.now() + 60 * 60 * 1000),
+        });
+        await seatB(bJoinedAt);
+        // Out again, the way `leave` writes it, so the next check meets a stranger.
+        return updateDoc(room(dbB), { [`players.${uidB}`]: deleteField(), [`scores.${uidB}`]: deleteField() });
+      },
+    },
+    {
+      label: 'PROJ-236: the host locks the room (`lockRoom`)',
+      expect: 'allow',
+      hint,
+      run: () => updateDoc(room(db), { locked: true }),
+    },
+    {
+      label: 'PROJ-236: a stranger joins a locked room',
+      expect: 'deny',
+      hint: 'firestore.rules lets a new player into a locked room — the lock is not published',
+      run: () => seatB(Date.now()),
+    },
+    {
+      label: 'PROJ-236: a seated player rejoins a locked room, and a member cannot unlock it',
+      expect: 'allow',
+      hint,
+      run: async () => {
+        await updateDoc(room(db), { locked: deleteField() });
+        // Clear a seat the deny above left if it was wrongly allowed, so this
+        // allow is judged on its own and not on that leak.
+        const seated = (await getDoc(room(dbB))).get(`players.${uidB}`) as unknown;
+        if (seated) {
+          await updateDoc(room(dbB), { [`players.${uidB}`]: deleteField(), [`scores.${uidB}`]: deleteField() });
+        }
+        await seatB(bJoinedAt);
+        await updateDoc(room(db), { locked: true });
+        // The rejoin writes the seat it already holds (`planJoin` keeps it).
+        await seatB(bJoinedAt);
+        let refused = false;
+        try {
+          await updateDoc(room(dbB), { locked: deleteField() });
+        } catch {
+          refused = true;
+        }
+        if (!refused) throw new Error('a member unlocked the room');
+      },
+    },
+  ];
+}
+
 function buildHostChecks(probes: HostProbes): Check[] {
   const { code, uid, db, rtdb, uidB, dbB, gameId, beatAt } = probes;
   const room = (as: Firestore) => doc(as, 'rooms', code);
@@ -2583,6 +2732,10 @@ async function main(): Promise<void> {
   };
   console.log(`\nW3, host authority, in ${hosted.code}:`);
   failed += await runChecks(buildHostChecks({ ...hosted, uid, db, rtdb, uidB, dbB }));
+
+  const lockCode = `rules-check-k-${Math.random().toString(36).slice(2, 8)}`;
+  console.log(`\nPROJ-201 and PROJ-236, the contract and the lock, in ${lockCode}:`);
+  failed += await runChecks(buildClosingChecks({ code: lockCode, uid, db, uidB, dbB }));
 
   // A leftover under the throwaway season id or the probe room is never read by
   // the app, and only exists at all if a check already failed.

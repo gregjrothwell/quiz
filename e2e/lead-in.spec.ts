@@ -37,7 +37,7 @@ test('the answers land together, two seconds in, and the times shown leave it ou
 
   const host = await seat(browser, 'Host');
   await host.getByRole('button', { name: 'Start a new room' }).click();
-  const label = await host.getByLabel(/Room code [A-Z0-9]{4}/).getAttribute('aria-label');
+  const label = await host.getByLabel(/Room code [A-Z0-9]{6}/).getAttribute('aria-label');
   const code = (label ?? '').replace('Room code ', '');
   const ann = await seat(browser, 'Ann');
   await ann.getByPlaceholder('––––').fill(code);

@@ -3,7 +3,21 @@
  * alphabet omits every character pair people confuse: I/1/L, O/0, and Z/2.
  */
 export const ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXY3456789';
-export const ROOM_CODE_LENGTH = 4;
+
+/**
+ * Six characters since 15 December 2026 (PROJ-235, D22): 594,823,321 codes
+ * rather than 707,281, so a room cannot be found by guessing. Reading a code
+ * is the only way in, because `list` is refused on `rooms`.
+ */
+export const ROOM_CODE_LENGTH = 6;
+
+/**
+ * What every room had before PROJ-235. Still accepted for joining until the
+ * last such room expires (rooms live 30 days, so by 14 January 2027), so a
+ * room open when the release lands keeps its link, its spoken code and its
+ * remembered rejoin. Then this comes out (Greg, 15 Dec 2026, call 3).
+ */
+export const LEGACY_ROOM_CODE_LENGTH = 4;
 
 export function randomRoomCode(rng: () => number = Math.random): string {
   let code = '';
@@ -29,8 +43,17 @@ export function normaliseRoomCode(input: string): string {
 }
 
 export function isValidRoomCode(input: string): boolean {
-  if (input.length !== ROOM_CODE_LENGTH) return false;
+  if (input.length !== ROOM_CODE_LENGTH && input.length !== LEGACY_ROOM_CODE_LENGTH) return false;
   return [...input].every((character) => ALPHABET.includes(character));
+}
+
+/**
+ * The code split for reading aloud: six characters as two groups of three
+ * (`KX7 M4P`), anything else as it is. Typing it back needs no gap —
+ * `normaliseRoomCode` drops a typed space (Greg, 15 Dec 2026, call 4).
+ */
+export function roomCodeGroups(code: string): string[] {
+  return code.length === ROOM_CODE_LENGTH ? [code.slice(0, 3), code.slice(3)] : [code];
 }
 
 /**

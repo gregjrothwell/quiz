@@ -32,7 +32,7 @@ test('creating a room writes to the emulator', async ({ page }) => {
   // #when they start a new room
   await page.getByRole('button', { name: 'Start a new room' }).click();
 
-  // #then the lobby shows a four-character code, which only exists if Firestore
+  // #then the lobby shows a six-character code, which only exists if Firestore
   // accepted the write. Cold emulator can take a few seconds; auto-wait, no sleep.
-  await expect(page.getByLabel(/Room code [A-Z0-9]{4}/)).toBeVisible();
+  await expect(page.getByLabel(/Room code [A-Z0-9]{6}/)).toBeVisible();
 });

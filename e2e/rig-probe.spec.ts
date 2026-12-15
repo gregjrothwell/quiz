@@ -64,7 +64,7 @@ test('a rig check run: eight Node clients and three browsers paint every cue', a
   // #given a room in the browser, host and two players, in the lobby
   const host = await seat(browser, 'Rigger');
   await host.getByRole('button', { name: 'Start a new room' }).click();
-  const code = ((await host.getByLabel(/Room code [A-Z0-9]{4}/).getAttribute('aria-label')) ?? '').replace('Room code ', '');
+  const code = ((await host.getByLabel(/Room code [A-Z0-9]{6}/).getAttribute('aria-label')) ?? '').replace('Room code ', '');
   const others: Page[] = [];
   for (const name of ['Wren', 'Yan']) {
     const page = await seat(browser, name);

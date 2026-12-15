@@ -42,7 +42,7 @@ test('a table of test names is kept in games/, and banks nobody', async ({ brows
 
   const host = await seat(browser, 'CC test');
   await host.getByRole('button', { name: 'Start a new room' }).click();
-  const code = ((await host.getByLabel(/Room code [A-Z0-9]{4}/).getAttribute('aria-label')) ?? '').replace('Room code ', '');
+  const code = ((await host.getByLabel(/Room code [A-Z0-9]{6}/).getAttribute('aria-label')) ?? '').replace('Room code ', '');
   const other = await seat(browser, 'Test Ann');
   await other.getByPlaceholder('––––').fill(code);
   await other.getByRole('button', { name: 'Join the round' }).click();

@@ -57,7 +57,7 @@ test('a round against Mr Fries: his picks recompute, the room takes what it shou
 
   const host = await seat(browser, 'Cora');
   await host.getByRole('button', { name: 'Start a new room' }).click();
-  const code = ((await host.getByLabel(/Room code [A-Z0-9]{4}/).getAttribute('aria-label')) ?? '').replace('Room code ', '');
+  const code = ((await host.getByLabel(/Room code [A-Z0-9]{6}/).getAttribute('aria-label')) ?? '').replace('Room code ', '');
   const dev = await seat(browser, 'Dev');
   const eli = await seat(browser, 'Eli', { width: 375, height: 812 });
   for (const page of [dev, eli]) {
@@ -172,4 +172,15 @@ test('a round against Mr Fries: his picks recompute, the room takes what it shou
   const score = chaserScore(ended.questions);
   expect(score.room).toBe(10);
   await expect(host.getByText(`${chaserResult(score)} 🍟`)).toBeVisible({ timeout: 20_000 });
+
+  // PROJ-237 (D13): the round is on the record, flag and every pick, through
+  // the quizmaster's own fold and write at the whistle.
+  const kept = await until(
+    async () => (await admin().doc(`games/${ended.gameId}`).get()).data(),
+    (data) => data !== undefined,
+    20_000,
+  );
+  expect(kept?.['chaserEnabled']).toBe(true);
+  const keptPicks = (kept?.['questions'] as { chaser?: { pick: number; roomTook: boolean } }[]).map((entry) => entry.chaser);
+  expect(keptPicks).toEqual(revealed.map((question) => question.chaser));
 });

@@ -20,6 +20,7 @@ export const UPDATES: readonly Update[] = [
   {
     date: '2026-12-15',
     lines: [
+      'Room codes are six characters now. The quizmaster can lock a room so nobody new can join.',
       'Once everyone has locked in, the answer comes straight up. No more watching the clock run down when the whole room is in. If anyone is still deciding, the clock runs as before.',
       'Somebody gone quiet? The quizmaster can tap their name twice to stop waiting for them. They keep their points, and can still answer if they come back.',
       'Long questions and long answers fit the screen. A wordy question sets itself smaller, everyone’s picks sit under an answer instead of squashing it, and picture rounds keep all four answers beside the picture without scrolling.',

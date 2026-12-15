@@ -18,7 +18,7 @@ test('The Ladder says when Fine Art has no hard questions', async ({ page }) => 
   await page.goto('./');
   await page.getByPlaceholder('e.g. Greg').fill('E2E');
   await page.getByRole('button', { name: 'Start a new room' }).click();
-  await expect(page.getByLabel(/Room code [A-Z0-9]{4}/)).toBeVisible();
+  await expect(page.getByLabel(/Room code [A-Z0-9]{6}/)).toBeVisible();
 
   await page.locator('button.pack', { has: page.locator('.pack__title', { hasText: 'Fine Art' }) }).click();
   await page.getByRole('button', { name: 'Start the show' }).click();

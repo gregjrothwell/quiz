@@ -21,9 +21,11 @@ import { isDurationAllowed, LEGACY_DURATION_SECS, type Answer, type Player, type
  * room-document update to every other client — that fan-out is what burns the
  * Firestore free tier.
  */
-export type PersistedRoom = Omit<RoomState, 'answers' | 'cannon' | 'benched' | 'rightAnswers' | 'packVotes' | 'voteTaps' | 'browsing'> & {
+export type PersistedRoom = Omit<RoomState, 'answers' | 'cannon' | 'benched' | 'locked' | 'rightAnswers' | 'packVotes' | 'voteTaps' | 'browsing'> & {
   /** Omitted while nobody is booted, as `cannon` is. */
   benched?: RoomState['benched'];
+  /** Omitted while the room is open; only ever `true` on the document. */
+  locked?: true;
   /** Omitted while nobody has a right answer, as `cannon` is. */
   rightAnswers?: RoomState['rightAnswers'];
   /** Absent when nothing is loaded, so an ordinary round writes the shape it always has. */
@@ -163,6 +165,9 @@ export function toRoomState(code: string, data: DocumentData, answers: Record<st
     // read through the bounds rather than trusted, as the Ladder's notices are.
     cannon: readLoaded(data['cannon']),
     benched: readBenched(data['benched']),
+    // Absent on every room that was never locked, and on every room from
+    // before the lock. Only `true` locks it.
+    locked: data['locked'] === true,
     rightAnswers: readRightAnswers(data['rightAnswers']),
   };
 }
@@ -300,6 +305,8 @@ export function toPersisted(state: RoomState): PersistedRoom {
     ...(Object.keys(state.cannon).length > 0 ? { cannon: state.cannon } : {}),
     // Omitted while nobody is booted, for the same reason.
     ...(Object.keys(state.benched).length > 0 ? { benched: state.benched } : {}),
+    // Omitted while the room is open, for the same reason.
+    ...(state.locked ? { locked: true } : {}),
     // Omitted until somebody is right, so a room's lobby writes stay as they were.
     ...(Object.keys(state.rightAnswers).length > 0 ? { rightAnswers: state.rightAnswers } : {}),
   };
@@ -359,6 +366,12 @@ export function toUpdate(
   if (update.double == null) {
     delete update.double;
     if (previous?.double) update.double = deleteField();
+  }
+
+  // The lock the same way: an open room writes no `locked`, and unlocking
+  // deletes it, or the room would stay locked under an update that omits it.
+  if (update.locked === undefined && previous?.locked) {
+    update.locked = deleteField();
   }
 
   // The Slop Cannon the same way: a round with nothing loaded writes no

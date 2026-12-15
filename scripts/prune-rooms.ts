@@ -49,11 +49,17 @@ import { weekId } from '../src/engine/week';
 /**
  * Rooms `check-rules` owns, which `--legacy` would otherwise sweep up every run.
  *
- * They carry no `expiresAt` and never will — the preflight reuses them rather
- * than minting one per run, precisely so it does not litter. Deleting them is
- * harmless, since `openProbeQuestion` recreates a missing one, but it would
- * mean this script and the preflight quietly undoing each other forever. They
- * hold no player data: the name in them is 'Rules check'.
+ * Neither carries an `expiresAt`, and neither holds player data: the name in
+ * them is 'Rules check'.
+ *
+ * - `rules-check-room` is only ever a create that must be refused, so it should
+ *   not exist at all.
+ * - `rules-check-live` was the room every run reused until 15 December 2026
+ *   (PROJ-201). It was made before W3, with no `hostUid`, and W3's contract half
+ *   makes such a room unwritable. `check-rules` now makes a fresh hosted room
+ *   per run, with an `expiresAt` an hour out that the ordinary prune clears,
+ *   and keeps this one as the contract's live deny case. Swept, that case would
+ *   be refused as missing rather than by the rule, and prove nothing.
  */
 const RESERVED = new Set(['rules-check-live', 'rules-check-room']);
 

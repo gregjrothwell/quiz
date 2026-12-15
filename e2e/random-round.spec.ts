@@ -19,7 +19,7 @@ test('the lobby deals a weighted Random Round from eight packs, and offers no Sl
 
   const host = await seat(browser, 'Ada');
   await host.getByRole('button', { name: 'Start a new room' }).click();
-  const code = ((await host.getByLabel(/Room code [A-Z0-9]{4}/).getAttribute('aria-label')) ?? '').replace('Room code ', '');
+  const code = ((await host.getByLabel(/Room code [A-Z0-9]{6}/).getAttribute('aria-label')) ?? '').replace('Room code ', '');
 
   // Retired: not on any shelf. textContent, because the titles are uppercased in CSS.
   await expect(host.locator('.pack__title', { hasText: 'Random Round' })).toBeVisible();

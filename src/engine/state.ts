@@ -453,6 +453,14 @@ export interface RoomState {
    * cleared when a round starts, omitted from the document while empty.
    */
   benched: Record<string, true>;
+  /**
+   * The quizmaster's lock (PROJ-236, D22 and D39): while true, nobody new can
+   * take a seat. Seated players rejoin as ever, and the reaper leaves a locked
+   * room alone so nobody seated loses their seat to a dropped connection. Off
+   * by default; host-written; kept across Another round; omitted from the
+   * document while off. The rule is `notLockedOut` in firestore.rules.
+   */
+  locked: boolean;
 }
 
 /**
@@ -518,6 +526,7 @@ export function createRoom(code: string): RoomState {
     double: null,
     cannon: {},
     benched: {},
+    locked: false,
     packVotes: {},
     voteTaps: {},
     browsing: null,

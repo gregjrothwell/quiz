@@ -2,6 +2,7 @@ import { describe, expect, test } from 'vitest';
 import {
   ROOM_CODE_LENGTH,
   codeFromHash,
+  roomCodeGroups,
   isValidRoomCode,
   joinLink,
   normaliseRoomCode,
@@ -39,7 +40,7 @@ describe('randomRoomCode', () => {
     const result = code;
 
     // #then every position takes the first letter of the alphabet
-    expect(result).toBe('AAAA');
+    expect(result).toBe('AAAAAA');
   });
 });
 
@@ -172,5 +173,49 @@ describe('joinLink', () => {
     // #then it round-trips back to the same code
     expect(result).toBe('https://gregjrothwell.github.io/quiz/#/j/HKQ7');
     expect(codeFromHash(new URL(result).hash)).toBe('HKQ7');
+  });
+});
+
+describe('six-character codes (PROJ-235)', () => {
+  test('a new room gets six characters', () => {
+    // #given the length every new room is made with
+    // #then it is six
+    expect(ROOM_CODE_LENGTH).toBe(6);
+    expect(randomRoomCode()).toHaveLength(6);
+  });
+
+  test('six characters and the old four are both accepted for joining', () => {
+    // #given a new code and one from a room made before the release
+    // #then both join, so a room open when it lands keeps working
+    expect(isValidRoomCode('KX7M4P')).toBe(true);
+    expect(isValidRoomCode('HKQ7')).toBe(true);
+  });
+
+  test('five or seven characters are not a code', () => {
+    // #given a code one short of six, and one too long
+    // #then neither is accepted
+    expect(isValidRoomCode('KX7M4')).toBe(false);
+    expect(isValidRoomCode('KX7M4PQ')).toBe(false);
+  });
+
+  test('a code typed with the gap it is shown with still joins', () => {
+    // #given the code typed as it is read out, in two groups
+    const typed = normaliseRoomCode('kx7 m4p');
+
+    // #then the gap is dropped and the code is whole
+    expect(typed).toBe('KX7M4P');
+    expect(isValidRoomCode(typed)).toBe(true);
+  });
+
+  test('a join link carries a six-character code', () => {
+    // #given a link to a new room
+    // #then the code reads back out of it
+    expect(codeFromHash('#/j/KX7M4P')).toBe('KX7M4P');
+    expect(codeFromHash('#/j/HKQ7')).toBe('HKQ7');
+  });
+
+  test('shown as two groups of three; an old code as it is', () => {
+    expect(roomCodeGroups('KX7M4P')).toEqual(['KX7', 'M4P']);
+    expect(roomCodeGroups('HKQ7')).toEqual(['HKQ7']);
   });
 });

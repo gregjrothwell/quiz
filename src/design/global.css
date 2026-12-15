@@ -1114,12 +1114,18 @@ select.input option {
 
 .roomcode {
   display: inline-flex;
-  gap: 0.45rem;
+  /* Between the two groups of three (PROJ-235): wider than within one. */
+  gap: 1.1rem;
   padding: 0.85rem 1rem;
   border-radius: var(--radius);
   background: linear-gradient(180deg, #02080f, #040f1b);
   border: 1px solid var(--edge);
   box-shadow: inset 0 0 30px rgb(0 0 0 / 0.9), 0 0 34px -10px color-mix(in srgb, var(--cyan) 55%, transparent);
+}
+
+.roomcode__group {
+  display: inline-flex;
+  gap: 0.45rem;
 }
 
 .roomcode__char {
@@ -3767,6 +3773,25 @@ select.input option {
   color: var(--ink-soft);
 }
 
+/* The quizmaster's lock (PROJ-236): one quiet line above the screen, theirs only. */
+.room-lock {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem 0.75rem;
+}
+
+.room-lock__state {
+  margin: 0;
+  font-size: var(--text-xs);
+  color: var(--ink-dim);
+}
+
+.room-lock:has([aria-pressed='true']) .room-lock__state {
+  color: var(--amber);
+}
+
 /*
  * Not an error — a missing step. Amber rather than the verdict red of
  * `.notice`, because "you still need to do this" and "something went wrong"
@@ -4353,6 +4378,15 @@ select.input option {
   }
   .roomcode__char:nth-child(4) {
     animation-delay: 0.75s;
+  }
+  .roomcode__group + .roomcode__group .roomcode__char {
+    animation-delay: 0.75s;
+  }
+  .roomcode__group + .roomcode__group .roomcode__char:nth-child(2) {
+    animation-delay: 1s;
+  }
+  .roomcode__group + .roomcode__group .roomcode__char:nth-child(3) {
+    animation-delay: 1.25s;
   }
 }
 

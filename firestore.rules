@@ -6,9 +6,9 @@ rules_version = '2';
 // docs/decisions/rules-from-ci.md.
 //
 // Since W3 (host authority) a room names its host in `hostUid`, and only the
-// host moves the game on. A room made before W3 derives its quizmaster from
-// who has been there longest, and there the rules enforce the weaker invariant
-// that every writer must be a signed-in member of the room.
+// host moves the game on. Since W3's contract half (15 December 2026, PROJ-201)
+// a room without one can be read and nothing else: the any-member rule for
+// rooms made before W3 is gone.
 // The engine enforces game legality; these rules stop outsiders touching a room,
 // bound what a member can write, and stop anyone editing someone else's answer.
 //
@@ -339,7 +339,26 @@ service cloud.firestore {
           && ownVoteOk()
           && voteGenOk()
           && cannonOk()
-          && benchedOk();
+          && benchedOk()
+          && lockedOk();
+      }
+
+      // The quizmaster's lock (15 Dec 2026, PROJ-236, D22 and D39): absent or
+      // a bool. Only the host writes it (`selfWrite` keeps a member to their
+      // own keys), and `notLockedOut` below reads it.
+      function lockedOk() {
+        return !('locked' in request.resource.data)
+          || request.resource.data.locked is bool;
+      }
+
+      // While the room is locked, only somebody already seated may write. A
+      // writer who is not a member can only be writing themselves in, so this
+      // is "nobody new takes a seat". A seated player who reloads or drops is
+      // still a member (the reaper leaves a locked room alone, `reapAbsent`),
+      // so their rejoin goes through. Off by default: a room with no `locked`,
+      // or `false`, lets anybody join, as before.
+      function notLockedOut() {
+        return resource.data.get('locked', false) != true || isMember();
       }
 
       // The quizmaster's boots (15 Dec 2026, docs/decisions/early-reveal.md):
@@ -399,12 +418,12 @@ service cloud.firestore {
 
       // ── Host authority (W3) ─────────────────────────────────────────────
       //
-      // A room made since W3 names its host in `hostUid`, and only that uid may
-      // move the game on: phase, index, questions, settings, titles,
-      // `browsing`, scores, other players' seats, the reveal and `hostUid`
-      // itself. Every member keeps the writes about themselves. A room with no
-      // `hostUid` was made before W3 and keeps the member rule below until it
-      // expires — expand, then contract. docs/decisions/host-authority.md.
+      // Every room names its host in `hostUid`, and only that uid may move the
+      // game on: phase, index, questions, settings, titles, `browsing`, scores,
+      // other players' seats, the lock, the reveal and `hostUid` itself. Every
+      // member keeps the writes about themselves. A room with no `hostUid` was
+      // made before W3 and is now read-only: expand (15 Oct), then contract
+      // (15 Dec, PROJ-201). docs/decisions/host-authority.md.
       //
       // `get('hostUid', null) is string` rather than `in`: every client since
       // W3 carries the field on `RoomState`, and a harness that spreads the
@@ -498,37 +517,34 @@ service cloud.firestore {
         && request.resource.data.players.keys().size() == 1
         && request.resource.data.phase == 'lobby'
         && request.resource.data.questions.size() == 0
-        // The creator is the host. Absent or null is a client from before W3,
-        // accepted until the contract deploy.
-        && (request.resource.data.get('hostUid', null) == null
-            || request.resource.data.hostUid == request.auth.uid)
+        // The creator is the host. Absent or null was a client from before W3,
+        // refused since the contract deploy (PROJ-201).
+        && request.resource.data.get('hostUid', null) == request.auth.uid
         && wellFormed()
         && newJoinedAtOk();
 
       // Joining is also an update, so a writer may be a member either before
       // or after the write.
       //
-      // **A room with a host** (made since W3): the host drives it, members
-      // write only about themselves, and a member may claim the chair once the
-      // host's beat has been silent for 75 s.
+      // The host drives the room, members write only about themselves, and a
+      // member may claim the chair once the host's beat has been silent for
+      // 75 s. **A room without a host refuses every write.** Until 15 December
+      // 2026 any member could overwrite one, the rooms made before W3; the last
+      // of those expired on 14 November, and the contract deploy (PROJ-201)
+      // removed the branch. The one left is `rules-check-live`, which
+      // `check-rules` keeps as the case that proves this.
       //
-      // **A room without one** (made before W3): any member can still
-      // overwrite the phase, the scores and other players, because there the
-      // quizmaster is derived rather than stored. `wellFormed` keeps the worst
-      // case to mischief. This branch goes in the contract deploy, once every
-      // such room has passed `expiresAt`.
-      //
-      // `questionsPinned` holds in both: rewriting the question list
-      // mid-round was an unlimited vault oracle; see
-      // docs/decisions/security-round-sept-2026.md.
+      // `questionsPinned`: rewriting the question list mid-round was an
+      // unlimited vault oracle; see docs/decisions/security-round-sept-2026.md.
       allow update: if signedIn()
         && (isMember() || request.resource.data.players.keys().hasAny([request.auth.uid]))
         && wellFormed()
         && timingOk()
         && questionsPinned()
         && ownJoinedAtOk()
-        && (!hosted()
-            || (isHost() ? stillHosted() : (selfWrite() || claim())));
+        && notLockedOut()
+        && hosted()
+        && (isHost() ? stillHosted() : (selfWrite() || claim()));
 
       // Rooms are disposable; nobody needs to delete one mid-quiz.
       allow delete: if false;
@@ -546,8 +562,8 @@ service cloud.firestore {
         // **W3: the host and the author only.** Until the reveal nobody else
         // may see a pick; the host's reveal write then publishes them on the
         // room (`lastPicks`), which every device is already listening to. A
-        // room made before W3 has no `hostUid` and stays readable by everyone
-        // signed in, as it was.
+        // room with no `hostUid` (made before W3) lets nobody list the answers
+        // since the contract deploy, PROJ-201: authors still read their own.
         //
         // This now `get()`s the room, which `cost.md` warned against when
         // every client held a listener here. Now one listener does, the
@@ -555,8 +571,7 @@ service cloud.firestore {
         // whether a rules `get()` on a listener is billed per snapshot.
         // `sync-harness 30` after the deploy is the count (AC10).
         function mayReadAll() {
-          return answerRoom().data.get('hostUid', null) == null
-            || answerRoom().data.hostUid == request.auth.uid;
+          return answerRoom().data.get('hostUid', null) == request.auth.uid;
         }
 
         // Your own first, so it costs no room read.
@@ -734,10 +749,10 @@ service cloud.firestore {
             && get(locks).data.values().toSet().hasOnly([room().openedAt]);
         }
 
-        // W3: only the host asks the vault, in a room that has one.
+        // W3: only the host asks the vault. A room with no host has nobody who
+        // may (the contract deploy, PROJ-201).
         function mayReveal() {
-          return room().get('hostUid', null) == null
-            || room().hostUid == request.auth.uid;
+          return room().get('hostUid', null) == request.auth.uid;
         }
 
         // Everyone reads the reveal, so a client that missed the room update
@@ -818,13 +833,13 @@ service cloud.firestore {
           && request.resource.data[request.auth.uid] == lockRoom().openedAt
           && answeredThisOpening();
 
-        // The host may clear it, and anybody in a room made before W3, as with
-        // a reveal: deleting it only ever puts the room back on the clock.
+        // The host may clear it, as with a reveal: deleting it only ever puts
+        // the room back on the clock. A room with no host has nobody who may.
         // `check-rules` does, so one run's stamp cannot refuse the next run's
         // early reveal. `prune-rooms` removes the rest with their room.
         allow delete: if signedIn()
           && exists(/databases/$(database)/documents/rooms/$(code))
-          && (lockRoom().get('hostUid', null) == null || lockRoom().hostUid == request.auth.uid);
+          && lockRoom().get('hostUid', null) == request.auth.uid;
       }
 
       // ── The host's heartbeat (W3) ─────────────────────────────────────────
@@ -1149,7 +1164,8 @@ service cloud.firestore {
         return request.resource.data.keys().hasOnly([
             'roomCode', 'packId', 'packTitle', 'durationSecs', 'wagerEnabled',
             'stealEnabled', 'jigsawEnabled', 'players', 'scores', 'questions',
-            'writtenBy', 'finishedAt', 'doubleOf', 'cannon',
+            'writtenBy', 'finishedAt', 'doubleOf', 'cannon', 'chaserEnabled',
+            'doubleEnabled',
           ])
           && request.resource.data.keys().hasAll([
             'roomCode', 'packId', 'packTitle', 'durationSecs', 'wagerEnabled',
@@ -1177,6 +1193,14 @@ service cloud.firestore {
           && (!('doubleOf' in request.resource.data)
               || (request.resource.data.doubleOf is string
                   && request.resource.data.doubleOf.size() <= 64))
+          // Beat the Chaser and The Double, so 1 March is decided on data (D13,
+          // PROJ-237). Optional, so a bundle from before them is not refused;
+          // only ever written `true`. Mr Fries's pick on each question rides in
+          // `questions`, which rules cannot walk.
+          && (!('chaserEnabled' in request.resource.data)
+              || request.resource.data.chaserEnabled == true)
+          && (!('doubleEnabled' in request.resource.data)
+              || request.resource.data.doubleEnabled == true)
           // The Slop Cannon's shots, when any were loaded: the room's own bound.
           && (!('cannon' in request.resource.data)
               || (request.resource.data.cannon is map

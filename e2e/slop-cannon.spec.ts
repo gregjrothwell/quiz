@@ -118,7 +118,9 @@ test('B4: the host loads up to eight shots, all true; nine, or a non-true, is re
     stealEnabled: false,
     cannon: { 'test-shot': true },
   });
-  await setDoc(room, { ...base, ...toPersisted(loaded) });
+  // `hostUid` after the spread: `toPersisted` writes the state's own, null here,
+  // and a room created with no host is refused since W3's contract (PROJ-201).
+  await setDoc(room, { ...base, ...toPersisted(loaded), hostUid: host.uid });
   expect((await admin().doc(`rooms/${code}`).get()).data()?.['cannon']).toEqual({ 'test-shot': true });
 
   const nine = Object.fromEntries(Array.from({ length: 9 }, (_, i) => [`shot-${String(i)}`, true]));

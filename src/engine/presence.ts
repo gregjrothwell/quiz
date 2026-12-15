@@ -22,6 +22,12 @@ export interface ReapInput {
   now: number;
   /** What the room is doing. Nobody is reaped outside the lobby. */
   phase: Phase;
+  /**
+   * Whether the quizmaster has locked the room. Nobody is reaped from a locked
+   * room: a reaped player is not seated any more, and a locked room refuses a
+   * new seat, so they could not get back in (PROJ-236). A ghost costs nothing.
+   */
+  locked?: boolean;
   graceMs?: number;
 }
 
@@ -54,6 +60,7 @@ export function reapAbsent({
   absentSince,
   now,
   phase,
+  locked = false,
   graceMs = STALE_GRACE_MS,
 }: ReapInput): ReapResult {
   const uids = Object.keys(players);
@@ -75,6 +82,11 @@ export function reapAbsent({
   // The absence clock is dropped rather than carried, so coming back to the
   // lobby starts everyone fresh instead of reaping on a stale reading.
   if (phase !== 'lobby') {
+    return { remove: [], absentSince: {} };
+  }
+
+  // A locked room keeps every seat: whoever is reaped could not come back in.
+  if (locked) {
     return { remove: [], absentSince: {} };
   }
 
