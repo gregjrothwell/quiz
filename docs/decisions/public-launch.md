@@ -2,8 +2,8 @@
 
 > **Owner: Greg Rothwell. Last updated: 15 December 2026. Budget: 250 lines.**
 > **Status: PLAN, decided 15 December 2026.** Jira epic **PROJ-225**. Greg answered all 27 calls of the
-> production review (a private page: https://claude.ai/artifact/6EZucYiUqYa31ASkkgBeVd). Decisions run
-> D7–D33, after [`public-scale.md`](public-scale.md)'s D1–D6. **This file replaces W4 and the
+> production review (a private page: https://claude.ai/artifact/6EZucYiUqYa31ASkkgBeVd), then four on the site
+> move (https://claude.ai/artifact/2tpJst85YfS6VEow4rvwuF). Decisions run D7–D35, after [`public-scale.md`](public-scale.md)'s D1–D6. **This file replaces W4 and the
 > "Additive, on a trigger" table there.** W1–W3 are history; **W5 (re-fetch every TMDB still) stays
 > due 1 March 2027** while On the box is live for the office.
 
@@ -77,17 +77,19 @@ The one-off fold scripts are in `.cache/production-review/` (gitignored), with t
 | D20 | Beta history | The office's asked history moves into its group; its board becomes Season 1 |
 | D21 | Blaze | **At the first public link**, not in phase 1 |
 | D22 | Closing the room | PROJ-201, six-character codes and a host's room lock, phase 1 |
-| D23 | Questions as data | Phase 1 |
+| D23 | Questions as data | Phase 1, in this repo (D34) |
 | D24 | Who checks content | **Greg owns content and stops playing blind** |
-| D25 | Private repo, Cloudflare Pages | Phase 1. **Amendment proposed, waiting on Greg** — below |
+| D25 | Private repo, Cloudflare | **Start of phase 2, on the final name** (amended the same evening, below) |
 | D26 | Tracing | Sentry, report-a-problem, uptime check, weekly ops email, cookie-free analytics, phase 1 |
-| D27 | Money | Free first; a host plan and an event pass on a trigger. **The trigger's number is not set** |
+| D27 | Money | Free first; a host plan and an event pass once **25 groups we did not invite** each play two weeks running, or a monthly bill passes a backstop set at phase 5 |
 | D28 | Sharing | All five points (phase 4) |
 | D29 | Marketing | Friendly groups, then about £250 over four weeks, after phase 4 |
 | D30 | Market | UK first; soft launch in spring 2027; push for Christmas 2027 |
 | D31 | Public shell | Phase 4 |
 | D32 | Order | As proposed; phase 1 starts now |
 | D33 | Record | This file and the PROJ-225 epic |
+| D34 | Split the answers out early | **No.** They stay in this repo until it goes private at the move |
+| D35 | Handover | Joining the group: pick your name from the office's moved-across board; a host confirms |
 
 ## What the decisions changed
 
@@ -106,15 +108,25 @@ the review page did not repeat:
    GitHub Free's allowance.
 3. GitHub Free drops the `jira` and `github-pages` environments on a private repo.
 
-**Proposed amendment:** phase 1 does route C only (D23 moves the answer sources to a private content
-repo, which ends the leak PROJ-153 was raised for). The site moves to Cloudflare with its new name and
-domain **at the start of phase 2**, where the group invite link doubles as the identity handover: a
-player opens it on the new address and picks their name from the office's migrated roster. One address
-change instead of two, and no handover page to build. That pulls the name and domain (and D15's register
-check) forward from phase 4. **Greg to confirm or keep D25 as decided.**
+**Amended by Greg the same evening** (the site-move page): the move happens **once, at the start of
+phase 2, on the final name and domain**, where joining the group is the handover (D35). Flip the same
+repo to private then, never a new one: rules publishing trusts its `repository_id`. No temporary
+`pages.dev` address. The old address keeps a plain redirect page for a few weeks, served from a small
+public repo, since GitHub Free unpublishes Pages on a private one.
 
-**D7 with D20.** The office loses the four licensed rounds when it is recreated as a group (phase 5).
-Until then they stay live for it, and W5 stays due 1 March 2027.
+**D34 reverses the 25 Nov "C first"** (Greg's call that day, in PROJ-153), on a count: **21 test files
+import an answer file** (15 Dec; "at least ten" on 25 Nov), and a second repo needs its own Google trust.
+Repo traffic on 15 Dec: 0 forks, 0 stars, 0 page views in 14 days, 92 clones including CI's own. The
+answers have been readable since August and stay so through phase 1. D23 is built in this repo.
+
+**What it moves:** the name and domain, with D15's register check, are now decided **before phase 2**
+(from phases 3–4). CI on a private repo costs about $10.70 a month over GitHub Free at Oct–Nov's rate;
+Free or Pro is decided at the move (Free drops the environments; the "require CI" ruleset on a private
+Free repo is unverified).
+
+**D7 with D20.** The office loses the four licensed rounds when phase 3 ships. Until then they stay live
+for it, and W5 stays due 1 March 2027 unless phase 3 ships first. *Corrected the same evening: this said
+"recreated as a group (phase 5)"; the office joins its group in phase 2.*
 
 **D24.** The blind rule (answers to Catchphrase, Blankety Blank, both price packs, Higher or Lower,
 Pointless and the TV themes stay out of chat and docs) **stays in force until Greg says he has stopped
@@ -122,15 +134,15 @@ playing them.**
 
 ## The phases
 
-Each ships on its own; sizes are estimates. About 22–33 sessions.
+Each ships on its own; sizes are estimates. About 24–36 sessions.
 
 | Phase | Ticket | What | Size |
 |---|---|---|---|
-| 1 · Plumbing | PROJ-226 | PROJ-221 (Vite CVE); PROJ-201; six-character codes; room lock; Beat the Chaser and The Double on the game record; questions as data (route C); Sentry, report-a-problem, uptime, weekly ops email, analytics. No Blaze | 6–9 |
-| 2 · Groups | PROJ-227 | Owner sign-in; groups, invite links, co-hosts; teams; rolling seasons; per-group history, board, votes; the office moved across | 6–9 |
-| 3 · Public content | PROJ-228 | D7–D15 and D24; first drawn film and TV round | 3–4, plus drawing |
-| 4 · Public shell | PROJ-229 | Landing page; five sharing points; privacy, terms, deletion, age line, name filter; name and domain; phone pass; accessibility audit; office copy out | 4–6 |
-| 5 · Soft launch | PROJ-230 | Blaze, alerts, room cap; the office as an ordinary group; 5–10 friendly groups; the £250 test | 3–5 |
+| 1 · Plumbing | PROJ-226 | PROJ-221 (Vite CVE); PROJ-201; six-character codes; room lock; Beat the Chaser and The Double on the game record; questions as data, in this repo; Sentry, report-a-problem, uptime, weekly ops email, analytics. No Blaze | 6–9 |
+| 2 · The move and groups | PROJ-227 | Name, domain and register check first; Cloudflare, same repo private, allowlists, a redirect at the old address; owner sign-in; groups, invite links, co-hosts; teams; rolling seasons; per-group history, board, votes; the office joins by picking its names | 8–12 |
+| 3 · Public content | PROJ-228 | D7–D14 and D24; renames on the register check; first drawn film and TV round | 3–4, plus drawing |
+| 4 · Public shell | PROJ-229 | Landing page; five sharing points; privacy, terms, deletion, age line, name filter; phone pass; accessibility audit; office copy out | 4–6 |
+| 5 · Soft launch | PROJ-230 | Blaze, alerts, room cap, the bill backstop; 5–10 friendly groups; the £250 test | 3–5 |
 | 6 · Money | PROJ-231 | Host plan and event pass, on D27's trigger | later |
 
 **Phase 1's order**: PROJ-221 first (small, a security fix); then the rules work (PROJ-201, codes, the

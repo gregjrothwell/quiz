@@ -3,6 +3,8 @@
 > **Owner: Greg Rothwell. Last updated: 25 November 2026. Budget: 250 lines.**
 > **Status: PROJ-153. Greg, 25 Nov 2026: "cloudflare but no rush (analyse implications)", then on this analysis: "your pick but
 > leave for now". So C first, Cloudflare with W4's own address, and neither is started. Nothing changed.**
+> **15 Dec 2026 (Greg, [`public-launch.md`](public-launch.md) D25, D34): A at the start of phase 2 on the final name; C dropped,
+> since 21 test files import an answer file. The handover is joining the group (D35), not the page designed below.**
 
 ## The short version
 
