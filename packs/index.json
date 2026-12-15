@@ -155,17 +155,6 @@
     }
   },
   {
-    "id": "sleeves",
-    "title": "Sleeves",
-    "blurb": "Name the album from the cover. Artwork streamed from Apple, never stored here.",
-    "count": 212,
-    "counts": {
-      "easy": 14,
-      "medium": 74,
-      "hard": 124
-    }
-  },
-  {
     "id": "screens",
     "title": "On the box",
     "blurb": "Film and TV from a still. Untitled backdrops, no jigsaw.",
