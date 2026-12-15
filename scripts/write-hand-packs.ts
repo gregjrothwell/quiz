@@ -19,6 +19,7 @@ import { STILL_SPECS } from './hand-picture-data';
 import type { StillSource } from '../src/questions/stills-source';
 import {
   HAND_BUILT_PACK_IDS,
+  isRetiredPack,
   PACK_META,
   sealQuestion,
   type Difficulty,
@@ -204,6 +205,8 @@ export async function readHandVault(): Promise<Record<string, string>> {
 export async function readHandBuiltSummaries(): Promise<PackSummary[]> {
   const summaries: PackSummary[] = [];
   for (const id of HAND_BUILT_PACK_IDS) {
+    // Retired packs keep their JSON for old bundles, and leave the index.
+    if (isRetiredPack(id)) continue;
     const raw = await readFile(join(OUT_DIR, `${id}.json`), 'utf8').catch(() => null);
     if (!raw) continue;
     summaries.push(summaryFor(JSON.parse(raw) as Pack));

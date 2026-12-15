@@ -1,6 +1,6 @@
 # Random Round
 
-> **Owner: Greg Rothwell. Last updated: 20 October 2026. Budget: 250 lines.**
+> **Owner: Greg Rothwell. Last updated: 15 December 2026. Budget: 250 lines.**
 
 One round that deals questions from different round types — a picture, a tune, a Catchphrase, a price — instead of one pack. Parked 6 October 2026 ([`parked-ideas.md`](parked-ideas.md)); built 9 October on `cursor/random-round`, not played, not deployed.
 
@@ -65,3 +65,33 @@ No live Firebase: no `seed-vault`, `host-room`, `check-rules`, or `sync-harness`
 | 2,000 Ladder deals each at 10, 15 and 20, real packs | last question ~25% each across the four; 100% `hard` |
 
 **Not covered.** Whether a hard Blankety Blank or Tunes question is fair as a finale: four hard blanks and no hard tunes were played in the nine rounds. The next office rounds are the check (`read-games --pack random`). The deal is client-only: no rules change, nothing seeded.
+
+## 15 December 2026 — Sleeves out; what else is in it is Greg's call
+
+**Greg:** remove the album round altogether, "album covers bear almost no relation to the name so it's
+almost like a random pick"; and rethink what Random Round deals.
+
+**Built:** Sleeves is retired (`RETIRED_PACK_IDS` in `src/questions/types.ts`): out of `index.json`,
+the lobby (also from a stale cached index) and `RANDOM_SOURCES`. The id, `PACK_META` and
+`sleeves.json` stay, because kept rounds and the season name it and an open old bundle may still
+deal it. Random Round is now **five** sources, 2 each in a round of 10; the lobby's supply is five
+times the thinnest. `FINALE_SOURCES` is unchanged.
+
+**Measured** (130 kept rounds, 9 Sep–15 Dec; `.cache/early-reveal/random-mix.ts`; hit = right over
+seats, so a silent seat is a miss; a blind guess at four options is 25%):
+
+| Source | In Random: questions, hit | On its own: questions, hit |
+|---|---|---|
+| On the box | 114, **82%** | 160, 83% |
+| Catchphrase | 87, 72% | 125, 78% |
+| Name that Tune | 101, 70% | 145, 67% |
+| Blankety Blank | 78, 69% | 30, 72% |
+| Sleeves (retired) | 112, **36%** | 95, 44% |
+| The Price Was Right | 78, **32%** | 35, 44% |
+| Theme Tunes (not a source) | — | 60, 54% |
+| Name the Artist (not a source) | — | 10, 65% |
+| Higher or Lower (not a source, two options) | — | 15, 80% |
+
+Random Round is the most-played pack: 36 of 130 rounds. **The Price Was Right inside it hits 32%,
+next to Sleeves' 36% — the same complaint.** The open calls are on the decision page linked from the
+15 Dec clawd log; nothing beyond Sleeves was changed.

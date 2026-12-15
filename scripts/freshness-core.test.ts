@@ -109,7 +109,10 @@ describe('freshness counts what Random Round takes from each source', () => {
   // Only Random Rounds in the window: two of fifteen and one of ten.
   const onlyRandom = [round('random', 1, 15), round('random', 2, 15), round('random', 3, 10)];
 
-  test('each source gets its quota of every Random Round: 3,3,3,2,2,2 of 15 and 2,2,2,2,1,1 of 10', () => {
+  test('each source gets its quota of every Random Round: 3 each of 15 and 2 each of 10', () => {
+    // Five sources since Sleeves was retired (15 Dec 2026). A fortnight that
+    // spans the change is counted at five, so for two weeks the sources read a
+    // little busier than they were: an alarm early, never late.
     const rows = freshness({
       packs: [
         { id: 'screens', title: 'On the box', ids: ids('m', 400) },
@@ -121,18 +124,18 @@ describe('freshness counts what Random Round takes from each source', () => {
       now: NOW,
     });
     const row = (pack: string) => rows.find((entry) => entry.pack === pack);
-    // Sleeves is second in RANDOM_SOURCES: 3 + 3 + 2 = 8 in a fortnight.
-    expect(row('sleeves')).toMatchObject({ played: 3, playedRandom: 3, perWeek: 4 });
-    // The Price Was Right is last: 2 + 2 + 1 = 5.
-    expect(row('prices')).toMatchObject({ played: 3, playedRandom: 3, perWeek: 2.5 });
-    expect(row('screens')).toMatchObject({ perWeek: 4 });
+    // 3 + 3 + 2 = 8 in a fortnight, first source and last alike.
+    expect(row('screens')).toMatchObject({ played: 3, playedRandom: 3, perWeek: 4 });
+    expect(row('prices')).toMatchObject({ played: 3, playedRandom: 3, perWeek: 4 });
+    // Retired, so Random Round takes nothing from it.
+    expect(row('sleeves')).toMatchObject({ played: 0, playedRandom: 0, perWeek: 0 });
   });
 
   test('arms the alarm on a pack played only through Random Round', () => {
     // Before PROJ-204 this read played 0, so it could never be low.
     const [row] = freshness({
-      packs: [{ id: 'sleeves', title: 'Sleeves', ids: ids('s', 212) }],
-      asked: { sleeves: ids('s', 190) },
+      packs: [{ id: 'blanks', title: 'Blankety Blank', ids: ids('b', 148) }],
+      asked: { blanks: ids('b', 126) },
       rounds: onlyRandom,
       now: NOW,
     });
@@ -152,18 +155,18 @@ describe('freshness counts what Random Round takes from each source', () => {
   });
 
   test('a short Random Round leaves out the sources its quota skips', () => {
-    // Four questions: 1,1,1,1,0,0, so Blankety Blank and The Price Was Right supply none.
+    // Four questions: 1,1,1,1,0, so The Price Was Right, last, supplies none.
     const rows = freshness({
       packs: [
-        { id: 'catchphrase', title: 'Catchphrase', ids: ids('c', 50) },
         { id: 'blanks', title: 'Blankety Blank', ids: ids('b', 50) },
+        { id: 'prices', title: 'The Price Was Right', ids: ids('p', 50) },
       ],
       asked: {},
       rounds: [round('random', 1, 4)],
       now: NOW,
     });
-    expect(rows.find((row) => row.pack === 'catchphrase')).toMatchObject({ played: 1, perWeek: 0.5 });
-    expect(rows.find((row) => row.pack === 'blanks')).toMatchObject({ played: 0, perWeek: 0 });
+    expect(rows.find((row) => row.pack === 'blanks')).toMatchObject({ played: 1, perWeek: 0.5 });
+    expect(rows.find((row) => row.pack === 'prices')).toMatchObject({ played: 0, perWeek: 0 });
   });
 
   test('a share is not a round of that pack: round length stays its own rounds’ median', () => {
@@ -180,14 +183,14 @@ describe('freshness counts what Random Round takes from each source', () => {
       ],
       now: NOW,
     });
-    // 30 + 4 × 2 = 38 in a fortnight is 19 a week; 30 unseen lasts 1.5 weeks.
-    expect(row).toMatchObject({ roundLength: 15, freshRounds: 2, played: 6, playedRandom: 4, perWeek: 19, weeksLeft: 1.5 });
+    // 30 + 4 × 3 = 42 in a fortnight is 21 a week; 30 unseen lasts 1.4 weeks.
+    expect(row).toMatchObject({ roundLength: 15, freshRounds: 2, played: 6, playedRandom: 4, perWeek: 21, weeksLeft: 1.4 });
   });
 
   test('a Random Round older than the window counts for nothing', () => {
     const [row] = freshness({
-      packs: [{ id: 'sleeves', title: 'Sleeves', ids: ids('s', 212) }],
-      asked: { sleeves: ids('s', 190) },
+      packs: [{ id: 'blanks', title: 'Blankety Blank', ids: ids('b', 148) }],
+      asked: { blanks: ids('b', 126) },
       rounds: [round('random', 15)],
       now: NOW,
     });

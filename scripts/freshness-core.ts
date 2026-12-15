@@ -83,9 +83,10 @@ const floorTenth = (value: number) => Math.floor(value * 10) / 10;
  * Random Round, each source's share.
  *
  * **The share is the engine's own {@link quotasFor} over {@link RANDOM_SOURCES}**,
- * so a change to the deal changes this too: 15 is 3,3,3,2,2,2 and 10 is
- * 2,2,2,2,1,1. It is what the deal asks of each source; one that ran short
- * would have supplied less, which the record cannot show.
+ * so a change to the deal changes this too, for rounds already played as well:
+ * five sources since 15 December 2026, so 15 is 3 each and 10 is 2 each. It is
+ * what the deal asks of each source; one that ran short would have supplied
+ * less, which the record cannot show.
  */
 export function takenBy(round: PlayedRound): Taken[] {
   if (round.packId !== 'random') return [{ pack: round.packId, questions: round.questions, random: false }];

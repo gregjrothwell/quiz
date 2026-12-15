@@ -22,10 +22,12 @@ import {
  * The packs the office plays. Fine Art, Classical and Flags are left out:
  * none of them had a round in the fortnight before 5 October 2026.
  * There is no Name the artist pack on this commit.
+ *
+ * Sleeves left on 15 December 2026, with the pack itself (`RETIRED_PACK_IDS`):
+ * a cover bears almost no relation to the album's title (Greg).
  */
 export const RANDOM_SOURCES = [
   'screens',
-  'sleeves',
   'tunes',
   'catchphrase',
   'blanks',
@@ -35,12 +37,11 @@ export const RANDOM_SOURCES = [
 export type RandomSource = (typeof RANDOM_SOURCES)[number];
 
 /**
- * The sources a Random Round may end on. Sleeves and The Price Was Right are
- * left out: the last question carries the wager and the final, and theirs are
- * a lottery there. Measured on the nine Random Rounds played 12–19 October
- * 2026, all on The Ladder: a sleeve was last in seven of them and 18% of the
- * room got it; hard prices hit 6%. Both still appear earlier in the round.
- * Greg, 20 October 2026.
+ * The sources a Random Round may end on. The Price Was Right is left out: the
+ * last question carries the wager and the final, and a price is a lottery
+ * there. Measured on the nine Random Rounds played 12–19 October 2026, all on
+ * The Ladder: hard prices hit 6% (and a sleeve, then a source, 18%). Prices
+ * still appear earlier in the round. Greg, 20 October 2026.
  */
 export const FINALE_SOURCES: readonly RandomSource[] = ['screens', 'tunes', 'catchphrase', 'blanks'];
 
@@ -82,7 +83,7 @@ export function quotasFor(count: number, sources: number): number[] {
 
 /**
  * How many questions an even deal can take before the thinnest source runs out.
- * Six times that source's depth: the lobby uses it the same way it uses a
+ * That source's depth times the number of sources: the lobby uses it the same way it uses a
  * real pack's count, so a level the scarcest source cannot fill is the one
  * that reads as thin.
  */
@@ -92,7 +93,7 @@ function evenCapacity(amounts: readonly number[]): number {
 }
 
 /**
- * The lobby row. Derived from the six source rows already in the index, so
+ * The lobby row. Derived from the source rows already in the index, so
  * there is no `random.json` for a re-harvest to drop or the seal test to count.
  * Null when any source is missing — the button would promise a mix it cannot deal.
  */

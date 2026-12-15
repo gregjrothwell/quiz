@@ -131,7 +131,6 @@ async function dealRandom(
   const questions = dealRandomRound(
     {
       screens: take('screens').pool,
-      sleeves: take('sleeves').pool,
       tunes: take('tunes').pool,
       catchphrase: take('catchphrase').pool,
       blanks: take('blanks').pool,
@@ -139,7 +138,6 @@ async function dealRandom(
     },
     {
       screens: take('screens').history.ids,
-      sleeves: take('sleeves').history.ids,
       tunes: take('tunes').history.ids,
       catchphrase: take('catchphrase').history.ids,
       blanks: take('blanks').history.ids,

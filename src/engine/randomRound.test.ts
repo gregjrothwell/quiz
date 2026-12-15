@@ -50,10 +50,6 @@ function pool(source: RandomSource, count: number, extra: Partial<SealedQuestion
 function pools(): RandomPools {
   return {
     screens: pool('screens', 6, { image: 'still.jpg' }),
-    sleeves: pool('sleeves', 6, {
-      artworkUrl: 'https://example.test/art.jpg',
-      previewUrl: 'https://example.test/sleeve.m4a',
-    }),
     tunes: pool('tunes', 6, { previewUrl: 'https://example.test/tune.m4a' }),
     catchphrase: pool('catchphrase', 6, { image: 'phrase.jpg', question: 'Say what you see' }),
     blanks: pool('blanks', 6),
@@ -71,7 +67,6 @@ function pools(): RandomPools {
 function bigPools(): RandomPools {
   return {
     screens: pool('screens', 30),
-    sleeves: pool('sleeves', 30),
     tunes: pool('tunes', 30),
     catchphrase: pool('catchphrase', 30),
     blanks: pool('blanks', 30),
@@ -82,7 +77,6 @@ function bigPools(): RandomPools {
 function asked(): RandomAsked {
   return {
     screens: new Set(),
-    sleeves: new Set(),
     tunes: new Set(),
     catchphrase: new Set(),
     blanks: new Set(),
@@ -110,21 +104,26 @@ const TEXT: QuizQuestion = {
 };
 
 describe('quotasFor', () => {
-  test('a round of 15 gives the first three sources one extra', () => {
-    expect(quotasFor(15, RANDOM_SOURCES.length)).toEqual([3, 3, 3, 2, 2, 2]);
+  test('a round of 12 gives the first two sources one extra', () => {
+    expect(quotasFor(12, RANDOM_SOURCES.length)).toEqual([3, 3, 2, 2, 2]);
+    expect(quotasFor(12, 6)).toEqual([2, 2, 2, 2, 2, 2]);
   });
 
   test('a round of 10 still includes every source', () => {
     const quotas = quotasFor(10, RANDOM_SOURCES.length);
-    expect(quotas).toEqual([2, 2, 2, 2, 1, 1]);
+    expect(quotas).toEqual([2, 2, 2, 2, 2]);
     expect(quotas.every((quota) => quota > 0)).toBe(true);
+  });
+
+  test('Sleeves is no longer a source (retired 15 Dec 2026)', () => {
+    expect(RANDOM_SOURCES as readonly string[]).not.toContain('sleeves');
   });
 });
 
 describe('dealRandomRound', () => {
   test('writes a source pack on every question and keeps a prices order', () => {
-    const dealt = dealRandomRound(pools(), asked(), 6, 'mixed', seededRng(1));
-    expect(dealt).toHaveLength(6);
+    const dealt = dealRandomRound(pools(), asked(), 5, 'mixed', seededRng(1));
+    expect(dealt).toHaveLength(5);
     expect(new Set(dealt.map((question) => question.sourcePack))).toEqual(new Set(RANDOM_SOURCES));
 
     const price = dealt.find((question) => question.sourcePack === 'prices');
@@ -133,9 +132,6 @@ describe('dealRandomRound', () => {
     const tune = dealt.find((question) => question.sourcePack === 'tunes');
     expect(tune?.previewUrl).toBe('https://example.test/tune.m4a');
     expect(songClueAtMs(tune ?? {}, 10_000)).toBe(0);
-
-    const sleeve = dealt.find((question) => question.sourcePack === 'sleeves');
-    expect(songClueAtMs(sleeve ?? {}, 10_000)).toBe(0);
 
     const blank = dealt.find((question) => question.sourcePack === 'blanks');
     expect(songClueAtMs(blank ?? {}, 10_000)).toBeNull();
@@ -220,25 +216,24 @@ describe('dealRandomRound', () => {
     expect(ranks).toEqual([...ranks].sort((a, b) => a - b));
   });
 
-  test('never ends on a sleeve or a price, at any level or length', () => {
+  test('never ends on a price, and never deals a sleeve, at any level or length', () => {
     for (const level of ['mixed', 'medium', 'ramp'] as const) {
       for (const count of [10, 15, 20, 25]) {
         for (let seed = 1; seed <= 40; seed += 1) {
           const dealt = dealRandomRound(bigPools(), asked(), count, level, seededRng(seed));
           const last = dealt[dealt.length - 1]?.sourcePack;
           expect(last === undefined ? false : FINALE_SOURCES.includes(last as RandomSource)).toBe(true);
-          expect(last).not.toBe('sleeves');
           expect(last).not.toBe('prices');
+          expect(dealt.some((question) => question.sourcePack === 'sleeves')).toBe(false);
         }
       }
     }
   });
 
-  test('sleeves and prices are still dealt, earlier in the round', () => {
+  test('prices are still dealt, earlier in the round', () => {
     for (let seed = 1; seed <= 40; seed += 1) {
       const dealt = dealRandomRound(bigPools(), asked(), 10, 'ramp', seededRng(seed));
       const sources = dealt.map((question) => question.sourcePack);
-      expect(sources).toContain('sleeves');
       expect(sources).toContain('prices');
     }
   });
@@ -328,26 +323,27 @@ describe('a mixed Catchphrase scores from the question', () => {
 describe('randomPackSummary', () => {
   const sources = [
     summary('screens', 445, 105, 261, 79),
-    summary('sleeves', 212, 14, 74, 124),
     summary('tunes', 424, 177, 196, 51),
     summary('catchphrase', 90, 8, 51, 31),
     summary('blanks', 148, 56, 58, 34),
     summary('prices', 95, 21, 26, 48),
   ];
 
-  test('is six times the thinnest source, and absent when one is missing', () => {
+  test('is the thinnest source times the five sources, and absent when one is missing', () => {
     expect(randomPackSummary(sources)).toMatchObject({
       id: 'random',
       title: 'Random Round',
-      count: 90 * 6,
-      counts: { easy: 8 * 6, medium: 26 * 6, hard: 31 * 6 },
+      count: 90 * 5,
+      counts: { easy: 8 * 5, medium: 26 * 5, hard: 31 * 5 },
     });
-    expect(randomPackSummary(sources.slice(0, 5))).toBeNull();
+    expect(randomPackSummary(sources.slice(0, 4))).toBeNull();
+    // A retired Sleeves row in an old cached index changes nothing.
+    expect(randomPackSummary([...sources, summary('sleeves', 1, 1, 0, 0)])?.count).toBe(90 * 5);
   });
 
   test('replaces a row already in the index rather than listing two', () => {
     const listed = withRandomPack([...sources, summary('random', 1, 0, 1, 0)]);
     expect(listed.filter((pack) => pack.id === 'random')).toHaveLength(1);
-    expect(listed.at(-1)?.count).toBe(90 * 6);
+    expect(listed.at(-1)?.count).toBe(90 * 5);
   });
 });

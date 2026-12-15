@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { ratesFrom, type Rates } from '../engine/chaser';
 import { withRandomPack } from '../engine/randomRound';
+import { isRetiredPack } from '../questions/types';
 import type {
   DifficultyCounts,
   PackId,
@@ -48,7 +49,8 @@ export function usePackIndex(): { packs: PackSummary[]; error: string | null } {
         return response.json() as Promise<RawPackSummary[]>;
       })
       .then((loaded) => {
-        if (!cancelled) setPacks(withRandomPack(loaded.map(withCounts)));
+        // A browser can hold an index written before a pack was retired.
+        if (!cancelled) setPacks(withRandomPack(loaded.filter((pack) => !isRetiredPack(pack.id)).map(withCounts)));
       })
       .catch((cause: unknown) => {
         if (!cancelled) setError(cause instanceof Error ? cause.message : 'Could not load packs');
