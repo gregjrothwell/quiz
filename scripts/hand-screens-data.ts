@@ -17,6 +17,44 @@ const FILM = 'Which film is this?';
 const SHOW = 'Which TV show is this?';
 
 /**
+ * Titles refused by eye, dropped not swapped, and why. Each batch's specs are
+ * drafted fresh, so a refusal kept only in prose comes back: on 16 December
+ * 2026 four of the fifth batch's drafts had been refused before (Bridget
+ * Jones's Diary and Jumanji in the first harvest, WALL·E and The Grand
+ * Budapest Hotel on 26 September), and two of those got past the eye again.
+ * `hand-screens-data.test.ts` refuses any spec whose answer is listed here.
+ * A title comes back only by deleting its line, with a still checked to be clean.
+ */
+export const SCREENS_REFUSED: Readonly<Record<string, string>> = {
+  'Bridget Jones’s Diary': 'the diary reads DIARY',
+  Jumanji: 'the board’s lid reads JUMANJI',
+  'WALL·E': 'WALL·E is printed on the robot',
+  'The Grand Budapest Hotel': 'the facade reads GRAND BUDAPEST',
+  Aftersun: '"Sun" on the shelves',
+  QI: 'the logo on the screen and the desk card',
+  'Would I Lie to You?': 'on the card and the backdrop',
+  'Deal or No Deal': 'on the screen',
+  '24': 'the taxi meter reads 24',
+  'Mr Bates vs The Post Office': 'SUPPORT OUR SUB-POSTMASTERS',
+  'X-Men': 'the X fills the frame',
+  Chicago: 'the neon C fills the frame',
+  'Calendar Girls': 'not for an office screen: the nude calendar shot',
+  Ghost: 'not for an office screen: a bare-chested clinch',
+  'Eddie the Eagle': 'a T-shirt reads I’M EDDIE’S MUM',
+  'Black Books': 'the shop sign',
+  'Robot Wars': 'the logo',
+  'Total Wipeout': 'the logo',
+  MasterChef: 'the M logo fills the frame',
+  'Charlie and Lola': 'CHARLIE on his T-shirt',
+  'St Trinian’s': 'not for an office screen: stockings and suspenders on schoolgirls',
+};
+
+/** Compares titles without punctuation or case, so WALL-E is WALL·E. */
+export function refusedKey(title: string): string {
+  return title.toLowerCase().replace(/[^a-z0-9]/g, '');
+}
+
+/**
  * On the box. Mix of eras for a 2026 UK office — not a wall of 1960s–80s
  * “classics”. Fine Art already did that: PD-Art / Commons selected 15th–1930s
  * paintings because those stills were legal to hash, not because the room would
@@ -485,7 +523,6 @@ export const SCREEN_SPECS: ScreenSpec[] = [
   { slug: 'sense-and-sensibility', prompt: FILM, correct: 'Sense and Sensibility', incorrect: ['Pride & Prejudice', 'Emma', 'Persuasion'], difficulty: 'medium', kind: 'movie', query: 'Sense and Sensibility', year: 1995 },
   { slug: 'groundhog-day', prompt: FILM, correct: 'Groundhog Day', incorrect: ['Bruce Almighty', 'Liar Liar', 'Edge of Tomorrow'], difficulty: 'medium', kind: 'movie', query: 'Groundhog Day', year: 1993 },
   { slug: 'twister', prompt: FILM, correct: 'Twister', incorrect: ['The Day After Tomorrow', 'Into the Storm', 'Volcano'], difficulty: 'medium', kind: 'movie', query: 'Twister', year: 1996 },
-  { slug: 'wall-e', prompt: FILM, correct: 'WALL-E', incorrect: ['Robots', 'The Iron Giant', 'Big Hero 6'], difficulty: 'easy', kind: 'movie', query: 'WALL·E', year: 2008 },
   { slug: 'a-bugs-life', prompt: FILM, correct: 'A Bug’s Life', incorrect: ['Antz', 'Bee Movie', 'The Ant Bully'], difficulty: 'medium', kind: 'movie', query: 'A Bug\'s Life', year: 1998 },
   { slug: 'onward', prompt: FILM, correct: 'Onward', incorrect: ['Soul', 'Luca', 'Elemental'], difficulty: 'hard', kind: 'movie', query: 'Onward', year: 2020 },
   { slug: 'elemental', prompt: FILM, correct: 'Elemental', incorrect: ['Inside Out', 'Onward', 'Soul'], difficulty: 'medium', kind: 'movie', query: 'Elemental', year: 2023 },
@@ -499,11 +536,10 @@ export const SCREEN_SPECS: ScreenSpec[] = [
   { slug: 'memento', prompt: FILM, correct: 'Memento', incorrect: ['Insomnia', 'The Prestige', 'Shutter Island'], difficulty: 'hard', kind: 'movie', query: 'Memento', year: 2000 },
   { slug: 'conclave', prompt: FILM, correct: 'Conclave', incorrect: ['The Two Popes', 'Angels & Demons', 'Spotlight'], difficulty: 'medium', kind: 'movie', query: 'Conclave', year: 2024 },
   { slug: 'napoleon-2023', prompt: FILM, correct: 'Napoleon', incorrect: ['Gladiator', 'The Last Duel', 'Kingdom of Heaven'], difficulty: 'medium', kind: 'movie', query: 'Napoleon', year: 2023 },
-  { slug: 'back-to-black', prompt: FILM, correct: 'Back to Black', incorrect: ['Rocketman', 'Bohemian Rhapsody', 'Elvis'], difficulty: 'medium', kind: 'movie', query: 'Back to Black', year: 2024 },
+  { slug: 'back-to-black-film', prompt: FILM, correct: 'Back to Black', incorrect: ['Rocketman', 'Bohemian Rhapsody', 'Elvis'], difficulty: 'medium', kind: 'movie', query: 'Back to Black', year: 2024 },
   { slug: 'kinky-boots', prompt: FILM, correct: 'Kinky Boots', incorrect: ['Calendar Girls', 'The Full Monty', 'Made in Dagenham'], difficulty: 'medium', kind: 'movie', query: 'Kinky Boots', year: 2005 },
   { slug: 'sliding-doors', prompt: FILM, correct: 'Sliding Doors', incorrect: ['Notting Hill', 'Four Weddings and a Funeral', 'About Time'], difficulty: 'medium', kind: 'movie', query: 'Sliding Doors', year: 1998 },
   { slug: 'in-bruges', prompt: FILM, correct: 'In Bruges', incorrect: ['The Banshees of Inisherin', 'Seven Psychopaths', 'Snatch'], difficulty: 'medium', kind: 'movie', query: 'In Bruges', year: 2008 },
-  { slug: 'st-trinians', prompt: FILM, correct: 'St Trinian’s', incorrect: ['Nanny McPhee', 'Wild Child', 'Angus, Thongs and Perfect Snogging'], difficulty: 'medium', kind: 'movie', query: 'St Trinian\'s', year: 2007 },
   { slug: 'nanny-mcphee', prompt: FILM, correct: 'Nanny McPhee', incorrect: ['Mary Poppins Returns', 'Matilda', 'St Trinian’s'], difficulty: 'medium', kind: 'movie', query: 'Nanny McPhee', year: 2005 },
   { slug: '28-days-later', prompt: FILM, correct: '28 Days Later', incorrect: ['I Am Legend', 'Shaun of the Dead', 'World War Z'], difficulty: 'medium', kind: 'movie', query: '28 Days Later', year: 2002 },
   { slug: 'stardust', prompt: FILM, correct: 'Stardust', incorrect: ['The Princess Bride', 'Ella Enchanted', 'Inkheart'], difficulty: 'medium', kind: 'movie', query: 'Stardust', year: 2007 },
@@ -516,7 +552,6 @@ export const SCREEN_SPECS: ScreenSpec[] = [
   { slug: 'charlie-chocolate-factory', prompt: FILM, correct: 'Charlie and the Chocolate Factory', incorrect: ['Matilda', 'The BFG', 'James and the Giant Peach'], difficulty: 'easy', kind: 'movie', query: 'Charlie and the Chocolate Factory', year: 2005 },
   { slug: 'fantastic-mr-fox', prompt: FILM, correct: 'Fantastic Mr. Fox', incorrect: ['Isle of Dogs', 'Coraline', 'Chicken Run'], difficulty: 'medium', kind: 'movie', query: 'Fantastic Mr. Fox', year: 2009 },
   { slug: 'coraline', prompt: FILM, correct: 'Coraline', incorrect: ['The Nightmare Before Christmas', 'Corpse Bride', 'ParaNorman'], difficulty: 'medium', kind: 'movie', query: 'Coraline', year: 2009 },
-  { slug: 'grand-budapest', prompt: FILM, correct: 'The Grand Budapest Hotel', incorrect: ['The French Dispatch', 'Moonrise Kingdom', 'The Royal Tenenbaums'], difficulty: 'medium', kind: 'movie', query: 'The Grand Budapest Hotel', year: 2014 },
   { slug: 'day-after-tomorrow', prompt: FILM, correct: 'The Day After Tomorrow', incorrect: ['2012', 'Twister', 'Armageddon'], difficulty: 'medium', kind: 'movie', query: 'The Day After Tomorrow', year: 2004 },
   { slug: 'cool-runnings', prompt: FILM, correct: 'Cool Runnings', incorrect: ['Eddie the Eagle', 'Remember the Titans', 'The Mighty Ducks'], difficulty: 'easy', kind: 'movie', query: 'Cool Runnings', year: 1993 },
   { slug: 'rush', prompt: FILM, correct: 'Rush', incorrect: ['Ford v Ferrari', 'Le Mans ’66', 'Days of Thunder'], difficulty: 'medium', kind: 'movie', query: 'Rush', year: 2013 },
