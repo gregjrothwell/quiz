@@ -170,6 +170,7 @@ a US format, counted British under the October rule. Sayings are not part of the
   The one refusal is **`blank-120`, shipped 6 October**: its distractor 2 now appears in its
   source article, which has changed since. Pre-existing and not touched here — the fix is one
   distractor swap, and it needs an owner's decision because the puzzle is live.
+- **16 December 2026, Greg's call:** `blank-120`'s distractor 2 swapped for a new wrong option; answer, slug and vault answer unchanged. `blanks-check` **202/202**; the other 201 questions byte-identical to `f48b209`.
 - `write-blanks-pack`: 202 questions written; `blanks.json` keeps
   `id/question/options/category/difficulty` only.
 - `seal.test.ts` and every test that touches the pack (9 files, 299 tests): pass.

@@ -195,7 +195,7 @@ const SLOGANS: BlankSpec[] = [
   slogan(109, 'Refreshes the parts other beers cannot reach', 'parts', ['bits', 'people', 'places'], 'hard', 'Heineken', 'Heineken'),
   slogan(118, "The future's bright, the future's Orange", 'Orange', ['golden', 'ours', 'Vodafone'], 'medium', 'Orange (UK)'),
   slogan(119, 'Never knowingly undersold', 'undersold', ['oversold', 'outsold', 'undercut'], 'medium', 'John Lewis & Partners', 'John Lewis'),
-  slogan(120, 'Love it or hate it', 'hate', ['eat', 'leave', 'spread'], 'easy', 'Marmite', 'Marmite'),
+  slogan(120, 'Love it or hate it', 'hate', ['eat', 'bin', 'spread'], 'easy', 'Marmite', 'Marmite'),
   slogan(121, 'A Mars a day helps you work, rest and play', 'rest', ['eat', 'shop', 'sleep'], 'medium', 'Mars (chocolate bar)'),
   slogan(122, 'The mint with the hole', 'hole', ['crunch', 'dot', 'ring'], 'medium', 'Polo (confectionery)', 'Polo'),
   slogan(124, 'Put a tiger in your tank', 'tiger', ['cheetah', 'lion', 'monkey'], 'medium', 'Esso', 'Esso'),
