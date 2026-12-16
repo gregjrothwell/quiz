@@ -510,14 +510,14 @@ describe('ladderFallbackNotices', () => {
     expect(ladderFallbackNotices(picked, 20)).toEqual([]);
   });
 
-  test('Fine Art on The Ladder is out of hard questions and uses easy', () => {
-    // #given the published pack: 27 easy, 22 medium, none hard
-    const pack = JSON.parse(readFileSync(new URL('../../public/packs/picture.json', import.meta.url), 'utf8')) as {
-      questions: SealedQuestion[];
-    };
+  test('a picture pack with no hard rung is out of hard questions and uses easy', () => {
+    // #given Fine Art's shape until 16 December 2026: 27 easy, 22 medium, none hard.
+    // This test read the published picture.json until PROJ-238 gave the pack a
+    // hard rung; the shape is kept here so the fallback stays covered.
+    const pool = spread({ easy: 27, medium: 22, hard: 0 });
 
     // #when the lobby's default ramp of fifteen is dealt
-    const picked = selectQuestions(pack.questions, 15, 'ramp', seededRng(1));
+    const picked = selectQuestions(pool, 15, 'ramp', seededRng(1));
 
     // #then the notice is the one the question screen will show. Easy still
     // has more left than medium after the plan takes its share, so the top-up
@@ -525,6 +525,20 @@ describe('ladderFallbackNotices', () => {
     expect(ladderFallbackNotices(picked, 15)).toEqual([
       'Out of hard questions in this pack — using easy',
     ]);
+  });
+
+  test('Fine Art on The Ladder climbs without a substitute now it has a hard rung', () => {
+    // #given the published pack since PROJ-238: 41 easy, 78 medium, 33 hard
+    const pack = JSON.parse(readFileSync(new URL('../../public/packs/picture.json', import.meta.url), 'utf8')) as {
+      questions: SealedQuestion[];
+    };
+
+    // #when the lobby's default ramp of fifteen is dealt
+    const picked = selectQuestions(pack.questions, 15, 'ramp', seededRng(1));
+
+    // #then nothing is swapped, so the question screen says nothing
+    expect(picked).toHaveLength(15);
+    expect(ladderFallbackNotices(picked, 15)).toEqual([]);
   });
 });
 
