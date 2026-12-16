@@ -110,6 +110,17 @@
     }
   },
   {
+    "id": "survey",
+    "title": "Survey Says",
+    "blurb": "We asked the office. Tell us first, then guess what the room said.",
+    "count": 40,
+    "counts": {
+      "easy": 0,
+      "medium": 40,
+      "hard": 0
+    }
+  },
+  {
     "id": "melody",
     "title": "Classical",
     "blurb": "Public-domain melodies, played by the house synth.",
@@ -124,24 +135,13 @@
     "id": "picture",
     "title": "Fine Art",
     "blurb": "Paintings, a landmark and a photograph. Optional 3×3 jigsaw.",
-    "count": 49,
+    "count": 102,
     "counts": {
-      "easy": 27,
-      "medium": 22,
-      "hard": 0
+      "easy": 35,
+      "medium": 47,
+      "hard": 20
     },
-    "jigsawCount": 48
-  },
-  {
-    "id": "flags",
-    "title": "Flags",
-    "blurb": "Countries and the home nations. No jigsaw — a scrambled Union Jack is still a Union Jack.",
-    "count": 76,
-    "counts": {
-      "easy": 24,
-      "medium": 26,
-      "hard": 26
-    }
+    "jigsawCount": 101
   },
   {
     "id": "tunes",
@@ -152,6 +152,17 @@
       "easy": 177,
       "medium": 196,
       "hard": 51
+    }
+  },
+  {
+    "id": "flags",
+    "title": "Flags",
+    "blurb": "Countries and the home nations. No jigsaw — a scrambled Union Jack is still a Union Jack.",
+    "count": 76,
+    "counts": {
+      "easy": 24,
+      "medium": 26,
+      "hard": 26
     }
   },
   {
@@ -210,28 +221,6 @@
     }
   },
   {
-    "id": "tags",
-    "title": "The Price is Right",
-    "blurb": "Here it is. What does it cost in the shops today?",
-    "count": 81,
-    "counts": {
-      "easy": 27,
-      "medium": 27,
-      "hard": 27
-    }
-  },
-  {
-    "id": "survey",
-    "title": "Survey Says",
-    "blurb": "We asked the office. Tell us first, then guess what the room said.",
-    "count": 40,
-    "counts": {
-      "easy": 0,
-      "medium": 40,
-      "hard": 0
-    }
-  },
-  {
     "id": "themes",
     "title": "Theme Tunes",
     "blurb": "Name the programme from its theme.",
@@ -240,6 +229,17 @@
       "easy": 23,
       "medium": 30,
       "hard": 56
+    }
+  },
+  {
+    "id": "tags",
+    "title": "The Price is Right",
+    "blurb": "Here it is. What does it cost in the shops today?",
+    "count": 81,
+    "counts": {
+      "easy": 27,
+      "medium": 27,
+      "hard": 27
     }
   },
   {
