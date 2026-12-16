@@ -75,6 +75,40 @@ describe('pickThemeRecording', () => {
   test('refuses a preview that is not on Apple’s audio CDN', () => {
     expect(pickThemeRecording({ results: [song({ previewUrl: 'https://example.com/a.m4a' })] }, SPEC)).toBeNull();
   });
+
+  /*
+    Batch 2 (27 November 2026) cut two themes by hand whose only GB recording
+    was a concert, one marked live only in its album's name. The writer took
+    both; batch 3 (PROJ-238) added the guard.
+  */
+  test('refuses a live recording, whether the track or only the album says so', () => {
+    expect(pickThemeRecording({ results: [song({ trackName: 'Zorbling March (Live)' })] }, SPEC)).toBeNull();
+    expect(pickThemeRecording({ results: [song({ trackName: 'Zorbling March - Live' })] }, SPEC)).toBeNull();
+    expect(
+      pickThemeRecording({ results: [song({ collectionName: 'Live at the Grenmoor Hall' })] }, SPEC),
+    ).toBeNull();
+    expect(pickThemeRecording({ results: [song({ collectionName: 'Ada Fenwick in Concert' })] }, SPEC)).toBeNull();
+  });
+
+  test('takes the studio recording when the store lists a live one first', () => {
+    const got = pickThemeRecording(
+      {
+        results: [
+          song({ trackId: 1, collectionName: 'Live from the Grenmoor Hall' }),
+          song({ trackId: 2, collectionName: 'Television Themes' }),
+        ],
+      },
+      SPEC,
+    );
+    expect(got?.trackId).toBe(2);
+  });
+
+  test('a title or album that merely holds the word is not a live recording', () => {
+    const lively: ThemeSpec = { ...SPEC, correct: 'Live and Zorbling', track: 'Live and Zorbling' };
+    expect(
+      pickThemeRecording({ results: [song({ trackId: 3, trackName: 'Live and Zorbling', collectionName: 'Livin’ Large' })] }, lively)?.trackId,
+    ).toBe(3);
+  });
 });
 
 describe('themeSearchUrl', () => {

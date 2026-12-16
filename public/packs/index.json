@@ -224,11 +224,11 @@
     "id": "themes",
     "title": "Theme Tunes",
     "blurb": "Name the programme from its theme.",
-    "count": 109,
+    "count": 135,
     "counts": {
-      "easy": 23,
-      "medium": 30,
-      "hard": 56
+      "easy": 25,
+      "medium": 33,
+      "hard": 77
     }
   },
   {

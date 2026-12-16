@@ -1,6 +1,6 @@
 # TV themes — a Name that Tune for the telly
 
-> **Owner: Greg Rothwell. Last updated: 27 November 2026. Budget: 250 lines.**
+> **Owner: Greg Rothwell. Last updated: 16 December 2026. Budget: 250 lines.**
 
 **Status: built 24 October 2026 on branch `tv-themes`, not live, not seeded.**
 *Correction, 27 November:* live since the 25 October release, 65 questions;
@@ -230,6 +230,10 @@ before batch 3.
 
 **Left for the release:** a What's new line; `seed-vault -- --pack themes`, then
 `host-room --pack themes` on the last two ids (anchored lines only).
+
+## Batch 3 — 16 December 2026
+
+PROJ-238, 109 → 135, and the guard above: [`tv-themes-batch-3.md`](tv-themes-batch-3.md).
 
 ## Not in version one
 
