@@ -191,11 +191,11 @@
     "id": "blanks",
     "title": "Blankety Blank",
     "blurb": "Fill the blank: sayings, ad slogans and TV catchphrases.",
-    "count": 148,
+    "count": 202,
     "counts": {
-      "easy": 56,
-      "medium": 58,
-      "hard": 34
+      "easy": 70,
+      "medium": 80,
+      "hard": 52
     }
   },
   {

@@ -80,6 +80,8 @@ function quoted(
 // like there was an American slant". 138–157 and 249–265 are British
 // replacements; 138, 143, 146, 148, 150, 153, 155, 262 and 266 had no article
 // that says them and were dropped before they shipped.
+// 66–86, 158–173 and 267–283 were added on 16 December 2026 (PROJ-238), to
+// refill the pack; 266 stays a gap, since it was dropped in October.
 const SAYINGS: BlankSpec[] = [
   saying(1, "don't count your chickens before they hatch", 'chickens', ['eggs', 'pennies', 'sheep'], 'easy'),
   saying(2, 'the early bird catches the worm', 'worm', ['bus', 'cold', 'eye'], 'easy'),
@@ -145,6 +147,27 @@ const SAYINGS: BlankSpec[] = [
   saying(63, 'pride comes before a fall', 'fall', ['bill', 'storm', 'trip'], 'medium'),
   saying(64, "the apple doesn't fall far from the tree", 'tree', ['basket', 'ground', 'orchard'], 'easy'),
   saying(65, 'it never rains but it pours', 'pours', ['drizzles', 'floods', 'snows'], 'medium'),
+  saying(66, 'all that glitters is not gold', 'gold', ['diamonds', 'silver', 'treasure'], 'easy'),
+  saying(67, 'strike while the iron is hot', 'iron', ['kettle', 'oven', 'soup'], 'easy'),
+  saying(68, 'good things come to those who wait', 'wait', ['ask', 'queue', 'work'], 'easy'),
+  saying(69, 'the customer is always right', 'customer', ['boss', 'manager', 'referee'], 'easy'),
+  saying(70, 'blood is thicker than water', 'water', ['custard', 'gravy', 'wine'], 'easy'),
+  saying(71, 'time and tide wait for no man', 'tide', ['buses', 'taxes', 'trains'], 'medium'),
+  saying(72, "there's no such thing as a free lunch", 'lunch', ['gift', 'pass', 'ride'], 'medium'),
+  saying(73, 'the devil makes work for idle hands', 'idle', ['busy', 'cold', 'dirty'], 'medium'),
+  saying(74, 'familiarity breeds contempt', 'contempt', ['children', 'comfort', 'trust'], 'medium'),
+  saying(75, 'a change is as good as a rest', 'rest', ['holiday', 'pint', 'raise'], 'medium'),
+  saying(76, 'an army marches on its stomach', 'stomach', ['beer', 'boots', 'feet'], 'medium'),
+  saying(77, 'more haste, less speed', 'speed', ['money', 'sense', 'time'], 'medium'),
+  saying(78, "where there's muck there's brass", 'brass', ['dirt', 'gold', 'money'], 'medium'),
+  saying(79, 'a miss is as good as a mile', 'mile', ['foot', 'league', 'yard'], 'hard'),
+  saying(80, 'half a loaf is better than no bread', 'loaf', ['crust', 'sandwich', 'slice'], 'hard'),
+  saying(81, 'a creaking door hangs longest', 'door', ['curtain', 'picture', 'sign'], 'hard'),
+  saying(82, 'a burnt child dreads the fire', 'child', ['cook', 'finger', 'moth'], 'hard'),
+  saying(83, 'discretion is the better part of valour', 'valour', ['honour', 'virtue', 'wisdom'], 'hard'),
+  saying(84, 'brevity is the soul of wit', 'wit', ['business', 'wisdom', 'writing'], 'hard'),
+  saying(85, 'every Jack has his Jill', 'Jill', ['Jane', 'Jenny', 'Joan'], 'hard'),
+  saying(86, "it's an ill wind that blows nobody any good", 'wind', ['breeze', 'rain', 'storm'], 'hard'),
 ];
 
 type QuotedArgs = [
@@ -196,6 +219,22 @@ const SLOGANS: BlankSpec[] = [
   slogan(154, 'Kills all known germs', 'germs', ['bugs', 'smells', 'stains'], 'easy', 'Domestos', 'Domestos'),
   slogan(156, 'Nice one, Cyril', 'Cyril', ['Cedric', 'Clive', 'Colin'], 'hard', 'Nice One, Cyril', 'Wonderloaf'),
   slogan(157, 'Va va voom', 'voom', ['boom', 'vroom', 'zoom'], 'easy', 'Renault Clio', 'Renault Clio'),
+  slogan(158, 'Keep Calm and Carry On', 'Calm', ['Cool', 'Quiet', 'Smiling'], 'easy', 'Keep Calm and Carry On', 'Ministry of Information'),
+  slogan(159, 'A dog is for life, not just for Christmas', 'Christmas', ['birthdays', 'Easter', 'summer'], 'easy', 'Dogs Trust', 'Dogs Trust'),
+  slogan(160, 'Get that Friday feeling', 'Friday', ['Monday', 'payday', 'weekend'], 'easy', 'Crunchie', 'Crunchie'),
+  slogan(161, 'The bank that likes to say yes', 'yes', ['hello', 'no', 'sorry'], 'medium', 'TSB Bank (United Kingdom)', 'TSB'),
+  slogan(162, 'Only the crumbliest, flakiest chocolate', 'crumbliest', ['creamiest', 'richest', 'smoothest'], 'medium', 'Flake (chocolate bar)', 'Flake'),
+  slogan(163, 'The cream of Manchester', 'Manchester', ['Lancashire', 'Liverpool', 'Yorkshire'], 'medium', 'Boddingtons', 'Boddingtons'),
+  slogan(164, "You can't get better than a Kwik Fit fitter", 'better', ['cheaper', 'quicker', 'safer'], 'medium', 'Kwik Fit'),
+  slogan(165, 'Full of Eastern promise', 'Eastern', ['Arabian', 'Persian', 'Turkish'], 'medium', "Fry's Turkish Delight", "Fry's Turkish Delight"),
+  slogan(166, 'Central heating for kids', 'heating', ['casting', 'locking', 'station'], 'medium', 'Ready Brek', 'Ready Brek'),
+  slogan(167, '8 out of 10 owners said their cat preferred it', 'owners', ['breeders', 'cats', 'vets'], 'medium', 'Whiskas', 'Whiskas'),
+  slogan(168, 'Lucozade aids recovery', 'recovery', ['digestion', 'energy', 'sleep'], 'hard', 'Lucozade'),
+  slogan(169, "Australians wouldn't give a XXXX for anything else", 'Australians', ['Diggers', 'Kangaroos', 'Kiwis'], 'hard', 'Castlemaine XXXX', 'Castlemaine'),
+  slogan(170, 'The listening bank', 'listening', ['caring', 'friendly', 'thinking'], 'hard', 'Midland Bank', 'Midland Bank'),
+  slogan(171, "Bread wi' nowt taken out", 'nowt', ['nothing', 'owt', 'summat'], 'hard', 'Allinson', 'Allinson'),
+  slogan(172, 'Stop me and buy one', 'Stop', ['Call', 'Find', 'Wave'], 'hard', "Wall's (ice cream)", "Wall's"),
+  slogan(173, 'Graded grains make finer flour', 'finer', ['better', 'lighter', 'whiter'], 'hard', 'Homepride', 'Homepride'),
 ];
 
 const CATCHPHRASES: BlankSpec[] = [
@@ -248,6 +287,23 @@ const CATCHPHRASES: BlankSpec[] = [
   catchphrase(263, 'Evening all', 'Evening', ['Afternoon', 'Cheers', 'Morning'], 'medium', 'Dixon of Dock Green', 'Dixon of Dock Green'),
   catchphrase(264, 'Gizza job', 'job', ['break', 'fiver', 'hand'], 'hard', 'Yosser Hughes', 'Yosser Hughes'),
   catchphrase(265, 'Hello, my darlings!', 'darlings', ['lovelies', 'petals', 'sweethearts'], 'hard', 'Charlie Drake', 'Charlie Drake'),
+  catchphrase(267, "Don't mention the war", 'war', ['football', 'Germans', 'weather'], 'easy', 'The Germans', 'Basil Fawlty'),
+  catchphrase(268, 'To me, to you', 'me', ['him', 'them', 'us'], 'easy', 'Chuckle Brothers', 'Chuckle Brothers'),
+  catchphrase(269, 'Your starter for ten', 'ten', ['five', 'one', 'twenty'], 'easy', 'University Challenge', 'University Challenge'),
+  catchphrase(270, 'Get outta my pub!', 'pub', ['bar', 'house', 'kitchen'], 'easy', 'Peggy Mitchell', 'Peggy Mitchell'),
+  catchphrase(271, "They think it's all over... it is now!", 'over', ['done', 'finished', 'lost'], 'easy', 'Kenneth Wolstenholme', 'Kenneth Wolstenholme'),
+  catchphrase(272, 'Time for bed', 'bed', ['bath', 'school', 'tea'], 'easy', 'The Magic Roundabout', 'Zebedee'),
+  catchphrase(273, "He's from Barcelona", 'Barcelona', ['Bilbao', 'Madrid', 'Seville'], 'medium', 'Manuel (Fawlty Towers)', 'Fawlty Towers'),
+  catchphrase(274, 'I am not a number, I am a free man', 'number', ['prisoner', 'robot', 'slave'], 'medium', 'The Prisoner', 'The Prisoner'),
+  catchphrase(275, 'Fire up the Quattro', 'Quattro', ['Capri', 'Cortina', 'Escort'], 'medium', 'Gene Hunt', 'Gene Hunt'),
+  catchphrase(276, 'Good moaning', 'moaning', ['meaning', 'mooning', 'mourning'], 'medium', 'Officer Crabtree', 'Officer Crabtree'),
+  catchphrase(277, "All we know is, he's called the Stig", 'Stig', ['Racer', 'Stag', 'Tank'], 'medium', 'The Stig', 'Top Gear'),
+  catchphrase(278, 'The play what I wrote', 'wrote', ['did', 'made', 'written'], 'medium', 'Morecambe and Wise', 'Ernie Wise'),
+  catchphrase(279, 'How tickled I am', 'tickled', ['chuffed', 'happy', 'pleased'], 'medium', 'Ken Dodd', 'Ken Dodd'),
+  catchphrase(280, "I didn't get where I am today", 'today', ['here', 'now', 'tonight'], 'hard', 'The Fall and Rise of Reginald Perrin', 'Reginald Perrin'),
+  catchphrase(281, 'That would be an ecumenical matter', 'ecumenical', ['canonical', 'diocesan', 'theological'], 'hard', 'Father Ted', 'Father Ted'),
+  catchphrase(282, 'Reverse the polarity of the neutron flow', 'polarity', ['direction', 'gravity', 'spin'], 'hard', 'Third Doctor', 'Doctor Who'),
+  catchphrase(283, 'For those of you who are watching in black and white, the pink is next to the green', 'pink', ['blue', 'brown', 'yellow'], 'hard', 'Ted Lowe', 'Ted Lowe'),
 ];
 
 export const BLANK_SPECS: BlankSpec[] = [...SAYINGS, ...SLOGANS, ...CATCHPHRASES];
