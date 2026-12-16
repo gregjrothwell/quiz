@@ -233,7 +233,7 @@ before batch 3.
 
 ## Batch 3 — 16 December 2026
 
-PROJ-238, 109 → 135, and the guard above: [`tv-themes-batch-3.md`](tv-themes-batch-3.md).
+PROJ-238, 109 → 114, and the guard above: [`tv-themes-batch-3.md`](tv-themes-batch-3.md).
 
 ## Not in version one
 

@@ -8,6 +8,38 @@ not seeded.** Its own file because [`tv-themes.md`](tv-themes.md) stood at 246 o
 only, and **blind**, so numbers only here. Scripts and working files:
 `.cache/tv-themes/b3/`.
 
+## Greg's call, 16 December 2026: hold the hard ones
+
+> "These already seem quite hard so need a better balance" — Greg, on the 26
+> below, the same day.
+
+**Only the 5 easy and medium ship: 245, 246, 284, 287, 303** (easy 2 / medium 3;
+2 British, 3 American). **Held, not deleted, 25**: the 21 new hard themes (234,
+236, 250, 255, 256, 257, 261, 262, 264, 266, 268, 269, 270, 274, 275, 292, 293,
+295, 296, 297, 299) and the 4 Americans below (281, 282, 290, 300). Each is in
+`b3/held3.json` with its reason and Greg's words. Their specs are out of
+`hand-themes-data.ts`, but every measurement, steer and audit offset stays in
+`b3/`, so one comes back by adding its number to `b3/ship3.json` and running
+`b3/emit3.ts`, then the writer.
+
+- **Pack: 109 → 114 (easy 25 / medium 33 / hard 56).** The 109 earlier
+  questions are byte-identical and in place: the live file (`master`) is a byte
+  prefix of the new one.
+- **Unseen after**, against the 13:15 reading: **8 easy / 13 medium / 32 hard
+  (53)**, from 6 / 10 / 32 (48). The hard share of the unseen pool goes from 67%
+  to 60%.
+- **Title audit on the 114:** 113 clean, 1 shifted (005, already offset), 0 cut.
+  None of the 5 is a clip with no words heard; 246 keeps its 1.9s start.
+- **The American share rises: 15 of 109 (13.8%) → 18 of 114 (15.8%).** That is
+  inside the one-in-six test (both tests in `hand-pack-quality.test.ts` pass), but
+  above batch 2's share, which the brief said must not rise. With 2 British, no
+  American fits under the old share. The way to keep it would be to hold 284, 287
+  and 303 too, leaving 2 shipped and 15 of 111 (13.5%). **Open for Greg.**
+- The 4 held Americans stay held. Under the one-in-six test alone, one more
+  (19 of 115) would pass; a second (20 of 116) would not.
+
+Everything below is the build as first reported: 26 shipped, before this call.
+
 ## Why
 
 `npm run freshness`, 16 December 08:34: 58 of 109 unseen. Split by difficulty the
@@ -119,6 +151,8 @@ and two mediums (284, 287, 303). **Held, audit-clean, 4** (281, 282, 290, 300).
 
 ## Shipped: 26
 
+*Superseded the same day: 21 of these are held (Greg's call, above).*
+
 **Easy 2 / medium 3 / hard 21**: 23 British, 3 American. The pack goes from 109 to
 **135 (easy 25 / medium 33 / hard 77)**. The 109 earlier questions are
 byte-identical and in place: the old file is a byte prefix of the new one. By
@@ -146,6 +180,7 @@ title audit, 4 American share, 26 shipped.
 - Steered to the era's credit: 274.
 - As before, the first office round's hit rate is the check; Greg cannot listen
   without spoiling them.
+- *After Greg's call every number above is held; none of the 5 that ship is here.*
 
 ## Open for Greg
 
@@ -157,5 +192,8 @@ title audit, 4 American share, 26 shipped.
 2. **Four audit-clean Americans are held** (281, 282, 290, 300). The first needs
    3 more British themes to ship without the share rising, each after it 6.
 
+*Point 1 decided 16 December: hold the 21 (Greg's call, above).*
+
 **Left for the release:** a What's new line; `seed-vault -- --pack themes`, then
-`host-room --pack themes` on the last two ids, 299 and 303 (anchored lines only).
+`host-room --pack themes` on the last two ids (anchored lines only). *Correction,
+16 December: after Greg's call the last two ids are 287 and 303, not 299 and 303.*
