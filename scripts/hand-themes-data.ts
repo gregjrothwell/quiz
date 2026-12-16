@@ -228,6 +228,12 @@ export const THEME_SPECS: ThemeSpec[] = [
   { slug: 'theme-228', correct: 'Holiday', incorrect: ['Wish You Were Here...?', 'The Travel Show', 'Rough Guide'], difficulty: 'hard', artist: 'Gordon Giltrap', track: 'Heartsong' },
   { slug: 'theme-229', correct: 'This Is Your Life', incorrect: ['Through the Keyhole', 'Surprise Surprise', 'Blind Date'], difficulty: 'medium', artist: 'Laurie Johnson', track: 'Gala Performance' },
   { slug: 'theme-231', correct: 'The Champions', incorrect: ['Department S', 'The Baron', 'The Saint'], difficulty: 'hard', artist: 'Tony Hatch', track: 'The Champions' },
+  // Batch 3, 16 December 2026 (PROJ-238): theme-232 upward. docs/decisions/tv-themes-batch-3.md.
+  { slug: 'theme-245', correct: 'Teletubbies', incorrect: ['Tweenies', 'Fimbles', 'Boohbah'], difficulty: 'easy', artist: 'Teletubbies', track: 'Teletubbies Say Eh-Oh' },
+  { slug: 'theme-246', correct: 'In the Night Garden', incorrect: ['Tweenies', 'Balamory', 'Teletubbies'], difficulty: 'medium', artist: 'Andrew Davenport', track: 'In the Night Garden', previewStart: 1.9 },
+  { slug: 'theme-284', correct: 'Scrubs', incorrect: ['ER', "Grey's Anatomy", 'House'], difficulty: 'medium', artist: 'Lazlo Bane', track: 'Superman' },
+  { slug: 'theme-287', correct: 'The Walking Dead', incorrect: ['The Last of Us', 'Stranger Things', 'Black Mirror'], difficulty: 'medium', artist: 'Bear McCreary', track: 'The Walking Dead' },
+  { slug: 'theme-303', correct: 'The Fresh Prince of Bel-Air', incorrect: ['Family Matters', 'Saved by the Bell', 'Sister, Sister'], difficulty: 'easy', artist: 'DJ Jazzy Jeff & The Fresh Prince', track: 'The Fresh Prince of Bel-Air' },
 ];
 
 /** The world-famous American ones, counted against the one-in-six cap. */
@@ -236,4 +242,5 @@ export const AMERICAN_THEMES: readonly string[] = [
   'theme-073', 'theme-082', 'theme-083', 'theme-084',
   'theme-105', 'theme-106', 'theme-113',
   'theme-173', 'theme-174', 'theme-207', 'theme-209',
+  'theme-284', 'theme-287', 'theme-303',
 ];

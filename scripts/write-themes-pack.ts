@@ -40,6 +40,7 @@ interface Row {
   trackId?: number;
   trackName?: string;
   artistName?: string;
+  collectionName?: string;
   previewUrl?: string;
   trackViewUrl?: string;
 }
@@ -71,6 +72,16 @@ function fold(value: string): string {
 const NOT_ORIGINAL = /karaoke|tribute|made famous|in the style|cover|remix|re ?record|soundalike|piano|ringtone|8 bit|lullaby/;
 
 /**
+ * A concert recording, by the right artist and titled right, is still not the
+ * theme as it was broadcast. Batch 2 (27 November 2026) found two whose only GB
+ * recording was live, one of them marked only in the album's name, and cut them
+ * by hand. Read raw, before `fold` strips the brackets: "(Live)", "Live at …",
+ * "- Live", "in Concert". A programme or track merely containing the word, as
+ * "Live and Kicking" would, is not refused.
+ */
+const LIVE = /[([]\s*live\b|\blive (at|from|in|on)\b|\s[-–]\s*live\b|\bin concert\b/i;
+
+/**
  * Which search result is the theme: credited to the spec's artist, titled as
  * the recording or the programme, not a karaoke or tribute version. An exact
  * artist credit beats a partial one (a composer "and his orchestra").
@@ -87,6 +98,7 @@ export function pickThemeRecording(results: unknown, spec: ThemeSpec): ThemeReco
     if (!(got.includes(artist) || artist.includes(got))) return false;
     const title = fold(row.trackName);
     if (!want.some((name) => title.includes(name))) return false;
+    if (LIVE.test(row.trackName) || LIVE.test(row.collectionName ?? '')) return false;
     return !NOT_ORIGINAL.test(fold(`${row.trackName} ${row.artistName}`));
   });
   const best = usable.find((row) => fold(row.artistName) === artist) ?? usable[0];

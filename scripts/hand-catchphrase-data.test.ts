@@ -24,7 +24,7 @@ const FOURTH_END = THIRD_END + 30;
 const FIFTH_END = FOURTH_END + 60;
 /** Where the sixth batch (17 October 2026) ends and the seventh begins. Pins its prompts and bounds its checks. */
 const SIXTH_END = FIFTH_END + 60;
-/** Where the seventh batch (27 November 2026) ends. Pins its prompts; `added` stays open until an eighth goes on. */
+/** Where the seventh batch (27 November 2026) ends and the eighth begins. Pins its prompts and bounds its checks. */
 const SEVENTH_END = SIXTH_END + 60;
 
 /*
@@ -600,15 +600,15 @@ describe('the sixth batch', () => {
   The seventh batch — 27 November 2026. Sixty more after the sixth. The sixth
   measured 78% hit once live, on the line where the rule says push harder, so
   this one leans harder than the sixth — docs/decisions/catchphrase-batch-7.md.
-  Drawn, picked and pinned by hash on 27 November 2026; `added` stays open, so
-  an eighth batch on the end trips "is sixty puzzles".
+  Drawn, picked and pinned by hash on 27 November 2026; bounded at SEVENTH_END
+  on 16 December 2026, when the eighth went on.
 
   As the sixth: every assertion reports counts or spec numbers, never a slug or
   an option.
 */
 describe('the seventh batch', () => {
   const before = CATCHPHRASE_SPECS.slice(0, SIXTH_END);
-  const added = CATCHPHRASE_SPECS.slice(SIXTH_END);
+  const added = CATCHPHRASE_SPECS.slice(SIXTH_END, SEVENTH_END);
   const sixth = CATCHPHRASE_SPECS.slice(FIFTH_END, SIXTH_END);
   const hard = (specs: CatchphraseSpec[]) => specs.filter((spec) => spec.difficulty === 'hard').length;
   const numbers = (specs: CatchphraseSpec[]) => specs.map((spec) => CATCHPHRASE_SPECS.indexOf(spec) + 1);
@@ -655,7 +655,7 @@ describe('the seventh batch', () => {
   });
 
   test('has Mr Fries in more than half of this batch on its own', () => {
-    expect(friesShareOk(CATCHPHRASE_SPECS, SIXTH_END)).toBe(true);
+    expect(friesShareOk(CATCHPHRASE_SPECS.slice(0, SEVENTH_END), SIXTH_END)).toBe(true);
   });
 
   test('offers no option the pack already uses, as an answer or a wrong one', () => {
@@ -697,6 +697,110 @@ describe('the seventh batch', () => {
     expect(misLettered([fixture(['One', 'Two', 'Three'], { kind: 'scene', lettering: '7' })]).length).toBe(1);
     expect(misLettered([fixture(['One', 'Two', 'Three'], { kind: 'lettered' })]).length).toBe(1);
     expect(misLettered([fixture(['One', 'Two', 'Three'], { kind: 'lettered', lettering: '7' })]).length).toBe(0);
+  });
+
+  test('has not been drawn yet, or has a picked drawing — never half of one', () => {
+    for (const spec of added) expect(spec.seed === undefined || [1, 2, 3].includes(spec.seed)).toBe(true);
+  });
+});
+
+/*
+  The eighth batch — 16 December 2026. Sixty more after the seventh. The seventh
+  measured 76% hit once live, inside the 60–75% band's upper edge rather than
+  over the push-harder line, so this one keeps the seventh's mix count for count
+  — docs/decisions/catchphrase-batch-8.md. Its prompts are pinned before the
+  draw, so the pictures picked are the prompts written. `added` stays open, so a
+  ninth batch on the end trips "is sixty puzzles".
+
+  As the sixth and seventh: every assertion reports counts or spec numbers,
+  never a slug or an option.
+*/
+describe('the eighth batch', () => {
+  const before = CATCHPHRASE_SPECS.slice(0, SEVENTH_END);
+  const added = CATCHPHRASE_SPECS.slice(SEVENTH_END);
+  const seventh = CATCHPHRASE_SPECS.slice(SIXTH_END, SEVENTH_END);
+  const hard = (specs: CatchphraseSpec[]) => specs.filter((spec) => spec.difficulty === 'hard').length;
+  const numbers = (specs: CatchphraseSpec[]) => specs.map((spec) => CATCHPHRASE_SPECS.indexOf(spec) + 1);
+  const kinds = (specs: CatchphraseSpec[]) =>
+    (['scene', 'rebus', 'lettered', 'soundalike'] as const).map((kind) => specs.filter((spec) => spec.kind === kind).length);
+  const fixture = (incorrect: string[], overrides: Partial<CatchphraseSpec> = {}): CatchphraseSpec => ({
+    slug: 'fixture',
+    correct: 'A saying nobody uses',
+    incorrect,
+    difficulty: 'hard',
+    scene: 'A hill.',
+    ...overrides,
+  });
+
+  test('is sixty puzzles', () => {
+    expect(added.length).toBe(60);
+  });
+
+  test('its 60 prompts are exactly as drawn', () => {
+    // Pinned before the draw, 16 December 2026: a dropped puzzle stays pinned
+    // too, as the fourth to seventh batches' do.
+    const hash = createHash('sha256')
+      .update(CATCHPHRASE_SPECS.slice(SEVENTH_END, SEVENTH_END + 60).map(promptFor).join('\n'))
+      .digest('hex');
+    expect(hash).toBe('908e2b2dcaf8d39f33c1a64cb21c6bdadc076de5cb33fb771f9af4573effa2a1');
+  });
+
+  test('is medium or hard, never easy', () => {
+    expect(numbers(added.filter((spec) => spec.difficulty === 'easy'))).toEqual([]);
+  });
+
+  test("keeps the seventh batch's lean: mostly hard, and no smaller a share of hard than the seventh", () => {
+    expect(hard(added) * 2).toBeGreaterThan(added.length);
+    expect(hard(added) * seventh.length).toBeGreaterThanOrEqual(hard(seventh) * added.length);
+  });
+
+  test("keeps the seventh batch's kind mix, count for count", () => {
+    // Scene, rebus, lettered, sound-alike: the measurement kept the mix.
+    expect(kinds(added)).toEqual(kinds(seventh));
+  });
+
+  test('says what kind each puzzle is, and no more than a third are one literal scene', () => {
+    expect(numbers(added.filter((spec) => spec.kind === undefined))).toEqual([]);
+    expect(added.filter((spec) => spec.kind === 'scene').length * 3).toBeLessThanOrEqual(added.length);
+  });
+
+  test('uses each of the harder kinds the show used', () => {
+    for (const kind of ['rebus', 'lettered', 'soundalike'] as const) {
+      expect(added.filter((spec) => spec.kind === kind).length).toBeGreaterThan(0);
+    }
+  });
+
+  test('has Mr Fries in more than half of this batch on its own', () => {
+    expect(friesShareOk(CATCHPHRASE_SPECS, SEVENTH_END)).toBe(true);
+  });
+
+  test('offers no option the pack already uses, as an answer or a wrong one', () => {
+    // Dropped puzzles included: they stay in the list, so their options count.
+    expect(repeats(added, before).length).toBe(0);
+  });
+
+  test('the repeat check reaches the seventh batch, however an option is written', () => {
+    // The deny half. If `before` stopped at the sixth batch, the first two
+    // would come back empty.
+    const latest = seventh[seventh.length - 1];
+    if (latest === undefined) throw new Error('no seventh batch');
+    const wrong = latest.incorrect[1] ?? '';
+    expect(repeats([fixture([`(${wrong.toUpperCase()})`, 'Two', 'Three'])], before).length).toBe(1);
+    expect(repeats([fixture(['One', latest.correct, 'Three'])], before).length).toBe(1);
+    expect(repeats([fixture(['One', latest.correct, 'Three'])], CATCHPHRASE_SPECS.slice(0, SIXTH_END)).length).toBe(0);
+    expect(repeats([fixture(['One', 'Two', 'Three'])], before).length).toBe(0);
+  });
+
+  test('no option, right or wrong, carries a Blankety Blank phrase', () => {
+    expect(blankClashes(added)).toBe(0);
+  });
+
+  test('only the lettered kind carries lettering, and every lettered puzzle does', () => {
+    const misLettered = (specs: CatchphraseSpec[]) =>
+      specs.filter((spec) => (spec.kind === 'lettered') !== (spec.lettering !== undefined));
+    expect(numbers(misLettered(added))).toEqual([]);
+    expect(misLettered([fixture(['One', 'Two', 'Three'], { kind: 'rebus', lettering: '8' })]).length).toBe(1);
+    expect(misLettered([fixture(['One', 'Two', 'Three'], { kind: 'lettered', lettering: '8' })]).length).toBe(0);
   });
 
   test('has not been drawn yet, or has a picked drawing — never half of one', () => {

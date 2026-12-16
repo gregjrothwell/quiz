@@ -1,6 +1,6 @@
 # Blankety Blank — fill the blank
 
-> **Owner: Greg Rothwell. Last updated: 6 October 2026. Budget: 250 lines.**
+> **Owner: Greg Rothwell. Last updated: 16 December 2026. Budget: 250 lines.**
 
 Greg's idea, parked 5 October 2026 as #1 in [`parked-ideas.md`](parked-ideas.md), picked up
 6 October once #66 and #67 were live. **Version chosen by Greg, 6 October: a four-option pack
@@ -111,6 +111,72 @@ there was an American slant". Read off `games/`: 6 of the 15 were slogans or cat
 - **Not seeded and not deployed.** 29 new ids: `seed-vault -- --pack blanks` must run first.
 - **Labels are judgements.** `RRGM`'s hard sayings went 1/6 on three of five; nothing new has
   been played.
+
+## Batch 2 — 16 December 2026, PROJ-238
+
+**Why.** Live `npm run freshness`, 16 December: **38 of 148 unseen** this season. The pack is
+dealt only through Random Round, about 7.5 a week, so about five weeks were left. Target about
+50 new, for roughly ten more weeks. Counts only below: Greg still plays this pack blind (D24).
+
+**Do the labels hold?** `read-games -- --last 40`, then `--game` on each of the 18 Random
+Rounds in it (verified 16 Dec, read-only): 42 Blankety Blank questions dealt, hit rate
+**easy 88% (17), medium 76% (12), hard 54% (13)**. The levels order correctly, so the same
+judgement was used. Hard catchphrases were the weakest cell (3 questions, 35%), so this batch
+holds only 4 of them.
+
+**Shipped: 54**, numbered on from each kind's last slug (`blank-066`–`086`, `158`–`173`,
+`267`–`283`; `blank-266` stays a gap from October).
+
+| Kind | Drafted | Shipped | Easy / medium / hard |
+|---|---|---|---|
+| Sayings | 50 | 21 | 5 / 8 / 8 |
+| Ad slogans | 70 | 16 | 3 / 7 / 6 |
+| TV catchphrases | 63 | 17 | 6 / 7 / 4 |
+| **Total** | **183** | **54** | **14 / 22 / 18** |
+
+Pack now **202**: 85 sayings, 51 slogans, 66 catchphrases; levels **70 / 80 / 52**. Hard was
+the thinnest level (34) and the one the Ladder's finale draws, so it grew the most.
+
+**Dropped, by reason** (drafts are not slugs; none was ever written to the data file):
+
+- **No source that says it**, so refused by AC3 before it reached the file: 35 slogans and
+  32 catchphrases. A drafted wording that the brand's own article words differently was
+  rewritten to the article's wording (3 slogans) or re-pointed to the article that has it
+  (1 slogan); none was bent to pass.
+- **Would give a blind Catchphrase puzzle away**: 3 sayings. Each sat inside a *wrong* option
+  of a Catchphrase puzzle, which `blanks-core.test.ts` does not look at (it checks answers)
+  but `hand-catchphrase-data.test.ts` does from the sixth batch on, and it failed on one.
+  Replaced with three other sayings. All 54 now screened against **every** Catchphrase option,
+  right or wrong, all batches: 0 touch one.
+- **Distractor a real variant**: 2 saying drafts had one that makes another Wiktionary entry.
+  Both were later cut as editorial, and are counted there.
+- **American**: 1 slogan that passed its source check (a US-company brand). American brands,
+  campaigns and shows were not drafted at all.
+- **Editorial**, so the batch stays near 50 and leans medium and hard: 26 sayings, 18 slogans,
+  14 catchphrases. Reasons: an easy blank where the pool has most, two drafts that cue each
+  other, too many from one product category, a second puzzle from a show already in the batch, a blank the
+  grammar gives away.
+
+**American share** (the 6 October test: the brand, campaign or show is American):
+**0 of 148 before, 0 of 202 after.** The three US-origin campaigns kept then as British in
+practice are unchanged, so that share falls from 3/148 to 3/202. One new slogan is a brand
+owned by a US company with a British-made campaign, counted British as the existing
+chocolate-bar slogan from a US company is. One new catchphrase is from the British version of
+a US format, counted British under the October rule. Sayings are not part of the test.
+
+**Checks, 16 December** (verified):
+
+- `npm run blanks-check`: canary first, then **201/202**. All 54 new pass in both directions.
+  The one refusal is **`blank-120`, shipped 6 October**: its distractor 2 now appears in its
+  source article, which has changed since. Pre-existing and not touched here — the fix is one
+  distractor swap, and it needs an owner's decision because the puzzle is live.
+- **16 December 2026, Greg's call:** `blank-120`'s distractor 2 swapped for a new wrong option; answer, slug and vault answer unchanged. `blanks-check` **202/202**; the other 201 questions byte-identical to `f48b209`.
+- `write-blanks-pack`: 202 questions written; `blanks.json` keeps
+  `id/question/options/category/difficulty` only.
+- `seal.test.ts` and every test that touches the pack (9 files, 299 tests): pass.
+  `npm run typecheck`: clean.
+- **Not seeded and not deployed.** 54 new ids: `seed-vault -- --pack blanks` must run first.
+- **Not covered:** whether the new labels hold. Nothing new has been played.
 
 ### Not in v1
 

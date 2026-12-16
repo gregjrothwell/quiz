@@ -86,7 +86,7 @@ All 135 went through a contact sheet, and two printed their own answer — the
 diary in *Bridget Jones's Diary* reads "DIARY", the *Jumanji* box reads
 "JUMANJI". They were **dropped, not swapped**: this pack has no refusal list like
 `sleeve-refusals.ts`. If one is ever wanted, it is a `refuse?: string[]` of TMDB
-file paths on `ScreenSpec`. **The sheet was read by a model**, and the sleeves
+file paths on `ScreenSpec`. *(16 Dec: both came back in a fresh batch; there is one now, `SCREENS_REFUSED`.)* **The sheet was read by a model**, and the sleeves
 lesson is that a person should look too ([`sleeves-gate.md`](sleeves-gate.md)).
 
 **26 September 2026: 187 → 296** (+42/47/20 e/m/h) on `more-on-the-box`. Fresh easy
@@ -96,7 +96,7 @@ Three dropped for printing their answer — WALL·E (on the robot), the Grand Bu
 **6 October 2026: 296 → 445**, the fourth harvest — [`screens-growth.md`](screens-growth.md).
 
 **Fine Art: 53 paintings added and reverted, 26 September 2026** — unplayed, so not
-worth Greg's review. Restorable: `git revert` the revert of `d9efbea`.
+worth Greg's review. Restorable: `git revert` the revert of `d9efbea`. **Restored 16 Dec, then 152** — [`fine-art-growth.md`](fine-art-growth.md).
 
 ## The second question source
 

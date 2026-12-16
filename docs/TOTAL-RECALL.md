@@ -1,6 +1,6 @@
 # TOTAL-RECALL
 
-> **Owner: Greg Rothwell. Last updated: 15 December 2026. Budget: 300 lines.**
+> **Owner: Greg Rothwell. Last updated: 16 December 2026. Budget: 300 lines.**
 
 The dated spine. Newest first, a few lines per entry. When one needs more room
 than that it moves to `decisions/<topic>.md` and the entry here keeps a pointer —
@@ -23,6 +23,10 @@ down breaks every relative link in it**: fourteen were, repaired 21 September.
 
 *Six paragraphs of split history condensed to this on 21 September — process
 notes, not chronology; every entry they described is still listed below by date.*
+
+## 2026-12-16 — Built, not live: five packs refreshed (PROJ-238)
+
+Greg: "refresh some answer packs", then all five. Live `freshness`: Fine Art spent (0 of 49 unseen), the rest 4.6–6.9 weeks. **Fine Art 49 → 152** (the 53 reverted on 26 Sep restored, now that it is played, plus 50) — [`fine-art-growth.md`](decisions/fine-art-growth.md). **On the box 445 → 534**; four drafts had been refused before, so `SCREENS_REFUSED` and a test now hold every refusal — [`screens-growth.md`](decisions/screens-growth.md). Blind, by subagents, counts only: **Blankety Blank 148 → 202** (blank-120's stale option swapped), **Catchphrase 284 → 323** ([`catchphrase-batch-8.md`](decisions/catchphrase-batch-8.md)), **Theme Tunes 109 → 114**: 21 hard held on Greg's "need a better balance" ([`tv-themes-batch-3.md`](decisions/tv-themes-batch-3.md)). Greg reviewed the 192 new stills on one page, refused none. A Ladder test that read Fine Art as "no hard rung" was re-based. `freshness` charges old Random Rounds to today's sources: PROJ-239. The Catchphrase draw slowed fourfold while the Mac swapped (34 of 35 GB). Greg, "you decide" on the last four: Theme Tunes ships all 5 (15.8% American, inside one in six); Catchphrase's earlier-chats check waived for batch 8 (the harness refused transcript access); no top-up (≈9 weeks, `freshness` will say); spec 313 stays dropped.
 
 ## 2026-12-15 — Live: #230 (gh-pages `cf54008`): the room closes — contract, six-character codes, the lock
 
@@ -88,29 +92,14 @@ Greg: "you decide on the fixes and let's go live", with #202 and #203 beside #20
 
 The clock left the header at the reveal and took its cell with it: prompt 147.4px → 89.3px at 1366×768, the review's 58px jump. The cell now stays for the whole question and holds your points and verdict; 147.4px either side, all 29 gallery scenes. The pop over the right answer is gone, also-rans fade to 0.45 not 0.1, the right answer is named for a screen reader, and a question arrives picture, prompt, then answers (last answer at rest at 966ms, was 599ms). A real round on the emulators was filmed from a player's seat: nothing moved on three reveals. On a phone the verdict is set small in the clock's own 57.6px: reserving its width cost 34.8px of header. Measurements and what is not covered: [`question-screen.md`](decisions/question-screen.md).
 
-## 2026-11-07 — PROJ-119 built, not live: last round's answer no longer scores in this one
+## 2026-11-02 to 2026-11-07 — archived, one line each
 
-Cursor's review (PROJ-119) found answers matched on question number alone, and numbers repeat each round: a seated player who sat a round out kept scoring their old pick. Reproduced on the emulators — 1,000 points for a question never seen. Fixed by dropping an answer whose server `at` is before the question's server `openedAt`; no rules change. No `at` still scores (older bundles). Branch `claude/PROJ-119-review`, on Cursor's `762455d`.
-
-## 2026-11-06 — Live: #197 (gh-pages `cd5900f`): a tie for the final goes to most right, then fastest
-
-Merged `2eead60` 15:26Z. The Pages build hung at `building`, re-requested once, live 15:34Z, bundle byte-identical to gh-pages. `rank-harness` `PQYA`: the count on the room, live. CI's Done step passed but moved nothing: no Jira secrets (PROJ-72). Owed: a live tied final.
-
-## 2026-11-06 — Built, not live: a tie for the final goes to most right, then fastest (PROJ-117)
-
-`3ESY` played correctly, but the coin decided 5 of 29 finals and nothing said so. Greg chose most right, then fastest; the coin stays for level on both. The final says who tied and why: [`final-tie-break.md`](decisions/final-tie-break.md).
-
-## 2026-11-05 — Built, not live: Geekend's option goes, the end of a round told once (PROJ-116)
-
-Greg: "remove geekend - do what's most logical on the rest and flag if unsure." Never played; the squad stays. Lobby remembers, one How it ends, plain half-time, straight to the podium with no final. [`round-end.md`](decisions/round-end.md).
-
-## 2026-11-05 — Question one's slow write reopened: it follows the lobby, not Cass (nothing built)
-
-Correction to Outstanding 12's close of 29 Oct: those four fast rounds were short lobbies. No write under 80s in the room took over 1.5s (0 of 43); Cass 7 of 7 at 80s or more. SB88 lost two answers, one to the fold, one to `arrivalOk`, the first refusal measured. [`cass-q1-cold-write.md`](decisions/cass-q1-cold-write.md).
-
-## 2026-11-02 — Live: #190 (gh-pages `410c17a`): question cleanup, Theme Tunes swap, "not locked"
-
-Greg's first round back (Theme Tunes E3JM): 22 of 99 answers auto-locked at 10.0s, five of seven players, and read as a broken clock; he kept lock-in and the reveal now says "not locked" (#189, [`lock-in.md`](decisions/lock-in.md)). #187 (PROJ-96): `lacksItsMaterial` (266 of 43,269 pool) and `US_SUBJECT` filters, seven retired by hand, 97 text ids seeded; Theme Tunes 21 out (041 heard as a random song, 20 from a private metadata review) and 21 in (101–128, privately found and second-reviewed, numbers only), still 65, seeded. #188 (PROJ-97): a worktree push had flipped the real repo to `bare`. On "go live": `release-2026-11-02`, merged `5e8240c`, rules unchanged, Pages 13:45:05Z, live `index-5KgGMvMQ`, 28/28 byte-identical. A sed during the theme work printed answers to themes 001, 003, 005 in a collapsed tool result. [`question-votes.md`](decisions/question-votes.md).
+- **2026-11-07** — [PROJ-119 built, not live: last round's answer no longer scores in this one](recall/2026-11.md#2026-11-07--proj-119-built-not-live-last-rounds-answer-no-longer-scores-in-this-one)
+- **2026-11-06** — [Live: #197 (gh-pages `cd5900f`): a tie for the final goes to most right, then fastest](recall/2026-11.md#2026-11-06--live-197-gh-pages-cd5900f-a-tie-for-the-final-goes-to-most-right-then-fastest)
+- **2026-11-06** — [Built, not live: a tie for the final goes to most right, then fastest (PROJ-117)](recall/2026-11.md#2026-11-06--built-not-live-a-tie-for-the-final-goes-to-most-right-then-fastest-proj-117)
+- **2026-11-05** — [Built, not live: Geekend's option goes, the end of a round told once (PROJ-116)](recall/2026-11.md#2026-11-05--built-not-live-geekends-option-goes-the-end-of-a-round-told-once-proj-116)
+- **2026-11-05** — [Question one's slow write reopened: it follows the lobby, not Cass (nothing built)](recall/2026-11.md#2026-11-05--question-ones-slow-write-reopened-it-follows-the-lobby-not-cass-nothing-built)
+- **2026-11-02** — [Live: #190 (gh-pages `410c17a`): question cleanup, Theme Tunes swap, "not locked"](recall/2026-11.md#2026-11-02--live-190-gh-pages-410c17a-question-cleanup-theme-tunes-swap-not-locked)
 
 ## 2026-10-02 to 2026-10-31 — archived, one line each
 
