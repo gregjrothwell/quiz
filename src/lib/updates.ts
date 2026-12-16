@@ -18,6 +18,12 @@ export interface Update {
 
 export const UPDATES: readonly Update[] = [
   {
+    date: '2026-12-16',
+    lines: [
+      'Fresh questions in five rounds. Fine Art has 152 paintings, up from 49, with some properly hard ones at last. On the box has 534 stills, up from 445. Catchphrase has 323 puzzles, up from 284. Blankety Blank has 202, up from 148. Theme Tunes has 114, up from 109.',
+    ],
+  },
+  {
     date: '2026-12-15',
     lines: [
       'Room codes are six characters now. The quizmaster can lock a room so nobody new can join.',
