@@ -144,6 +144,56 @@ also appears on-screen.
 - William Holman Hunt, The Light of the World (1851–1853). Wikimedia Commons, PD-Art (Hunt d. 1910).
 - John Everett Millais, Bubbles (1886). Wikimedia Commons, PD-Art (Millais d. 1896).
 - Edwin Landseer, The Monarch of the Glen (1851). Wikimedia Commons, PD-Art (Landseer d. 1873).
+- Jacques-Louis David, Napoleon Crossing the Alps (1801). Wikimedia Commons, PD-Art (David d. 1825).
+- Hieronymus Bosch, The Garden of Earthly Delights (c. 1490–1510). Wikimedia Commons, PD-Art (Bosch d. 1516).
+- Leonardo da Vinci, Vitruvian Man (c. 1490). Wikimedia Commons, PD-Art (Leonardo d. 1519).
+- The Bayeux Tapestry, scene 57 (c. 1070s). Wikimedia Commons, public domain.
+- Michelangelo, The Last Judgment (1536–1541), Sistine Chapel. Wikimedia Commons, PD-Art (Michelangelo d. 1564).
+- Albrecht Dürer, Young Hare (1502). Wikimedia Commons, PD-Art (Dürer d. 1528).
+- Vincent van Gogh, Van Gogh’s Chair (1888). Wikimedia Commons, PD-Art (d. 1890).
+- Elizabeth Thompson, Lady Butler, Scotland Forever! (1881). Wikimedia Commons, PD-Art (Butler d. 1933).
+- William Frederick Yeames, And When Did You Last See Your Father? (1878). Wikimedia Commons, PD-Art (Yeames d. 1918).
+- William Hogarth, Gin Lane (1751). Wikimedia Commons, PD-Art (Hogarth d. 1764).
+- The Book of Kells, folio 34r, the Chi Rho page (c. 800). Wikimedia Commons, public domain.
+- Francisco Goya, Saturn Devouring His Son (1819–1823). Wikimedia Commons, PD-Art (Goya d. 1828).
+- Vincent van Gogh, The Night Café (1888). Wikimedia Commons, PD-Art (d. 1890).
+- Vincent van Gogh, Portrait of Dr Gachet (1890). Wikimedia Commons, PD-Art (d. 1890).
+- William Blake, The Ancient of Days (1794), frontispiece to Europe a Prophecy. Wikimedia Commons, PD-Art (Blake d. 1827).
+- William Blake, Newton (1795–c. 1805). Wikimedia Commons, PD-Art (Blake d. 1827).
+- John Everett Millais, The Boyhood of Raleigh (1870). Wikimedia Commons, PD-Art (Millais d. 1896).
+- Ford Madox Brown, The Last of England (1852–1855). Wikimedia Commons, PD-Art (Brown d. 1893).
+- William Powell Frith, The Derby Day (1856–1858). Wikimedia Commons, PD-Art (Frith d. 1909).
+- John Singer Sargent, Gassed (1919). Wikimedia Commons, PD-Art (Sargent d. 1925).
+- Henry Raeburn, The Skating Minister (c. 1795). Wikimedia Commons, PD-Art (Raeburn d. 1823).
+- Raphael, The Sistine Madonna (1512–1513). Wikimedia Commons, PD-Art (Raphael d. 1520).
+- Rembrandt, Belshazzar’s Feast (c. 1636–1638). Wikimedia Commons, PD-Art (Rembrandt d. 1669).
+- Johannes Vermeer, The Lacemaker (c. 1669–1670). Wikimedia Commons, PD-Art (Vermeer d. 1675).
+- Pieter Bruegel the Elder, The Peasant Wedding (1567). Wikimedia Commons, PD-Art (Bruegel d. 1569).
+- Claude Monet, The Gare Saint-Lazare (1877). Wikimedia Commons, PD-Art (Monet d. 1926).
+- Edgar Degas, L’Étoile (The Star) (c. 1878). Wikimedia Commons, PD-Art (Degas d. 1917).
+- Utagawa Hiroshige, Sudden Shower over Shin-Ōhashi Bridge and Atake (1857). Wikimedia Commons, PD-Art (Hiroshige d. 1858).
+- Gustave Caillebotte, Paris Street; Rainy Day (1877). Wikimedia Commons, PD-Art (Caillebotte d. 1894).
+- Gustave Courbet, The Desperate Man (1843–1845). Wikimedia Commons, PD-Art (Courbet d. 1877).
+- Joshua Reynolds, The Age of Innocence (c. 1788). Wikimedia Commons, PD-Art (Reynolds d. 1792).
+- William Holman Hunt, The Scapegoat (1854–1856). Wikimedia Commons, PD-Art (Hunt d. 1910).
+- William Hogarth, The Shrimp Girl (c. 1740–1745). Wikimedia Commons, PD-Art (Hogarth d. 1764).
+- Luke Fildes, The Doctor (1891). Wikimedia Commons, PD-Art (Fildes d. 1927).
+- George Frederic Watts and assistants, Hope (1886). Wikimedia Commons, PD-Art (Watts d. 1904).
+- John Everett Millais, The Princes in the Tower (1878). Wikimedia Commons, PD-Art (Millais d. 1896).
+- John Everett Millais, Mariana (1851). Wikimedia Commons, PD-Art (Millais d. 1896).
+- Lawrence Alma-Tadema, The Roses of Heliogabalus (1888). Wikimedia Commons, PD-Art (Alma-Tadema d. 1912).
+- Leonardo da Vinci, The Virgin of the Rocks (c. 1495–1508), National Gallery. Wikimedia Commons, PD-Art (Leonardo d. 1519).
+- Rembrandt, The Return of the Prodigal Son (c. 1661–1669). Wikimedia Commons, PD-Art (Rembrandt d. 1669).
+- Johannes Vermeer, The Little Street (c. 1658). Wikimedia Commons, PD-Art (Vermeer d. 1675).
+- After Pieter Bruegel the Elder, Landscape with the Fall of Icarus (c. 1560). Wikimedia Commons, PD-Art.
+- El Greco, View of Toledo (c. 1599–1600). Wikimedia Commons, PD-Art (El Greco d. 1614).
+- Paul Gauguin, Vision after the Sermon (1888). Wikimedia Commons, PD-Art (Gauguin d. 1903).
+- Vincent van Gogh, Starry Night Over the Rhône (1888). Wikimedia Commons, PD-Art (d. 1890).
+- Caspar David Friedrich, The Sea of Ice (1823–1824). Wikimedia Commons, PD-Art (Friedrich d. 1840).
+- Diego Velázquez, Portrait of Innocent X (1650). Wikimedia Commons, PD-Art (Velázquez d. 1660).
+- Jan and Hubert van Eyck, The Ghent Altarpiece (1432). Wikimedia Commons, PD-Art (Jan van Eyck d. 1441).
+- John Constable, Flatford Mill (Scene on a Navigable River) (1816). Wikimedia Commons, PD-Art (Constable d. 1837).
+- Richard Dadd, The Fairy Feller’s Master-Stroke (1855–1864). Wikimedia Commons, PD-Art (Dadd d. 1886).
 
 ## Flags
 

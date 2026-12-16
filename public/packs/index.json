@@ -135,13 +135,13 @@
     "id": "picture",
     "title": "Fine Art",
     "blurb": "Paintings, a landmark and a photograph. Optional 3×3 jigsaw.",
-    "count": 102,
+    "count": 152,
     "counts": {
-      "easy": 35,
-      "medium": 47,
-      "hard": 20
+      "easy": 41,
+      "medium": 78,
+      "hard": 33
     },
-    "jigsawCount": 101
+    "jigsawCount": 151
   },
   {
     "id": "tunes",
