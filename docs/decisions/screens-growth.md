@@ -101,9 +101,9 @@ also reads nothing on WALL·E or the Grand Budapest. Kept as a second signal onl
 shared with the retired Sleeves album: one stable id, one vault answer. Same answer string,
 so nothing was corrupted; the convention is a suffix.
 
-**Worth Greg's glance**, kept: *Doctor Foster* (a camisole), *Megamind* (an M on Metro Man's
+**Worth Greg's glance**, kept (Greg: OK, 16 Dec, both these and the two faceless stills): *Doctor Foster* (a camisole), *Megamind* (an M on Metro Man's
 chest, not the title's), *Sherwood* (typewritten words over the image, none the title).
 *Come Dine with Me* and *Bargain Hunt* were re-rated hard: neither still has a face.
 
-**Not done here:** `seed-vault -- --pack screens` (before go-live), and a person's look at
-the 89 (the review page for PROJ-238).
+**Not done here:** `seed-vault -- --pack screens` (before go-live), ~~and a person's look at
+the 89~~. **Greg looked, 16 December**, on the PROJ-238 review page: none refused.

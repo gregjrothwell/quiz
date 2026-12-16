@@ -56,7 +56,7 @@ was unreliable for this (multi-word queries returned nothing).
 - `seal.test.ts`, `write-hand-packs.test.ts`, `hand-picture-data.test.ts`,
   `still-dimensions.test.ts`: green.
 
-**Office taste**, kept as judgement calls: classical nudes in *The Last Judgment*,
+**Office taste**, kept as judgement calls (Greg: OK, 16 Dec): classical nudes in *The Last Judgment*,
 *The Garden of Earthly Delights*, *Newton* and the Ghent Altarpiece's Adam and Eve, which
 sit alongside *The Birth of Venus*, already in the pack. Reclining nudes (*Olympia*, the
 *Grande Odalisque*, the *Venus of Urbino*, the *Rokeby Venus*) were left out on purpose.
@@ -64,5 +64,5 @@ sit alongside *The Birth of Venus*, already in the pack. Reclining nudes (*Olymp
 
 ## Not done
 
-- **A person has not looked.** The review page for PROJ-238 carries the 103.
+- ~~**A person has not looked.**~~ **Greg looked, 16 December**, on the PROJ-238 review page: none of the 103 refused, and OK to the office-taste calls (the nudes, *Saturn*).
 - `seed-vault -- --pack picture` before go-live: unseeded ids break at reveal.
