@@ -180,11 +180,11 @@
     "id": "catchphrase",
     "title": "Catchphrase",
     "blurb": "Say what you see. The options wait until halfway.",
-    "count": 284,
+    "count": 323,
     "counts": {
       "easy": 8,
-      "medium": 105,
-      "hard": 171
+      "medium": 112,
+      "hard": 203
     }
   },
   {
