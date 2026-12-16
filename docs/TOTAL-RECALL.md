@@ -1,6 +1,6 @@
 # TOTAL-RECALL
 
-> **Owner: Greg Rothwell. Last updated: 15 December 2026. Budget: 300 lines.**
+> **Owner: Greg Rothwell. Last updated: 16 December 2026. Budget: 300 lines.**
 
 The dated spine. Newest first, a few lines per entry. When one needs more room
 than that it moves to `decisions/<topic>.md` and the entry here keeps a pointer —
@@ -23,6 +23,10 @@ down breaks every relative link in it**: fourteen were, repaired 21 September.
 
 *Six paragraphs of split history condensed to this on 21 September — process
 notes, not chronology; every entry they described is still listed below by date.*
+
+## 2026-12-16 — Built, not live: five packs refreshed (PROJ-238)
+
+Greg: "refresh some answer packs", then all five. Live `freshness`: Fine Art spent (0 of 49 unseen), the rest 4.6–6.9 weeks. **Fine Art 49 → 152** (the 53 reverted on 26 Sep restored, now that it is played, plus 50) — [`fine-art-growth.md`](decisions/fine-art-growth.md). **On the box 445 → 534**; four drafts had been refused before, so `SCREENS_REFUSED` and a test now hold every refusal — [`screens-growth.md`](decisions/screens-growth.md). Blind, by subagents, counts only: **Blankety Blank 148 → 202** (blank-120's stale option swapped), **Catchphrase 284 → 323** ([`catchphrase-batch-8.md`](decisions/catchphrase-batch-8.md)), **Theme Tunes 109 → 114**: 21 hard held on Greg's "need a better balance" ([`tv-themes-batch-3.md`](decisions/tv-themes-batch-3.md)). Greg reviewed the 192 new stills on one page, refused none. A Ladder test that read Fine Art as "no hard rung" was re-based. `freshness` charges old Random Rounds to today's sources: PROJ-239. The Catchphrase draw slowed fourfold while the Mac swapped (34 of 35 GB).
 
 ## 2026-12-15 — Live: #230 (gh-pages `cf54008`): the room closes — contract, six-character codes, the lock
 
