@@ -65,7 +65,10 @@ function Room({
 }
 
 function card(title: string): HTMLElement {
-  const found = screen.getAllByRole('button').find((button) => button.textContent?.includes(title));
+  // Not the What's new teaser: its line can name a pack ("On the box has 534 stills…").
+  const found = screen
+    .getAllByRole('button')
+    .find((button) => !button.classList.contains('updates-teaser') && button.textContent?.includes(title));
   if (!found) throw new Error(`no card for ${title}`);
   return found;
 }

@@ -6,12 +6,16 @@ import { isolateFiles } from './isolate';
 isolateFiles();
 
 /**
- * Fine Art has no hard questions. A Ladder of fifteen still fills from easy,
+ * Classical has no hard questions. A Ladder of fifteen still fills from easy,
  * which is what `ladderFallbackNotices` says for that pack. The round is not
  * played out: the line is on the first question, before any reveal.
+ *
+ * This was Fine Art until 16 December 2026, when PROJ-238 gave it a hard rung.
+ * Classical (38 easy, 32 medium, none hard) is the one pack left that gives
+ * this exact notice on the ramp.
  */
 
-test('The Ladder says when Fine Art has no hard questions', async ({ page }) => {
+test('The Ladder says when Classical has no hard questions', async ({ page }) => {
   test.setTimeout(60_000);
   await page.setViewportSize({ width: 390, height: 844 });
   await setEmulatorFlag(page);
@@ -20,7 +24,7 @@ test('The Ladder says when Fine Art has no hard questions', async ({ page }) => 
   await page.getByRole('button', { name: 'Start a new room' }).click();
   await expect(page.getByLabel(/Room code [A-Z0-9]{6}/)).toBeVisible();
 
-  await page.locator('button.pack', { has: page.locator('.pack__title', { hasText: 'Fine Art' }) }).click();
+  await page.locator('button.pack', { has: page.locator('.pack__title', { hasText: 'Classical' }) }).click();
   await page.getByRole('button', { name: 'Start the show' }).click();
   await page.getByRole('button', { name: 'Start the round' }).click();
 
