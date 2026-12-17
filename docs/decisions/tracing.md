@@ -1,8 +1,10 @@
 # Tracing (D26)
 
 > **Owner: Greg Rothwell. Last updated: 17 December 2026. Budget: 250 lines.**
-> **Status: decided 17 December 2026, not built.** Greg: "sounds good — finish up and this work can
-> go later". Build ticket **PROJ-242**, phase 1 (PROJ-226). Page with the calls:
+> **Status: decided 17 December 2026. PR 1, the ops job, built the same evening, not live**
+> ([below](#pr-1-the-ops-job--built-17-december-2026-not-live)); PR 2, the report button, not started.
+> Greg: "sounds good — finish up and this work can go later", then "carry on with productionisation".
+> Build ticket **PROJ-242**, phase 1 (PROJ-226). Page with the calls:
 > https://claude.ai/artifact/Rskn6VTUyjd7f45NrT2XB7 (private). Plan of record:
 > [`public-launch.md`](public-launch.md), D26.
 
@@ -81,8 +83,83 @@ Greg's inbox.
   data is aggregate, there is no ad purpose, and there is "a simple means of objecting". The guidance was
   finalised on 29 April 2026. No commencement date was found on those pages.
 
+## PR 1: the ops job — built 17 December 2026, not live
+
+Branch `feat/ops-job-PROJ-242`. Two workflows, one script, nothing in `src/`, no rules.
+
+- `.github/workflows/ops-site.yml` — weekdays, seven past each hour 08:07–18:07, `Europe/London`.
+  No credential. Fetches `gh-pages`, then `scripts/ops.ts site`.
+- `.github/workflows/ops-summary.yml` — Mondays 08:03 `Europe/London`. Keyless as `ops-reader`.
+- `scripts/ops-core.ts` decides every verdict (tested in `ops-core.test.ts`); `scripts/ops.ts`
+  fetches and prints; `scripts/freshness-read.ts` is what `freshness` read, moved so both share it.
+- **One file per schedule**, so neither leans on `github.event.schedule`'s value under a time zone,
+  which GitHub's docs show only by example.
+- **A deploy in flight is not red**: a live page that is still the previous build is allowed for
+  30 minutes after the `gh-pages` push (`max-age=600`, and a Pages build hung 13 minutes on 21 Oct).
+- **New error kind** = this week's message with addresses and numbers taken out, not seen in the 182
+  days before. **Public log**: the summary prints counts, pack titles and messages in a code span,
+  addresses removed; never names, room codes or devices. A beacon message is text any signed-in
+  client can write, so a stranger could put words in the log or turn a Monday red. Closed by the
+  repository going private (phase 2); until then, said here.
+
+**Proved locally, 17 Dec, against live** (outputs in the PR):
+
+| Run | Expected | Got |
+|---|---|---|
+| `ops site` | green | green: `index-C9990Bas`, 5 assets, gh-pages `f67fa80`; exit 0 |
+| `ops site --url …/quiz-does-not-exist/` | red | HTTP 404; exit 1 |
+| `ops site --built origin/gh-pages~1` | red | "not the one master last built (`cf54008`)"; exit 1 |
+| `ops summary` (Admin key, read only) | green | 17 rounds, 102 seats; 1 known kind; none short; vault `dfd093f`; exit 0 |
+| `ops summary --runway-weeks 5` | red | 3 packs under 5 weeks (lowest 2.7); exit 1 |
+
+Cross-check: the Mac's 08:12 freshness table had nothing under 3.0 weeks. Mutation: four verdicts
+broken one at a time, each failed a test.
+
+### Greg's step — before going live
+
+**In Google Cloud Shell.** Same pool as W2 and D23, a third account. The role is
+`roles/datastore.viewer`, "Read access to all Firestore resources"; Google's Firestore IAM page (read
+17 Dec) lists `datastore.entities.get`/`list` in it and no create, update or delete. Repo id re-read
+17 Dec (`gh api`). Paste as one block:
+
+```bash
+PROJECT_ID=quiz-d686e
+REPO_ID=1318504643   # gregjrothwell/quiz, numeric, re-read 17 Dec
+SA="ops-reader@${PROJECT_ID}.iam.gserviceaccount.com"
+gcloud config set project "$PROJECT_ID"
+PROJECT_NUMBER=$(gcloud projects describe "$PROJECT_ID" --format='value(projectNumber)')
+
+# The account the ops summary acts as. Read only. Never create a key for it.
+gcloud iam service-accounts create ops-reader --display-name="Ops reader (CI)"
+gcloud projects add-iam-policy-binding "$PROJECT_ID" --member="serviceAccount:${SA}" --role=roles/datastore.viewer --condition=None
+
+# Let this repository's identities in the W2 pool act as it. The provider admits master only.
+gcloud iam service-accounts add-iam-policy-binding "$SA" --role=roles/iam.workloadIdentityUser \
+  --member="principalSet://iam.googleapis.com/projects/${PROJECT_NUMBER}/locations/global/workloadIdentityPools/github/attribute.repository_id/${REPO_ID}"
+
+echo "GCP_OPS_SERVICE_ACCOUNT=${SA}"
+```
+
+Then on the Mac (it names an account; it authorises nothing):
+
+```bash
+gh variable set GCP_OPS_SERVICE_ACCOUNT --body "ops-reader@quiz-d686e.iam.gserviceaccount.com"
+```
+
+Without it the site check still runs; the summary fails at sign-in and goes red. If any command
+errors, stop and paste the error back.
+
+### Going live, in order
+
+1. Greg's step. 2. "Go live" → merge (no site or rules change; CI still runs whole).
+3. Dispatch `Ops — site` on master: green. 4. Dispatch it at `https://gregjrothwell.github.io/quiz-does-not-exist/`:
+red, **and the email reaches Greg** — the one thing only he can see. 5. Dispatch `Ops — summary`:
+green, and its page reads as above. 6. Two Mondays beside the Mac's 08:00 notification (A6).
+
 ## Not covered
 
 - No stack traces until Sentry. No paging: hourly at best, and GitHub may delay or drop a run.
 - Whether Greg's GitHub settings email him on a failed scheduled run: unproved until the first red run.
+- That `timezone: Europe/London` fires at the hours GitHub's docs say: unproved until the first
+  scheduled run (check its start time, 8 Dec–Mar is GMT, so UTC and London agree until March).
 - The weekly summary's Firestore reads: about `read-owed`'s, once a week (estimate).
