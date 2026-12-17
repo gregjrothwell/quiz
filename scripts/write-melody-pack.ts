@@ -1,6 +1,6 @@
 /**
- * Writes the sealed melody pack and merges its answers into
- * `.cache/hand-vault.json` without touching picture stills or ATTRIBUTION.md.
+ * Writes the sealed melody pack and its answers (`content/answers/melody.json`)
+ * without touching picture stills or ATTRIBUTION.md.
  *
  * Picture generation stays in `scripts/write-hand-packs.ts`.
  *
@@ -15,7 +15,7 @@ import {
   MELODY_PACK_TITLE,
   MELODY_SPECS,
 } from './hand-melody-data';
-import { HAND_VAULT_CACHE, readHandVault } from './write-hand-packs';
+import { writeAnswerFile } from './answers';
 import {
   sealQuestion,
   type Difficulty,
@@ -52,31 +52,6 @@ export function summaryForMelody(pack: Pack): PackSummary {
 function toQuestion(slug: string, fields: Omit<Question, 'id' | 'source'>): Question {
   return { id: stableId(slug), source: 'hand', ...fields };
 }
-
-/** Picture answers stay; current melody ids overwrite; retired melody ids go. */
-export function mergeMelodyVault(
-  previous: Record<string, string>,
-  melodyAnswers: Record<string, string>,
-  retiredIds: readonly string[] = [],
-): Record<string, string> {
-  const merged = { ...previous, ...melodyAnswers };
-  for (const id of retiredIds) {
-    if (!(id in melodyAnswers)) delete merged[id];
-  }
-  return merged;
-}
-
-/** Slugs removed in the 4 September taste pass. Vault keys for these ids only. */
-export const RETIRED_MELODY_SLUGS = [
-  'early-one-morning',
-  'british-grenadiers',
-  'aquarium',
-  'minute-waltz',
-  'habanera',
-  'la-donna-e-mobile',
-  'rondo-alla-turca',
-  'bach-air',
-] as const;
 
 /** Replace the melody row in place; leave every other pack, including picture, alone. */
 export function upsertMelodySummary(index: PackSummary[], melody: PackSummary): PackSummary[] {
@@ -115,10 +90,7 @@ async function writeMelodyFiles(): Promise<void> {
   const { pack, answers } = buildMelodyPack();
   await writeFile(join(OUT_DIR, 'melody.json'), `${JSON.stringify(pack)}\n`);
 
-  const previous = await readHandVault();
-  const retiredIds = RETIRED_MELODY_SLUGS.map(stableId);
-  const merged = mergeMelodyVault(previous, answers, retiredIds);
-  await writeFile(HAND_VAULT_CACHE, `${JSON.stringify(merged)}\n`);
+  await writeAnswerFile('melody', answers);
 
   const raw = await readFile(join(OUT_DIR, 'index.json'), 'utf8');
   const index = JSON.parse(raw) as PackSummary[];
@@ -126,7 +98,7 @@ async function writeMelodyFiles(): Promise<void> {
   await writeFile(join(OUT_DIR, 'index.json'), `${JSON.stringify(next, null, 2)}\n`);
 
   console.log(`Melody pack: ${pack.questions.length} tunes → public/packs/melody.json`);
-  console.log(`Vault fragment: ${Object.keys(merged).length} answers → ${HAND_VAULT_CACHE}`);
+  console.log(`Answers: ${Object.keys(answers).length} → content/answers/melody.json`);
 }
 
 const runningDirect = process.argv[1]?.includes('write-melody-pack') === true;

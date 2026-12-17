@@ -1,6 +1,6 @@
 /**
  * Writes `public/packs/tags.json` — The Price is Right — and merges its answers
- * into `.cache/hand-vault.json` for `seed-vault`.
+ * into `content/answers/tags.json`, which CI seeds on merge.
  *
  * Run: `npm run prices-fetch` (once; it caches the ONS files and every item's
  * median), `npm run tags-draw`, set a `seed` on each spec once somebody has
@@ -33,7 +33,8 @@ import { TAGS_TEXT, tagDrawingPath } from './tags-draw';
 import { PRICE_SPECS, SPOILED_KEYS, TWIN_KEYS, type PriceSpec } from './hand-prices-data';
 import { OBSERVED_PATH, type Observed } from './write-prices-pack';
 import { writeSealedPack } from './write-sealed-pack';
-import { compressStill, hashAndStore, OUT_DIR, readHandVault, replaceMarkdownSection, stableId } from './write-hand-packs';
+import { readPackAnswers } from './answers';
+import { compressStill, hashAndStore, OUT_DIR, replaceMarkdownSection, stableId } from './write-hand-packs';
 import { DIFFICULTIES, PACK_META, sealQuestion, type Difficulty, type Pack, type SealedQuestion } from '../src/questions/types';
 
 export const TAGS_ATTR_MARKER = '## The Price is Right';
@@ -236,9 +237,9 @@ async function main(): Promise<void> {
   });
   const { pack, answers } = await buildTagsPack(JSON.parse(raw) as Observed);
 
-  // Read before the write below merges over it. A changed answer is one the
-  // live vault does not hold, and that question would refuse every reveal.
-  const seeded = await readHandVault();
+  // Read before the write below replaces it. A changed answer is a corrected
+  // one: CI writes it to the vault on merge (docs/decisions/questions-as-data.md).
+  const seeded = await readPackAnswers('tags');
   const changed = Object.keys(answers).filter((id) => id in seeded && seeded[id] !== answers[id]).length;
   const unseeded = Object.keys(answers).filter((id) => !(id in seeded)).length;
 

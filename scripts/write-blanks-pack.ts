@@ -1,6 +1,6 @@
 /**
  * Writes `public/packs/blanks.json` — Blankety Blank — and merges its answers
- * into `.cache/hand-vault.json` for `seed-vault`.
+ * into `content/answers/blanks.json`, which CI seeds on merge.
  *
  * Run: `npm run write-blanks-pack`, after `npm run blanks-check` has passed.
  * Then `npm run seed-vault -- --pack blanks` before anything deploys it. See

@@ -1,6 +1,6 @@
 /**
  * Writes the hand-built picture pack, hashes stills into `public/packs/images/`,
- * and merges picture answers into `.cache/hand-vault.json`.
+ * and writes picture answers to `content/answers/picture.json` (scripts/answers.ts).
  *
  * Melody is `scripts/write-melody-pack.ts` — this script does not rewrite
  * `melody.json`. Harvest (`fetch-questions`) must not overwrite any id in
@@ -15,6 +15,7 @@ import { createHash, randomBytes } from 'node:crypto';
 import { mkdir, readFile, writeFile, access, unlink } from 'node:fs/promises';
 import { join } from 'node:path';
 import { promisify } from 'node:util';
+import { writeAnswerFile } from './answers';
 import { STILL_SPECS } from './hand-picture-data';
 import type { StillSource } from '../src/questions/stills-source';
 import {
@@ -35,7 +36,6 @@ const ROOT = join(import.meta.dirname, '..');
 export const OUT_DIR = join(ROOT, 'public', 'packs');
 export const IMAGE_DIR = join(OUT_DIR, 'images');
 const CACHE_DIR = join(ROOT, '.cache');
-export const HAND_VAULT_CACHE = join(CACHE_DIR, 'hand-vault.json');
 
 const USER_AGENT = 'VibeQuiz/0.1 (https://github.com/gregjrothwell/quiz; pack builder)';
 const execFileAsync = promisify(execFile);
@@ -188,20 +188,6 @@ export async function compressStill(bytes: Buffer, ext: string): Promise<{ bytes
   return { bytes, ext };
 }
 
-/** Overlay new hand-pack answers without dropping keys the other pack already vaulted. */
-export function mergeHandVault(
-  existing: Record<string, string>,
-  added: Record<string, string>,
-): Record<string, string> {
-  return { ...existing, ...added };
-}
-
-export async function readHandVault(): Promise<Record<string, string>> {
-  const raw = await readFile(HAND_VAULT_CACHE, 'utf8').catch(() => null);
-  if (!raw) return {};
-  return JSON.parse(raw) as Record<string, string>;
-}
-
 export async function readHandBuiltSummaries(): Promise<PackSummary[]> {
   const summaries: PackSummary[] = [];
   for (const id of HAND_BUILT_PACK_IDS) {
@@ -319,16 +305,15 @@ async function main(): Promise<void> {
   const picture = await writePicture();
   console.log(`  ${picture.pack.questions.length} stills\n`);
 
-  const answers = mergeHandVault(await readHandVault(), picture.answers);
-  await writeFile(HAND_VAULT_CACHE, `${JSON.stringify(answers)}\n`);
+  await writeAnswerFile('picture', picture.answers);
 
   await upsertIndex(await readHandBuiltSummaries());
 
   const trivia = await readFile(join(OUT_DIR, 'ATTRIBUTION.md'), 'utf8');
   await writeFile(join(OUT_DIR, 'ATTRIBUTION.md'), withStillsAttribution(trivia, stillsAttributionMarkdown()));
 
-  console.log(`Vault fragment: ${Object.keys(answers).length} answers → ${HAND_VAULT_CACHE}`);
-  console.log('Run `npm run seed-vault` to publish them (merges this fragment).');
+  console.log(`Answers: ${Object.keys(picture.answers).length} → content/answers/picture.json`);
+  console.log('Commit them with the pack: CI seeds the vault on merge (docs/decisions/questions-as-data.md).');
 }
 
 const runningDirect =

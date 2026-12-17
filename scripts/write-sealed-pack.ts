@@ -1,17 +1,11 @@
 /**
- * Shared write-out for a sealed hand pack: JSON, vault fragment, index row.
+ * Shared write-out for a sealed hand pack: JSON, its answers file, index row.
  */
 
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { join } from 'node:path';
-import {
-  HAND_VAULT_CACHE,
-  mergeHandVault,
-  OUT_DIR,
-  readHandVault,
-  summaryFor,
-  upsertPackSummary,
-} from './write-hand-packs';
+import { unanswered, writeAnswerFile } from './answers';
+import { OUT_DIR, summaryFor, upsertPackSummary } from './write-hand-packs';
 import { sizeQuestions } from './still-dimensions';
 import type { Pack, PackSummary } from '../src/questions/types';
 
@@ -31,10 +25,16 @@ export async function writeSealedPack(
   if (missing.length > 0) {
     throw new Error(`Could not read the size of ${missing.length} still(s): ${missing.join(', ')}`);
   }
+  // The answers file holds exactly this pack's questions: one missing stalls a
+  // reveal, and one extra is an answer nothing asks. Ids only in the message.
+  const gaps = unanswered([pack], answers);
+  const asked = new Set(pack.questions.map((question) => question.id));
+  const extra = Object.keys(answers).filter((id) => !asked.has(id));
+  if (gaps.length > 0 || extra.length > 0) {
+    throw new Error(`${pack.id}: ${gaps.length} question(s) with no answer, ${extra.length} answer(s) with no question`);
+  }
   await writeFile(join(OUT_DIR, filename), `${JSON.stringify(pack)}\n`);
-
-  const merged = mergeHandVault(await readHandVault(), answers);
-  await writeFile(HAND_VAULT_CACHE, `${JSON.stringify(merged)}\n`);
+  await writeAnswerFile(pack.id, answers);
 
   const raw = await readFile(join(OUT_DIR, 'index.json'), 'utf8');
   const index = JSON.parse(raw) as PackSummary[];
@@ -42,5 +42,5 @@ export async function writeSealedPack(
   await writeFile(join(OUT_DIR, 'index.json'), `${JSON.stringify(next, null, 2)}\n`);
 
   console.log(`${pack.title}: ${pack.questions.length} → public/packs/${filename}`);
-  console.log(`Vault fragment: ${Object.keys(merged).length} answers → ${HAND_VAULT_CACHE}`);
+  console.log(`Answers: ${Object.keys(answers).length} → content/answers/${pack.id}.json`);
 }

@@ -1,6 +1,6 @@
 /**
  * Writes `public/packs/prices.json` — The Price Was Right — and merges its
- * answers into `.cache/hand-vault.json` for `seed-vault`.
+ * answers into `content/answers/prices.json`, which CI seeds on merge.
  *
  * Run: `npm run prices-fetch` (downloads the ONS files, computes the prices),
  * then `npm run write-prices-pack`, then `npm run seed-vault -- --pack prices`
@@ -33,7 +33,8 @@ import {
   PRICES_MIN_QUOTES,
   type PriceSpec,
 } from './hand-prices-data';
-import { readHandVault, stableId } from './write-hand-packs';
+import { readPackAnswers } from './answers';
+import { stableId } from './write-hand-packs';
 import { writeSealedPack } from './write-sealed-pack';
 import { DIFFICULTIES, PACK_META, sealQuestion, type Difficulty, type Pack } from '../src/questions/types';
 
@@ -198,9 +199,9 @@ async function main(): Promise<void> {
   });
   const { pack, answers } = buildPricesPack(JSON.parse(raw) as Observed);
 
-  // Read before the write below merges over it. A changed answer is one the
-  // live vault does not hold, and that question would refuse every reveal.
-  const seeded = await readHandVault();
+  // Read before the write below replaces it. A changed answer is a corrected
+  // one: CI writes it to the vault on merge (docs/decisions/questions-as-data.md).
+  const seeded = await readPackAnswers('prices');
   const changed = Object.keys(answers).filter((id) => id in seeded && seeded[id] !== answers[id]).length;
   const unseeded = Object.keys(answers).filter((id) => !(id in seeded)).length;
 

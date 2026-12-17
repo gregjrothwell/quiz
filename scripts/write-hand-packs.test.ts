@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
 import { HAND_BUILT_PACK_IDS } from '../src/questions/types';
-import { mergeHandVault, mergeIndex, withStillsAttribution } from './write-hand-packs';
+import { mergeIndex, withStillsAttribution } from './write-hand-packs';
 
 describe('mergeIndex', () => {
   test('keeps harvested packs and appends the hand-built ones', () => {
@@ -93,19 +93,5 @@ OpenTDB.
     expect(next).not.toContain('- old');
     expect(next).toContain('## Flags');
     expect(next).toContain('Union Jack');
-  });
-});
-
-describe('mergeHandVault', () => {
-  test('keeps existing keys and overlays new picture answers', () => {
-    const merged = mergeHandVault(
-      { melody1: 'Ode to Joy', oldStill: 'Hay Wain' },
-      { newStill: 'The Kiss', oldStill: 'Hay Wain' },
-    );
-    expect(merged).toEqual({
-      melody1: 'Ode to Joy',
-      oldStill: 'Hay Wain',
-      newStill: 'The Kiss',
-    });
   });
 });

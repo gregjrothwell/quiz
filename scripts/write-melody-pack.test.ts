@@ -7,7 +7,6 @@ import {
 import { tuneAllowed } from '../src/questions/tune-rights';
 import {
   buildMelodyPack,
-  mergeMelodyVault,
   upsertMelodySummary,
 } from './write-melody-pack';
 
@@ -161,32 +160,6 @@ describe('melody options', () => {
     expect(rising?.voices.every((voice) => voice.type === 'triangle')).toBe(true);
     const gaps = rising?.voices.slice(1).map((voice, i) => voice.start - (rising.voices[i]?.start ?? 0)) ?? [];
     expect(gaps.every((gap) => gap >= 0.25)).toBe(true);
-  });
-});
-
-describe('mergeMelodyVault', () => {
-  test('keeps picture answers and writes the melody set over them', () => {
-    const previous = { existingTune: 'Ode to Joy', still: 'The Hay Wain' };
-    const melody = { existingTune: 'Ode to Joy', newTune: 'Für Elise' };
-    expect(mergeMelodyVault(previous, melody)).toEqual({
-      existingTune: 'Ode to Joy',
-      still: 'The Hay Wain',
-      newTune: 'Für Elise',
-    });
-  });
-
-  test('drops retired melody ids and leaves picture answers', () => {
-    expect(
-      mergeMelodyVault(
-        { oldTune: 'Early One Morning', still: 'The Hay Wain', kept: 'Ode to Joy' },
-        { kept: 'Ode to Joy', newTune: 'Silent Night' },
-        ['oldTune'],
-      ),
-    ).toEqual({
-      still: 'The Hay Wain',
-      kept: 'Ode to Joy',
-      newTune: 'Silent Night',
-    });
   });
 });
 
