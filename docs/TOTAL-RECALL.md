@@ -24,6 +24,10 @@ down breaks every relative link in it**: fourteen were, repaired 21 September.
 *Six paragraphs of split history condensed to this on 21 September — process
 notes, not chronology; every entry they described is still listed below by date.*
 
+## 2026-12-17 — Decided, not built: tracing (D26, PROJ-242)
+
+The beacon has filed 16 real errors since 26 Oct, all from Windows; the gap is being told, not catching. Greg took the seven calls as recommended ("sounds good — this work can go later"): an ops job in GitHub Actions that goes red, so GitHub emails him, plus "Report a problem"; Sentry moved to phase 5 and analytics to phase 2. The recurring final-screen notice is PROJ-243 — [`tracing.md`](decisions/tracing.md).
+
 ## 2026-12-17 — Live: the vault baseline correction (#235, PROJ-241 Done)
 
 Greg: "go live with #235 when green". My handover commit for #234 said "baseline fix #235", and GitHub read "fix #235" as a closing keyword: merging #236 closed #235 unmerged. Reopened, merged `dfd093f`; run 50135404333's vault job: "Last seeded from `3b69342` (run 50131552561)", 0 written, record now `dfd093f`. gh-pages unchanged (no site change). Seen, not ours: a Dependabot `glob` update run failed at 18:54Z.
