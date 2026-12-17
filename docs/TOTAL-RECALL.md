@@ -24,6 +24,10 @@ down breaks every relative link in it**: fourteen were, repaired 21 September.
 *Six paragraphs of split history condensed to this on 21 September — process
 notes, not chronology; every entry they described is still listed below by date.*
 
+## 2026-12-17 — Live: questions as data (#234); baseline fix #235 not live
+
+Greg: "go live when ready". Auto-merge `3b69342`; run 50131552561 green; the vault job signed in keyless and wrote `ops/vault-seed` (first run, 0 answers), so the Admin SDK takes the keyless credential and no service-usage role was needed. `check-rules` passed; live byte-identical. **Then the bug**: gh-pages only commits when the site changes, so it still named `1a1b269`, and the job's gh-pages baseline would have made the next content merge write nothing. Fixed in #235 (baseline from the job's own record, stale runs refused), proved on the emulator from a shallow clone; no content PR before it — [`questions-as-data.md`](decisions/questions-as-data.md).
+
 ## 2026-12-17 — Built, not live: questions as data (D23, PROJ-241)
 
 No file held every answer: 14,158 only in a gitignored cache on the Mac, 12 only in the live vault. Greg took all six calls as recommended (page https://claude.ai/artifact/2S2fq41kbJQzqvKDNf1XDW). Answers now committed in `content/answers/` (16,145 unique, 46/46 sampled match live); a `vault` job on master between rules and deploy writes what changed since the live commit, reads nothing, logs counts only, keyless `vault-seeder`; anonymous seed path and `firestore.seed.rules` deleted. Emulator: first run, unchanged, allow, two denies — all as expected. Waits on Greg's Cloud Shell step, then "go live" — [`questions-as-data.md`](decisions/questions-as-data.md).
