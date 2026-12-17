@@ -3,11 +3,11 @@ import { join, resolve } from 'node:path';
 import { describe, expect, test } from 'vitest';
 import {
   ANSWERS_DIR,
-  deployedCommit,
   diffAnswers,
   filesTouched,
   formatAnswers,
   mergeAnswerFiles,
+  staleRun,
   unanswered,
   UNANSWERED_PACKS,
   type Answers,
@@ -138,12 +138,16 @@ describe('formatAnswers', () => {
   });
 });
 
-describe('deployedCommit', () => {
-  test("reads the sha from CI's gh-pages message, and nothing else", () => {
-    const sha = '1a1b26978b26aef66e758caaf00239df180e4259';
-    expect(deployedCommit(`Deploy ${sha}\n`)).toBe(sha);
-    expect(deployedCommit('Updates')).toBeNull();
-    expect(deployedCommit(`Deploy ${sha.slice(0, 7)}`)).toBeNull();
-    expect(deployedCommit(`Deploy ${sha} by hand`)).toBeNull();
+describe('staleRun', () => {
+  test('a run older than the one that seeded last is stale; a re-run or newer one is not', () => {
+    expect(staleRun('50131552561', '50131552562')).toBe(true);
+    expect(staleRun('50131552561', '50131552561')).toBe(false);
+    expect(staleRun('50131552562', '50131552561')).toBe(false);
+  });
+
+  test('a local run, or no record of the last run, is never stale', () => {
+    expect(staleRun(undefined, '50131552561')).toBe(false);
+    expect(staleRun('50131552561', 'local')).toBe(false);
+    expect(staleRun('50131552561', undefined)).toBe(false);
   });
 });

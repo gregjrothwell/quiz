@@ -7,12 +7,19 @@
  *   npx tsx scripts/vault-ci.ts --dry-run                              # no Firestore
  *
  * **What it writes.** The difference between `content/answers/` here and at
- * the commit that is live — the one gh-pages names in its `Deploy <sha>`
- * message. Not the previous master commit: if a run failed after seeding, or
- * before, the next run still measures from what players actually have. A merge
- * that changes no answer writes nothing; a re-sort that moves ids between packs
- * writes nothing. It reads nothing from the vault, because the diff already
- * says what is new.
+ * the commit the vault was last seeded from, which this job's own
+ * `ops/vault-seed` record names. One read. Not the previous master commit: a
+ * run that failed is caught up by the next. Not the commit gh-pages names
+ * either, as first built: gh-pages only commits when the site changes, so a
+ * merge that changed no site file left it naming a commit from before the
+ * answer files existed, and the next content merge would have written nothing
+ * (17 Dec 2026, run 50131552561). A merge that changes no answer writes
+ * nothing; a re-sort that moves ids between packs writes nothing.
+ *
+ * **What else it refuses.** No record: it will not guess where the vault
+ * stands (`--baseline <commit>` once, to start one). And a run older than the
+ * one that wrote the record — a late re-run, or the slower of two merges —
+ * which would put back answers a newer merge corrected.
  *
  * **What it refuses.** Any question in any published pack without an answer,
  * checked before Firestore is touched. That pack would deploy and stall at its
@@ -26,9 +33,9 @@
  * (`google-github-actions/auth` writes the credentials file). Against the
  * emulator, `FIRESTORE_EMULATOR_HOST` and no credentials at all.
  *
- * Every run that gets past the checks writes one record, `ops/vault-seed`, so
- * every run proves it can write, and the Admin scripts can say what was seeded
- * last. No client rule matches `ops/`, so no client can read it.
+ * Every run that gets past the checks writes the record afresh, so every run
+ * proves it can write, and the Admin scripts can say what was seeded last. No
+ * client rule matches `ops/`, so no client can read it.
  */
 
 import { execFileSync } from 'node:child_process';
@@ -37,11 +44,11 @@ import { join } from 'node:path';
 import { initializeApp } from 'firebase-admin/app';
 import { FieldValue, getFirestore } from 'firebase-admin/firestore';
 import {
-  deployedCommit,
   diffAnswers,
   filesTouched,
   mergeAnswerFiles,
   readAnswerFiles,
+  staleRun,
   unanswered,
   type Answers,
   type PackQuestions,
@@ -72,21 +79,19 @@ function publishedPacks(): PackQuestions[] {
     .map((name) => JSON.parse(readFileSync(join(PACKS_DIR, name), 'utf8')) as PackQuestions);
 }
 
-/** The live commit: `--baseline`, or the one gh-pages names. Refuses to guess. */
-function baselineCommit(): string {
-  const given = arg('--baseline');
-  if (given) return git('rev-parse', '--verify', `${given}^{commit}`).trim();
-  const message = git('log', '-1', '--format=%B', 'origin/gh-pages');
-  const sha = deployedCommit(message);
-  if (!sha) {
-    throw new Error(`origin/gh-pages says "${message.trim()}", not "Deploy <sha>": cannot tell what is live.`);
-  }
+/** Makes sure a commit is in this (shallow) checkout. The repository is public. */
+function ensureCommit(sha: string): string {
   try {
     git('cat-file', '-e', `${sha}^{commit}`);
   } catch {
-    throw new Error(`The live commit ${sha} is not in this checkout. Fetch it before running.`);
+    git('fetch', '--no-tags', '--depth=1', 'origin', sha);
   }
-  return sha;
+  return git('rev-parse', '--verify', `${sha}^{commit}`).trim();
+}
+
+interface SeedRecord {
+  readonly commit?: string;
+  readonly run?: string;
 }
 
 /** `content/answers/` at a commit, or null if that commit predates it. */
@@ -124,7 +129,28 @@ async function main(): Promise<void> {
   }
 
   const head = git('rev-parse', 'HEAD').trim();
-  const baseline = baselineCommit();
+  const given = arg('--baseline');
+  summary(`### Vault: ${dryRun ? 'dry run' : projectId}`);
+  summary(`- This commit \`${head.slice(0, 7)}\`: ${Object.keys(answers).length} answers in ${Object.keys(files).length} files; every published question has one`);
+  if (dryRun && !given) {
+    summary('- What to write is measured after sign-in, from the `ops/vault-seed` record');
+    return;
+  }
+
+  const db = dryRun ? null : getFirestore(initializeApp({ projectId }, 'vault-ci'));
+  const recordRef = db?.collection('ops').doc('vault-seed');
+  const record = recordRef ? ((await recordRef.get()).data() as SeedRecord | undefined) : undefined;
+  const thisRun = process.env['GITHUB_RUN_ID'];
+  if (staleRun(thisRun, record?.run)) {
+    throw new Error(`Run ${thisRun} is older than run ${record?.run}, which seeded commit ${record?.commit ?? '?'}. `
+      + 'Writing would undo newer answers. Nothing written; that run deploys this one\'s changes too.');
+  }
+  const from = given ?? record?.commit;
+  if (!from) {
+    throw new Error(`No ops/vault-seed record in ${projectId}: cannot tell what the vault holds. `
+      + 'Run once with --baseline <a commit whose answers the vault already holds>.');
+  }
+  const baseline = ensureCommit(from);
   const before = answerFilesAt(baseline);
   const firstRun = before === null;
   const { added, changed } = firstRun
@@ -133,17 +159,14 @@ async function main(): Promise<void> {
   const ids = [...added, ...changed];
   const touched = filesTouched(files, ids);
 
-  summary(`### Vault: ${dryRun ? 'dry run' : projectId}`);
-  summary(`- Live commit \`${baseline.slice(0, 7)}\`, this commit \`${head.slice(0, 7)}\``);
-  summary(`- ${Object.keys(answers).length} answers in ${Object.keys(files).length} files; every published question has one`);
+  summary(`- Last seeded from \`${baseline.slice(0, 7)}\`${given ? ' (given)' : ` (run ${record?.run ?? '?'})`}`);
   if (firstRun) {
-    summary('- The live commit predates `content/answers/`: nothing to measure from, so no answers written');
+    summary('- That commit predates `content/answers/`: nothing to measure from, so no answers written');
   }
   summary(`- To write: ${added.length} added, ${changed.length} changed${touched.length > 0 ? ` (${touched.join(', ')})` : ''}`);
 
-  if (dryRun) return;
+  if (!db || !recordRef) return;
 
-  const db = getFirestore(initializeApp({ projectId }, 'vault-ci'));
   for (let start = 0; start < ids.length; start += BATCH_SIZE) {
     const batch = db.batch();
     for (const id of ids.slice(start, start + BATCH_SIZE)) {
@@ -152,7 +175,7 @@ async function main(): Promise<void> {
     await batch.commit();
   }
 
-  await db.collection('ops').doc('vault-seed').set({
+  await recordRef.set({
     at: FieldValue.serverTimestamp(),
     commit: head,
     baseline,
@@ -160,7 +183,7 @@ async function main(): Promise<void> {
     added: added.length,
     changed: changed.length,
     files: touched,
-    run: process.env['GITHUB_RUN_ID'] ?? 'local',
+    run: thisRun ?? 'local',
   });
   summary(`- Written: ${ids.length} answer(s), and the \`ops/vault-seed\` record`);
 }
