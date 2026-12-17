@@ -26,7 +26,7 @@ React 18, TypeScript, Vite, Vitest. Firebase client SDK. Deploy is `gh-pages` fr
 | `npm run sync-harness [n]` | *n* concurrent clients against live Firebase |
 | `npm run host-room -- [secs]` | Drive a round from the terminal |
 | `npm run rank-harness [-- --browser]` | Seven answerers in one live question — the whole rank ladder, proved |
-| `npm run seed-vault` | Admin SDK; needs `GOOGLE_APPLICATION_CREDENTIALS` under `.secrets/` |
+| `npm run seed-vault` | Fallback only: CI seeds the vault on merge ([`questions-as-data.md`](docs/decisions/questions-as-data.md)). Admin SDK; key under `.secrets/` |
 | `npm run fold-votes [-- --go]` | What the office voted out. Dry run by default; `--go` writes the blocklist. `cannon -- off\|on <shot> [--go]` is the Slop Cannon's kill switch, same shape |
 | `npm run backfill-finals [-- --go]` | Finals tallies onto season-2, from `games/`, by uid. Dry run by default |
 | `npm run backfill-rivals [-- --go]` | Who you've beaten and lost to, onto season-2, from `games/`. Dry run by default |
@@ -47,8 +47,8 @@ src/questions/   Pack types, the seal test, and the retirement blocklist.
                  Classification is build-time, so it lives in scripts/
 src/design/      One stylesheet (`global.css`)
 scripts/         Harvest, classification and live harnesses. Never imports src/firebase.ts
-public/packs/    Sealed questions — `options`, never `correct`
-firestore.rules  / firestore.seed.rules / database.rules.json
+public/packs/    Sealed questions — `options`, never `correct`. Answers: content/answers/, never public/ or src/
+firestore.rules  / database.rules.json
 
 docs/HANDOVER.md      Live state and the index. 150-line budget
 docs/TOTAL-RECALL.md  Dated decisions and gotchas. 300-line budget
@@ -73,7 +73,7 @@ docs/recall/          Archived spine entries, by month. Verbatim, no budget
    any depth kills a script before its own code runs. `host-room` was dead that
    way for weeks. `scripts/imports.test.ts` walks the graph and fails if it
    comes back.
-2. **Rules are published by CI**, on `master` after e2e, before the site (W2, [`rules-from-ci.md`](docs/decisions/rules-from-ci.md)). Do not paste `firestore.rules` or `database.rules.json` into the console: the next merge overwrites it. `firestore.seed.rules` is still pasted by hand, and left live it is the usual "nothing works" failure. After a rules merge, `npm run check-rules` locally — it must refuse as well as allow.
+2. **Rules are published by CI**, on `master` after e2e, before the site (W2, [`rules-from-ci.md`](docs/decisions/rules-from-ci.md)). Do not paste `firestore.rules` or `database.rules.json` into the console: the next merge overwrites it. Nothing is pasted any more: the seed rules went with PROJ-241. After a rules merge, `npm run check-rules` locally — it must refuse as well as allow.
 3. **Never add `localhost` to the reCAPTCHA allowlist.** The site key is public. Local and Node use a debug token. App Check is enforced on **Firestore, the RTDB and auth** — `appcheck-probe` is refused at sign-in.
 4. **Do not undo derived-quizmaster or the no-whole-`players`-map rule** without reading the handover table. Both were bugs that already shipped.
 

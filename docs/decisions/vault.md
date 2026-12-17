@@ -7,6 +7,11 @@ Moved verbatim out of `docs/HANDOVER.md` on 20 August 2026, when that file reach
 
 ## Turning the vault on
 
+> **Corrected 17 December 2026 (PROJ-241):** answers are committed in `content/answers/` and CI's
+> `vault` job seeds them on merge ([`questions-as-data.md`](questions-as-data.md)). `seed-vault` below
+> is the fallback; it reads `content/answers/`, not `.cache/`. The anonymous path and
+> `firestore.seed.rules` were deleted (Greg's call 5). The text below is kept as written.
+
 **Done on `quiz-d686e` — 13,593 answers, verified by the preflight and recounted
 on 13 August 2026.** Kept here because it has to be repeated for any new
 project, and after any re-harvest that changes question ids.

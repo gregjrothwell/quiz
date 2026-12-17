@@ -1,6 +1,6 @@
 /**
  * Writes `public/packs/higher.json` — Higher or Lower — and merges its
- * answers into `.cache/hand-vault.json` for `seed-vault`.
+ * answers into `content/answers/higher.json`, which CI seeds on merge.
  *
  * Run: `npm run prices-fetch` (keeps the ONS files in `.cache/prices/raw/`),
  * then `npm run write-higher-pack`, then `npm run seed-vault -- --pack higher`
@@ -22,7 +22,8 @@ import {
 import { higherOptions, higherPrices, higherQuestion, levelOfPair, shownPence } from './higher-core';
 import { parseCsv, quoteMedians } from './prices-core';
 import { OBSERVED_PATH, type Observed } from './write-prices-pack';
-import { readHandVault, stableId } from './write-hand-packs';
+import { readPackAnswers } from './answers';
+import { stableId } from './write-hand-packs';
 import { writeSealedPack } from './write-sealed-pack';
 import { DIFFICULTIES, PACK_META, sealQuestion, type Difficulty, type Pack } from '../src/questions/types';
 
@@ -104,9 +105,9 @@ export async function observedMonth(): Promise<Observed> {
 async function main(): Promise<void> {
   const { pack, answers } = buildHigherPack(await observedMonth());
 
-  // Read before the write below merges over it. A changed answer is one the
-  // live vault does not hold, and that question would refuse every reveal.
-  const seeded = await readHandVault();
+  // Read before the write below replaces it. A changed answer is a corrected
+  // one: CI writes it to the vault on merge (docs/decisions/questions-as-data.md).
+  const seeded = await readPackAnswers('higher');
   const changed = Object.keys(answers).filter((id) => id in seeded && seeded[id] !== answers[id]).length;
   const unseeded = Object.keys(answers).filter((id) => !(id in seeded)).length;
 

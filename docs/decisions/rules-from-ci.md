@@ -28,6 +28,7 @@ What does not change:
 - **`npm run check-rules` stays local**, after the merge. It needs the App Check
   debug token, which no workflow may hold (`ci.yml` header; `check-bundle`
   refuses a workflow that names it).
+- *(17 Dec 2026: `firestore.seed.rules` and the anonymous seed path were deleted with PROJ-241, [`questions-as-data.md`](questions-as-data.md).)*
 - **`firestore.seed.rules` is never published by CI.** `firebase.json` names only
   `firestore.rules`. `seed-vault` normally uses the service account and bypasses
   rules; its fallback path still pastes the seed rules by hand. A master merge

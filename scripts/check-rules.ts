@@ -1191,8 +1191,8 @@ function buildChecks(probes: Probes): Check[] {
     {
       label: 'Firestore   · write the vault',
       expect: 'deny',
-      hint: 'firestore.seed.rules is still published. Publish firestore.rules — '
-        + 'until you do, anybody can overwrite the answers',
+      hint: 'a client can write the vault — the live ruleset is not firestore.rules. '
+        + 'Re-run CI on master to republish it; until then anybody can overwrite the answers',
       run: () => setDoc(doc(db, 'vault', PROBE_QUESTION), { a: 'tampered' }),
     },
     {

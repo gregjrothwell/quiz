@@ -26,7 +26,8 @@ import {
   type Question,
 } from '../src/questions/types';
 import { retiredIds } from '../src/questions/retired';
-import { mergeIndex, readHandBuiltSummaries, readHandVault } from './write-hand-packs';
+import { writeAnswerFile } from './answers';
+import { mergeIndex, readHandBuiltSummaries } from './write-hand-packs';
 
 const API = 'https://opentdb.com';
 const OUT_DIR = join(import.meta.dirname, '..', 'public', 'packs');
@@ -38,12 +39,6 @@ const OUT_DIR = join(import.meta.dirname, '..', 'public', 'packs');
  */
 const CACHE_DIR = join(import.meta.dirname, '..', '.cache');
 const POOL_CACHE = join(CACHE_DIR, 'pool.json');
-
-/**
- * The answers, kept out of `public/` and out of git. See `writeVault`.
- * Shared with scripts/seed-vault.ts, which uploads it.
- */
-export const VAULT_CACHE = join(CACHE_DIR, 'vault.json');
 
 /**
  * Page sizes, tried largest first.
@@ -234,29 +229,28 @@ function countByDifficulty(questions: readonly Question[]): DifficultyCounts {
 }
 
 /**
- * The other half of a sealed pack: question id to the text of its answer.
+ * The other half of a sealed pack: question id to the text of its answer, one
+ * file per harvested pack under `content/answers/` (scripts/answers.ts).
  *
- * Written under `.cache/`, which is gitignored — committing this file, or
- * publishing it under `public/`, would undo the entire point of sealing the
- * packs. `npm run seed-vault` uploads it to Firestore, where the rules make it
- * unreadable to every client but still visible to the rules themselves.
+ * Committed, never under `public/`: publishing them with the site would undo
+ * the sealing. CI seeds the vault from them on merge
+ * (docs/decisions/questions-as-data.md); the rules make the vault unreadable to
+ * every client but still visible to the rules themselves.
  *
- * Keyed by question id and drawn from the packs rather than the raw pool, so it
- * holds answers for exactly the questions that shipped and no others.
+ * Drawn from the packs rather than the raw pool, so each file holds answers for
+ * exactly the questions that shipped. Hand-built packs write their own.
  */
 async function writeVault(packs: ReadonlyMap<string, Question[]>): Promise<void> {
-  const answers: Record<string, string> = {};
-  for (const questions of packs.values()) {
+  let count = 0;
+  for (const [packId, questions] of [...packs.entries()].sort()) {
+    if ((HAND_BUILT_PACK_IDS as readonly string[]).includes(packId)) continue;
+    const answers: Record<string, string> = {};
     for (const question of questions) answers[question.id] = question.correct;
+    await writeAnswerFile(packId, answers);
+    count += questions.length;
   }
-
-  const hand = await readHandVault();
-  Object.assign(answers, hand);
-
-  await mkdir(CACHE_DIR, { recursive: true });
-  await writeFile(VAULT_CACHE, `${JSON.stringify(answers)}\n`, 'utf8');
-  console.log(`\nVault written: ${Object.keys(answers).length} answers → ${VAULT_CACHE}`);
-  console.log('Run `npm run seed-vault` to publish them to Firestore.');
+  console.log(`\nAnswers written: ${count} → content/answers/`);
+  console.log('Commit them with the packs: CI seeds the vault on merge.');
 }
 
 async function writePacks(rawPool: Question[]): Promise<void> {
