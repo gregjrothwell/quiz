@@ -1,8 +1,8 @@
 # Tracing (D26)
 
 > **Owner: Greg Rothwell. Last updated: 17 December 2026. Budget: 250 lines.**
-> **Status: decided 17 December 2026. PR 1, the ops job, built the same evening, not live**
-> ([below](#pr-1-the-ops-job--built-17-december-2026-not-live)); PR 2, the report button, not started.
+> **Status: decided 17 December 2026. PR 1, the ops job, live the same evening** (#239, merge
+> `3080544`; [below](#live-17-december-2026)); PR 2, the report button, not started.
 > Greg: "sounds good — finish up and this work can go later", then "carry on with productionisation".
 > Build ticket **PROJ-242**, phase 1 (PROJ-226). Page with the calls:
 > https://claude.ai/artifact/Rskn6VTUyjd7f45NrT2XB7 (private). Plan of record:
@@ -114,6 +114,24 @@ Branch `feat/ops-job-PROJ-242`. Two workflows, one script, nothing in `src/`, no
 
 Cross-check: the Mac's 08:12 freshness table had nothing under 3.0 weeks. Mutation: four verdicts
 broken one at a time, each failed a test.
+
+### Live, 17 December 2026
+
+Greg ran the Cloud Shell block and set the variable; `ops-reader` read back with the Admin key (200;
+its bindings 403, as for `vault-seeder`). "Go live" → #239 merged `3080544`; CI reused the PR's build,
+republished the unchanged rules, the vault job wrote 0, gh-pages stayed `f67fa80`. Dispatched on master:
+
+| Run | Expected | Got |
+|---|---|---|
+| `Ops — site` 50144384179 | green | green: `index-C9990Bas`, 5 assets, gh-pages `f67fa80` |
+| `Ops — site` 50144524354, `…/quiz-does-not-exist/` | red, email | red: HTTP 404. **The email is Greg's to confirm** |
+| `Ops — summary` 50144690616 | green | green as keyless `ops-reader`: 17 rounds, 102 seats; vault `3080544` |
+
+**Still owed:** the first *scheduled* runs (site Fri 18 Dec 08:07, summary Mon 21 Dec 08:03), which
+prove the time zone and who GitHub emails for a scheduled run (a dispatched run notifies whoever
+dispatched it). **Not proved:** that `ops-reader` is refused a write; only its role says so (Google's
+page lists no write permission in it), and the script never tries one. CI's Jira step moved nothing (no
+token, PROJ-72); once it has one, a PR titled with PROJ-242 would close the ticket before PR 2.
 
 ### Greg's step — before going live
 

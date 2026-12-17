@@ -24,6 +24,10 @@ down breaks every relative link in it**: fourteen were, repaired 21 September.
 *Six paragraphs of split history condensed to this on 21 September — process
 notes, not chronology; every entry they described is still listed below by date.*
 
+## 2026-12-17 — Live: the ops job (#239, tracing PR 1)
+
+Greg ran the `ops-reader` step, then "go live". Merged `3080544`; no site change (gh-pages `f67fa80`). Dispatched on master: site green, a dead address red, summary green as keyless `ops-reader`. Owed: the first scheduled runs (Fri 08:07, Mon 08:03) and Greg's word that the red run's email arrived. `ops-reader`'s write refusal rests on its role, not a test — [`tracing.md`](decisions/tracing.md#live-17-december-2026).
+
 ## 2026-12-17 — Built, not live: the ops job (tracing PR 1, PROJ-242)
 
 Greg: "carry on with productionisation". Two workflows: the site check hourly in office hours (no credential; the live `index.html`, its five assets, and gh-pages' copy, with 30 minutes' grace for a deploy) and the Monday summary (keyless `ops-reader`, `roles/datastore.viewer`). Red is the alarm. Proved against live both ways, locally: green, a 404 address red, an older build red; the summary green (17 rounds, 102 seats) and red when forced. Greg's Cloud Shell step before go-live. Found on the way: `git fetch --depth=1` into this checkout made it shallow; undone (`.git/shallow`, every object present) — [`tracing.md`](decisions/tracing.md#pr-1-the-ops-job--built-17-december-2026-not-live).
