@@ -164,7 +164,7 @@ Each ships on its own; sizes are estimates. About 25–37 sessions.
 
 | Phase | Ticket | What | Size |
 |---|---|---|---|
-| 1 · Plumbing | PROJ-226 | PROJ-221 (Vite CVE, **live 15 Dec**, #226); PROJ-201; six-character codes; room lock; Beat the Chaser and The Double on the game record; questions as data, in this repo; Sentry, report-a-problem, uptime, weekly ops email, analytics. No Blaze | 6–9 |
+| 1 · Plumbing | PROJ-226 | PROJ-221 (Vite CVE, **live 15 Dec**, #226); PROJ-201; six-character codes; room lock; Beat the Chaser and The Double on the game record; questions as data, in this repo (**built 17 Dec**, PROJ-241, [`questions-as-data.md`](questions-as-data.md)); Sentry, report-a-problem, uptime, weekly ops email, analytics. No Blaze | 6–9 |
 | 2 · Two editions, then groups | PROJ-227 | Name, domain and register check first; the public Firebase project (App Check, sign-in, CI's keyless trust); edition settings and two deploys; public edition on Cloudflare; office build to `gregjrothwell.github.io/quiz/`; the repo private; owner sign-in; groups, invite links, co-hosts; teams; rolling seasons; per-group history, board, votes; the office a group in its own project | 9–13 |
 | 3 · Public content | PROJ-228 | D7–D14 and D24 in the public edition's pack list; renames on the register check; first drawn film and TV round | 3–4, plus drawing |
 | 4 · Public shell | PROJ-229 | Landing page; five sharing points; privacy, terms, deletion, age line, name filter; phone pass; accessibility audit; office copy out | 4–6 |

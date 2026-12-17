@@ -1,6 +1,6 @@
 # TOTAL-RECALL
 
-> **Owner: Greg Rothwell. Last updated: 16 December 2026. Budget: 300 lines.**
+> **Owner: Greg Rothwell. Last updated: 17 December 2026. Budget: 300 lines.**
 
 The dated spine. Newest first, a few lines per entry. When one needs more room
 than that it moves to `decisions/<topic>.md` and the entry here keeps a pointer —
@@ -23,6 +23,10 @@ down breaks every relative link in it**: fourteen were, repaired 21 September.
 
 *Six paragraphs of split history condensed to this on 21 September — process
 notes, not chronology; every entry they described is still listed below by date.*
+
+## 2026-12-17 — Built, not live: questions as data (D23, PROJ-241)
+
+No file held every answer: 14,158 only in a gitignored cache on the Mac, 12 only in the live vault. Greg took all six calls as recommended (page https://claude.ai/artifact/2S2fq41kbJQzqvKDNf1XDW). Answers now committed in `content/answers/` (16,145 unique, 46/46 sampled match live); a `vault` job on master between rules and deploy writes what changed since the live commit, reads nothing, logs counts only, keyless `vault-seeder`; anonymous seed path and `firestore.seed.rules` deleted. Emulator: first run, unchanged, allow, two denies — all as expected. Waits on Greg's Cloud Shell step, then "go live" — [`questions-as-data.md`](decisions/questions-as-data.md).
 
 ## 2026-12-16 — Built, not live: five packs refreshed (PROJ-238)
 

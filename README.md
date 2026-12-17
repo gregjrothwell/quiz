@@ -62,9 +62,13 @@ stops the quiz being cheatable from the browser console. The answers live in a
 Firestore collection no client can read. Until it is seeded, a round will reach
 its first reveal and stop.
 
-Generate a service-account key — **Project settings → Service accounts →
-Generate new private key** — save it under `.secrets/` (gitignored), and point
-`GOOGLE_APPLICATION_CREDENTIALS` at it in `.env.local`. Then:
+The answers are committed in `content/answers/`, one file per pack, and CI's
+`vault` job writes new and corrected ones on every merge to `master`, before the
+site deploys (docs/decisions/questions-as-data.md). To fill a vault by hand — a
+new project, or an emulator — generate a service-account key (**Project settings
+→ Service accounts → Generate new private key**), save it under `.secrets/`
+(gitignored), and point `GOOGLE_APPLICATION_CREDENTIALS` at it in `.env.local`.
+Then:
 
 ```bash
 npm run seed-vault
@@ -73,11 +77,6 @@ npm run seed-vault
 The admin SDK bypasses the security rules, so nothing needs publishing and the
 game stays up while it runs. It also reads the vault, so adding questions later
 writes only what is new.
-
-Without a key the script falls back to anonymous auth, which needs
-`firestore.seed.rules` published while it runs and `firestore.rules` published
-again afterwards. It works, but it takes the game down and leaves the answers
-briefly writable by anyone — the key is worth the five minutes.
 
 There is more on how this works, and on what it does and does not prevent, in
 [docs/HANDOVER.md](docs/HANDOVER.md).
@@ -125,7 +124,7 @@ The app is served under `/quiz/`, so the local URL is
 | `npm run build` | Typecheck then production build |
 | `npm run fetch-questions` | Re-harvest question packs (~25 min, throttled) |
 | `npm run fetch-questions -- --resort` | Re-sort the cached pool without re-fetching |
-| `npm run seed-vault` | Upload the answers to Firestore. One-off — see step 4 above |
+| `npm run seed-vault` | Upload the answers to Firestore by hand. CI does it on merge — see step 4 above |
 | `npm run check-rules` | Confirm both rulesets are actually published (they are pasted in by hand) |
 | `npm run sync-harness 10` | Put 10 real clients in one room and measure how fast each sees a round start |
 | `npm run host-room` | Host a room from the terminal, so a browser can be watched as an ordinary player |
