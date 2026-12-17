@@ -14,7 +14,9 @@
  *
  *
  * Read-only, through the Admin SDK: listing the `asked` subcollections and
- * querying `games/` are both refused to clients. Never imports `src/firebase.ts`.
+ * querying `games/` are both refused to clients. What it reads, and how, is
+ * `scripts/freshness-read.ts`, shared with the ops summary. Never imports
+ * `src/firebase.ts`.
  */
 
 import { execFile } from 'node:child_process';
@@ -22,24 +24,19 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { promisify } from 'node:util';
 import { cert, initializeApp } from 'firebase-admin/app';
-import { getFirestore, Timestamp } from 'firebase-admin/firestore';
+import { getFirestore } from 'firebase-admin/firestore';
 import {
   LOW_BELOW,
   WINDOW_DAYS,
   freshness,
   isDue,
-  liveSeason,
   localDay,
   notificationFor,
   type FreshnessRow,
-  type PackIds,
-  type PlayedRound,
 } from './freshness-core';
-import { seatedNames, testRunOf } from '../src/engine/testRun';
+import { currentAsked, keptRounds, publishedPacks } from './freshness-read';
 
 const ROOT = join(import.meta.dirname, '..');
-const PACKS = join(ROOT, 'public', 'packs');
-const LIVE_PACKS = 'https://gregjrothwell.github.io/quiz/packs';
 const CACHE = join(ROOT, '.cache');
 const LATEST = join(CACHE, 'freshness-latest.txt');
 const STAMP = join(CACHE, 'freshness-stamp');
@@ -60,73 +57,6 @@ function lowBelow(): number {
 
 async function readText(path: string): Promise<string | null> {
   return readFile(path, 'utf8').then((text) => text.trim(), () => null);
-}
-
-/**
- * Every published pack, from the same index the lobby reads.
- *
- * **The live site's by default, not this checkout's.** Found on 5 October 2026:
- * with Sleeves grown to 168 on a branch, the local files called it fresh while
- * the office was still being served the 104 it had run through. What matters is
- * what is being played. `--local` reads the checkout, for planning.
- */
-async function publishedPacks(): Promise<PackIds[]> {
-  const read = async (name: string): Promise<unknown> => {
-    if (flag('--local')) return JSON.parse(await readFile(join(PACKS, name), 'utf8'));
-    const response = await fetch(`${LIVE_PACKS}/${name}`);
-    if (!response.ok) throw new Error(`${LIVE_PACKS}/${name}: HTTP ${response.status}`);
-    return response.json();
-  };
-  const index = (await read('index.json')) as { id: string; title: string }[];
-  return Promise.all(
-    index.map(async ({ id, title }) => {
-      const pack = (await read(`${id}.json`)) as { questions: { id: string }[] };
-      return { id, title, ids: pack.questions.map((question) => question.id) };
-    }),
-  );
-}
-
-/**
- * The asked ids of the season most recently written to. The client's `SEASON`
- * lives in a module that loads Firebase, which a script must never import, and
- * a hardcoded copy goes stale — `take-stock` learned that. The live season is
- * the one rounds are writing to, which {@link liveSeason} picks.
- */
-async function currentAsked(db: FirebaseFirestore.Firestore): Promise<{ season: string; asked: Record<string, string[]> }> {
-  const parents = await db.collection('seasons').listDocuments();
-  const seasons = await Promise.all(
-    parents.map(async (parent) => {
-      const docs = (await parent.collection('asked').get()).docs;
-      const latest = Math.max(0, ...docs.map((entry) => {
-        const at = entry.get('at') as unknown;
-        return typeof at === 'number' ? at : 0;
-      }));
-      const asked = Object.fromEntries(
-        docs.map((entry) => {
-          const ids = entry.get('ids') as unknown;
-          return [entry.id, Array.isArray(ids) ? ids.filter((id): id is string => typeof id === 'string') : []];
-        }),
-      );
-      return { season: parent.id, latest, asked };
-    }),
-  );
-  const live = seasons.find((entry) => entry.season === liveSeason(seasons));
-  if (!live) throw new Error('No season has an asked history');
-  return { season: live.season, asked: live.asked };
-}
-
-async function recentRounds(db: FirebaseFirestore.Firestore, now: number): Promise<PlayedRound[]> {
-  const since = Timestamp.fromMillis(now - WINDOW_DAYS * 86_400_000);
-  const snapshot = await db.collection('games').where('finishedAt', '>=', since).get();
-  return snapshot.docs.flatMap((game) => {
-    // A test round is not the office playing a pack (PROJ-74).
-    if (testRunOf(game.id, seatedNames(game.get('players')))) return [];
-    const packId = game.get('packId') as unknown;
-    const finishedAt = game.get('finishedAt') as unknown;
-    const questions = game.get('questions') as unknown;
-    if (typeof packId !== 'string' || !(finishedAt instanceof Timestamp) || !Array.isArray(questions)) return [];
-    return [{ packId, finishedAt: finishedAt.toMillis(), questions: questions.length }];
-  });
 }
 
 /** Own rounds, then `+N` for the Random Rounds that dealt from it. */
@@ -174,9 +104,9 @@ async function main(): Promise<void> {
     const db = getFirestore(app);
 
     const [packs, { season, asked }, rounds] = await Promise.all([
-      publishedPacks(),
+      publishedPacks(flag('--local') ? 'local' : 'live'),
       currentAsked(db),
-      recentRounds(db, now.getTime()),
+      keptRounds(db, now.getTime() - WINDOW_DAYS * 86_400_000),
     ]);
     const rows = freshness({ packs, asked, rounds, now: now.getTime(), lowBelow: lowBelow() });
     const report = table(rows, season, now);
