@@ -27,9 +27,10 @@ service cloud.firestore {
     // document it reads. That asymmetry is the entire mechanism: no device can
     // look an answer up, and the reveal rule below can still check one.
     //
-    // Seeded once from `.cache/vault.json` by `npm run seed-vault`, which needs
-    // firestore.seed.rules published for as long as it runs. `npm run
-    // check-rules` fails loudly if the seeding ruleset is still live.
+    // Written only with the Admin SDK, which bypasses these rules: by CI's
+    // `vault` job on merge, from the files under `content/` (PROJ-241), or by `npm run
+    // seed-vault` as the fallback. No client may ever write it, and `npm run
+    // check-rules` fails loudly if one can.
     match /vault/{questionId} {
       allow read, write: if false;
     }
