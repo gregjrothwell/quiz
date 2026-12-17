@@ -64,7 +64,9 @@ function arg(name: string): string | undefined {
 }
 
 function git(...args: string[]): string {
-  return execFileSync('git', args, { cwd: ROOT, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+  // stderr piped, not inherited: an expected miss (a commit not fetched yet)
+  // would otherwise print git's "fatal:" into a log that then succeeds.
+  return execFileSync('git', args, { cwd: ROOT, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, stdio: ['ignore', 'pipe', 'pipe'] });
 }
 
 function summary(line: string): void {
