@@ -1,9 +1,10 @@
 # Questions as data (D23)
 
 > **Owner: Greg Rothwell. Last updated: 17 December 2026. Budget: 250 lines.**
-> **Status: built 17 December 2026 on `feat/questions-as-data-PROJ-241`, not live.** Waits on
-> [Greg's step](#gregs-step--before-the-merge), then "go live". Ticket PROJ-241, phase 1 (PROJ-226),
-> plan of record [`public-launch.md`](public-launch.md) D23 and D34.
+> **Status: live 17 December 2026** (#234, merge `3b69342`, run 50131552561). **The baseline fix
+> ([below](#corrected-17-december-gh-pages-was-the-wrong-baseline)) is on `fix/vault-baseline-PROJ-241`,
+> not live: no content PR may merge before it.** Ticket PROJ-241, phase 1 (PROJ-226), plan of record
+> [`public-launch.md`](public-launch.md) D23 and D34.
 
 ## What it does
 
@@ -46,6 +47,27 @@ Counts only; some packs are played blind. Master `44c0a2f`.
   in two packs (all with `uk-leaning`); no id is answered two ways. 608 KB.
 - Against live: 46 of 46 sampled ids (two per pack) match. The live vault holds **16,460**; the 315
   surplus are orphans from revised questions, which `vault.md` expects. 58 reads and one aggregate.
+
+## Corrected 17 December: gh-pages was the wrong baseline
+
+Found on go-live, in the first master run (50131552561). **gh-pages only commits when the site
+changes** (`gh-pages` `lib/git.js`: `commit` runs only if `diff-index --quiet HEAD` fails). #234 changed
+no site file, so gh-pages still named `1a1b269`, from before the answer files. Every later run would
+have called itself a first run and written nothing, **including the next content merge**, whose new
+questions would then have stalled at reveal: the failure this whole change exists to stop. Nothing was
+harmed: the site was unchanged and the vault already held every answer. The emulator proof used
+`--baseline`, so it never exercised the gh-pages path; the shallow-clone check only showed the commit
+could be fetched.
+
+**The fix** (`fix/vault-baseline-PROJ-241`): the baseline is the commit in the job's own
+`ops/vault-seed` record, the last commit it seeded from. One read per run. No record: refuse
+(`--baseline` starts one). A run older than the one that wrote the record is refused, so a late re-run
+or the slower of two merges cannot put back answers a newer merge corrected (`staleRun`, GitHub run
+numbers). The script fetches the baseline into the shallow checkout itself. Proved on the emulator from
+a fresh shallow clone (`proof2.log`): no record refused; the baseline commit fetched; **one new answer
+with the record pointing at `3b69342` wrote exactly one**; a stale run refused, record unchanged; a
+re-run allowed. The live record already names `3b69342`, so no bootstrap is needed. The section below is
+kept as first written.
 
 ## How the job decides what to write
 

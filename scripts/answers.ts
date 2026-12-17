@@ -131,13 +131,14 @@ export async function readPackAnswers(name: string, dir: string = ANSWERS_DIR): 
 }
 
 /**
- * The source commit of what is live. CI's Publish step commits each deploy to
- * gh-pages as `Deploy <sha>` (.github/workflows/ci.yml); anything else means
- * the branch was written some other way, and a seed must not guess.
+ * True when this CI run is older than the one that last seeded the vault, so it
+ * must not write: its answers are older, and writing them would undo a newer
+ * correction. GitHub numbers runs in the order they are created, and a re-run
+ * keeps its number. Anything not a run number (a local run) is never stale.
  */
-export function deployedCommit(message: string): string | null {
-  const match = /^Deploy ([0-9a-f]{40})$/.exec(message.trim());
-  return match?.[1] ?? null;
+export function staleRun(thisRun: string | undefined, lastRun: string | undefined): boolean {
+  if (!thisRun || !lastRun || !/^\d+$/.test(thisRun) || !/^\d+$/.test(lastRun)) return false;
+  return BigInt(thisRun) < BigInt(lastRun);
 }
 
 /** Every file under `content/answers/`, by name without `.json`. */

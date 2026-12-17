@@ -475,11 +475,12 @@ jobs:
   # before the merge; run after it, every new question stalled at its reveal.
   #
   # What it writes is the difference between `content/answers/` here and at the
-  # commit that is live (gh-pages' `Deploy <sha>`), so a run that failed is
-  # caught up by the next. It reads nothing from the vault, and refuses before
-  # signing in if any published question has no answer. It prints counts and
-  # ids, never an answer: this repository's logs are public. Every run writes one
-  # `ops/vault-seed` record, so every run proves it can write.
+  # commit its own `ops/vault-seed` record says it last seeded from, so a run
+  # that failed is caught up by the next. (Not gh-pages' `Deploy <sha>`, as first
+  # built: gh-pages only commits when the site changes, PROJ-241, 17 Dec.) It
+  # refuses before signing in if any published question has no answer, and after
+  # if there is no record or a newer run has already seeded. It prints counts and
+  # ids, never an answer: this repository's logs are public.
   vault:
     name: Seed the answer vault
     needs: [plan, verify, e2e, rules]
@@ -498,18 +499,12 @@ jobs:
       group: firebase-vault
       cancel-in-progress: false
     steps:
-      # The repository is public, so the two fetches below need no token, and
-      # none is left in .git/config for later steps to read.
+      # The repository is public, so the script's one fetch (the commit it last
+      # seeded from) needs no token, and none is left in .git/config for later
+      # steps to read.
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
           persist-credentials: false
-
-      - name: Fetch the live commit
-        run: |
-          git fetch --no-tags --depth=1 origin gh-pages:refs/remotes/origin/gh-pages
-          live=$(git log -1 --format=%B origin/gh-pages | sed -n 's/^Deploy \([0-9a-f]\{40\}\)$/\1/p')
-          if [ -z "$live" ]; then echo "gh-pages does not name a live commit"; exit 1; fi
-          git fetch --no-tags --depth=1 origin "$live"
 
       - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
         with:
