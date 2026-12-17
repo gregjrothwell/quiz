@@ -24,6 +24,10 @@ down breaks every relative link in it**: fourteen were, repaired 21 September.
 *Six paragraphs of split history condensed to this on 21 September — process
 notes, not chronology; every entry they described is still listed below by date.*
 
+## 2026-12-17 — Built, not live: the ops job (tracing PR 1, PROJ-242)
+
+Greg: "carry on with productionisation". Two workflows: the site check hourly in office hours (no credential; the live `index.html`, its five assets, and gh-pages' copy, with 30 minutes' grace for a deploy) and the Monday summary (keyless `ops-reader`, `roles/datastore.viewer`). Red is the alarm. Proved against live both ways, locally: green, a 404 address red, an older build red; the summary green (17 rounds, 102 seats) and red when forced. Greg's Cloud Shell step before go-live. Found on the way: `git fetch --depth=1` into this checkout made it shallow; undone (`.git/shallow`, every object present) — [`tracing.md`](decisions/tracing.md#pr-1-the-ops-job--built-17-december-2026-not-live).
+
 ## 2026-12-17 — Decided, not built: tracing (D26, PROJ-242)
 
 The beacon has filed 16 real errors since 26 Oct, all from Windows; the gap is being told, not catching. Greg took the seven calls as recommended ("sounds good — this work can go later"): an ops job in GitHub Actions that goes red, so GitHub emails him, plus "Report a problem"; Sentry moved to phase 5 and analytics to phase 2. The recurring final-screen notice is PROJ-243 — [`tracing.md`](decisions/tracing.md).
@@ -80,28 +84,13 @@ Answered on the calls page. **The boot**: the quizmaster taps a silent name twic
 
 Greg: reveal as soon as everyone has locked in; a long answer hid the room's picks; too much scrolling, worst on picture rounds; drop the album round; rethink Random Round. **Early reveal** needs the rules: `locks/{questionId}` (own field, this opening's `openedAt`, only after your answer lands) and `windowClosed() || everyoneLocked()` — [`early-reveal.md`](decisions/early-reveal.md); 87% of 814 questions had every seat in, median 2.8s saved. **Layout:** prompt steps by length, picks on their own row, compact picture lecterns — [`long-answers.md`](decisions/long-answers.md). **Sleeves** retired (`RETIRED_PACK_IDS`); Random Round is five sources; Prices hits 32% inside it, near a blind 25% — Greg's call, [`random-round.md`](decisions/random-round.md).
 
-## 2026-11-27 — Live: #218 (gh-pages `39e8229`): Theme Tunes 109, Catchphrase 284, freshness counts Random Round
+## 2026-11-02 to 2026-11-27 — archived, one line each
 
-On Greg's "go live". #219 (PROJ-204, from a side session) was merged into `release-2026-11-27` with its own merge commit so all three changes went out in one deploy. Merge `c45f67b` at 21:17:49Z, Pages built 21:19:43Z, live bundle `index-B3ms84tt`. `index.html`, 11/11 JS/CSS and the three changed pack files are byte-identical to gh-pages. Auto-merge was on (the ruleset requires CI), and the merge landed 6s after the last check went green (21:17:43Z). `freshness` now gives each Random Round source its share of every Random Round: live it reads Catchphrase 5.2 weeks left and Theme Tunes 13.6 (14-day window). The entry below says "not live"; it was written before this one.
-
-## 2026-11-27 — Built, not live: Theme Tunes 65 → 109, Catchphrase 233 → 284 (PROJ-203)
-
-Greg: "refresh question packs, prioritising the lowest". Weeks left, Random Round's draw counted (`freshness` counts only direct rounds, which hides most of what Sleeves and a third of what Catchphrase serve): Theme Tunes 2.4, Catchphrase 3.4, Fine Art 5.6, Sleeves 5.8, the rest 14+. Greg chose the top two, both blind, written by subagents, counts only. **Theme Tunes +44** (theme-129 up; 48 originals from 103 new candidates, since the famous themes were already in and 45 exist only as covers). Unseen is now 10 easy / 16 medium / 42 hard, so a mixed round runs about 46% right against 55% (Greg: "ok"). The live pack was over one in six American (11 of 65); it is now 15 of 109, and a test holds it. **Catchphrase batch 7**: 60 specs written harder (Greg: "keep harder"), 51 shipped. The draw paused when the MacBook came off the charger. Moving it to the Mini without Greg's OK was wrong: the Mini has crashed on draws. It was stopped two minutes in. `PAUSE_BELOW` 30 → 20 (Greg). [`tv-themes.md`](decisions/tv-themes.md) · [`catchphrase-batch-7.md`](decisions/catchphrase-batch-7.md).
-
-## 2026-11-26 — Release #217 live: the lead-in, your own line, fastest finger once, the window size, the house round
-
-Greg answered the eight open calls on one page (all "ok", Auto-fix off), then "go live". `release-2026-11-26`, one merge commit each: 179, 182, 181, 180, 183, no conflicts. #216 had been red on its first run (two specs read text now behind Change; four unit tests over 5s on CI), fixed at `4bd1a25`. Merge `ab5c0b0` 12:54:53Z; rules 12:55:32Z; gh-pages `7516601`, Pages built 12:56:37Z, 1m44s from merge; `index-Cnx77XAE`, `index.html` and 11/11 JS/CSS byte-identical; `check-rules` **171/0** (180's four new cases among them); `rank-harness` green; `sync-harness 10` 10/10. Tickets to Done by hand (no CI token). A release title naming PROJ-180 would have closed it: `jira-done.sh` reads title keys. **Owed:** 182's gap against 11.5s and 180's `read-traces`, after the first office round.
-
-## 2026-11-25 — Built, not live: PROJ-182 and PROJ-181; the lead-in's sounds heard (PROJ-179)
-
-Greg listened to PROJ-179 on a board playing the branch's own code: the cue "ok for now", a tune after two seconds "ok"; a more premium lock, gong and clock is PROJ-202. **PROJ-182** (#212, on #211): your place and movement on the reveal, one press to the next question, the table every five questions, before stakes, before a final and at the end; no rules change. The question screen now stays up between questions, so Next waits for the verdict, two buttons are keyed apart and a question opens at the top; `decisions/reveal-line.md` on that branch. **PROJ-181** (#213): one name once. PROJ-180 (#215, rules) and PROJ-183 (#216, the lobby) were built the same evening in sessions of their own, same release.
-
-## 2026-11-25 — Question one's slow write closed; Cloudflare costed; the handover caught up
-
-Keep-warm (#196): 0 of 118 question-one writes over 1.5s since, 10 of 105 before; Cass 13 of 13 ([`cass-q1-cold-write.md`](decisions/cass-q1-cold-write.md#the-result--25-november-2026)). A slow write in mid-round stays open (3R5J, 18 Nov). Greg on #206 after 10 rounds: "fine". PROJ-153: Greg chose Cloudflare, no rush; it makes every player a stranger (2 of 32 rows have a code) and puts CI's 3,781 minutes a month on the bill ([`cloudflare-move.md`](decisions/cloudflare-move.md)). W3's contract half has a ticket, PROJ-201: no room made since 19 Oct lacks a host. PROJ-177 and PROJ-178 moved to Done by hand. **Correction to 13 Nov's log:** a docs-only merge does not deploy (`ci-plan.sh`, #210's run skipped both publishes).
-
-## 2026-11-02 to 2026-11-13 — archived, one line each
-
+- **2026-11-27** — [Live: #218 (gh-pages `39e8229`): Theme Tunes 109, Catchphrase 284, freshness counts Random Round](recall/2026-11.md#2026-11-27--live-218-gh-pages-39e8229-theme-tunes-109-catchphrase-284-freshness-counts-random-round)
+- **2026-11-27** — [Built, not live: Theme Tunes 65 → 109, Catchphrase 233 → 284 (PROJ-203)](recall/2026-11.md#2026-11-27--built-not-live-theme-tunes-65--109-catchphrase-233--284-proj-203)
+- **2026-11-26** — [Release #217 live: the lead-in, your own line, fastest finger once, the window size, the house round](recall/2026-11.md#2026-11-26--release-217-live-the-lead-in-your-own-line-fastest-finger-once-the-window-size-the-house-round)
+- **2026-11-25** — [Built, not live: PROJ-182 and PROJ-181; the lead-in's sounds heard (PROJ-179)](recall/2026-11.md#2026-11-25--built-not-live-proj-182-and-proj-181-the-lead-ins-sounds-heard-proj-179)
+- **2026-11-25** — [Question one's slow write closed; Cloudflare costed; the handover caught up](recall/2026-11.md#2026-11-25--question-ones-slow-write-closed-cloudflare-costed-the-handover-caught-up)
 - **2026-11-13** — [Release #206 live: the question screen, answers bound to the open question, the UI/UX review](recall/2026-11.md#2026-11-13--release-206-live-the-question-screen-answers-bound-to-the-open-question-the-uiux-review)
 - **2026-11-13** — [PROJ-178 built, not live: the reveal holds still, the verdict where the clock was](recall/2026-11.md#2026-11-13--proj-178-built-not-live-the-reveal-holds-still-the-verdict-where-the-clock-was)
 - **2026-11-07** — [PROJ-119 built, not live: last round's answer no longer scores in this one](recall/2026-11.md#2026-11-07--proj-119-built-not-live-last-rounds-answer-no-longer-scores-in-this-one)
