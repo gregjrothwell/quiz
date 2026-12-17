@@ -24,6 +24,10 @@ down breaks every relative link in it**: fourteen were, repaired 21 September.
 *Six paragraphs of split history condensed to this on 21 September — process
 notes, not chronology; every entry they described is still listed below by date.*
 
+## 2026-12-17 — Live: the vault baseline correction (#235, PROJ-241 Done)
+
+Greg: "go live with #235 when green". My handover commit for #234 said "baseline fix #235", and GitHub read "fix #235" as a closing keyword: merging #236 closed #235 unmerged. Reopened, merged `dfd093f`; run 50135404333's vault job: "Last seeded from `3b69342` (run 50131552561)", 0 written, record now `dfd093f`. gh-pages unchanged (no site change). Seen, not ours: a Dependabot `glob` update run failed at 18:54Z.
+
 ## 2026-12-17 — Live: questions as data (#234); baseline fix #235 not live
 
 Greg: "go live when ready". Auto-merge `3b69342`; run 50131552561 green; the vault job signed in keyless and wrote `ops/vault-seed` (first run, 0 answers), so the Admin SDK takes the keyless credential and no service-usage role was needed. `check-rules` passed; live byte-identical. **Then the bug**: gh-pages only commits when the site changes, so it still named `1a1b269`, and the job's gh-pages baseline would have made the next content merge write nothing. Fixed in #235 (baseline from the job's own record, stale runs refused), proved on the emulator from a shallow clone; no content PR before it — [`questions-as-data.md`](decisions/questions-as-data.md).
@@ -92,16 +96,10 @@ Greg listened to PROJ-179 on a board playing the branch's own code: the cue "ok 
 
 Keep-warm (#196): 0 of 118 question-one writes over 1.5s since, 10 of 105 before; Cass 13 of 13 ([`cass-q1-cold-write.md`](decisions/cass-q1-cold-write.md#the-result--25-november-2026)). A slow write in mid-round stays open (3R5J, 18 Nov). Greg on #206 after 10 rounds: "fine". PROJ-153: Greg chose Cloudflare, no rush; it makes every player a stranger (2 of 32 rows have a code) and puts CI's 3,781 minutes a month on the bill ([`cloudflare-move.md`](decisions/cloudflare-move.md)). W3's contract half has a ticket, PROJ-201: no room made since 19 Oct lacks a host. PROJ-177 and PROJ-178 moved to Done by hand. **Correction to 13 Nov's log:** a docs-only merge does not deploy (`ci-plan.sh`, #210's run skipped both publishes).
 
-## 2026-11-13 — Release #206 live: the question screen, answers bound to the open question, the UI/UX review
+## 2026-11-02 to 2026-11-13 — archived, one line each
 
-Greg: "you decide on the fixes and let's go live", with #202 and #203 beside #205; parked mid-CI on "save for pickup", then "Go live". Merged `96fde81` 14:08:40Z on green; rules 14:09:27Z; gh-pages `8235e7b`, Pages built 14:10:43Z; `index-Bg-3T0nl` and 15 assets byte-identical with a local build. `check-rules` 167/0 — the open-question deny, the one FAIL against live before, now PASS. `rank-harness` green (seven answers land in one open question), `sync-harness 10` 10/10. CI's Jira step ran with an empty `JIRA_API_TOKEN` (PROJ-72). Not yet played by the office.
-
-## 2026-11-13 — PROJ-178 built, not live: the reveal holds still, the verdict where the clock was
-
-The clock left the header at the reveal and took its cell with it: prompt 147.4px → 89.3px at 1366×768, the review's 58px jump. The cell now stays for the whole question and holds your points and verdict; 147.4px either side, all 29 gallery scenes. The pop over the right answer is gone, also-rans fade to 0.45 not 0.1, the right answer is named for a screen reader, and a question arrives picture, prompt, then answers (last answer at rest at 966ms, was 599ms). A real round on the emulators was filmed from a player's seat: nothing moved on three reveals. On a phone the verdict is set small in the clock's own 57.6px: reserving its width cost 34.8px of header. Measurements and what is not covered: [`question-screen.md`](decisions/question-screen.md).
-
-## 2026-11-02 to 2026-11-07 — archived, one line each
-
+- **2026-11-13** — [Release #206 live: the question screen, answers bound to the open question, the UI/UX review](recall/2026-11.md#2026-11-13--release-206-live-the-question-screen-answers-bound-to-the-open-question-the-uiux-review)
+- **2026-11-13** — [PROJ-178 built, not live: the reveal holds still, the verdict where the clock was](recall/2026-11.md#2026-11-13--proj-178-built-not-live-the-reveal-holds-still-the-verdict-where-the-clock-was)
 - **2026-11-07** — [PROJ-119 built, not live: last round's answer no longer scores in this one](recall/2026-11.md#2026-11-07--proj-119-built-not-live-last-rounds-answer-no-longer-scores-in-this-one)
 - **2026-11-06** — [Live: #197 (gh-pages `cd5900f`): a tie for the final goes to most right, then fastest](recall/2026-11.md#2026-11-06--live-197-gh-pages-cd5900f-a-tie-for-the-final-goes-to-most-right-then-fastest)
 - **2026-11-06** — [Built, not live: a tie for the final goes to most right, then fastest (PROJ-117)](recall/2026-11.md#2026-11-06--built-not-live-a-tie-for-the-final-goes-to-most-right-then-fastest-proj-117)

@@ -1,9 +1,9 @@
 # Questions as data (D23)
 
 > **Owner: Greg Rothwell. Last updated: 17 December 2026. Budget: 250 lines.**
-> **Status: live 17 December 2026** (#234, merge `3b69342`, run 50131552561). **The baseline fix
-> ([below](#corrected-17-december-gh-pages-was-the-wrong-baseline)) is on `fix/vault-baseline-PROJ-241`,
-> not live: no content PR may merge before it.** Ticket PROJ-241, phase 1 (PROJ-226), plan of record
+> **Status: live 17 December 2026** (#234, merge `3b69342`, run 50131552561), with the baseline
+> correction ([below](#corrected-17-december-gh-pages-was-the-wrong-baseline)) live the same evening (#235,
+> merge `dfd093f`, run 50135404333: "Last seeded from `3b69342` (run 50131552561)", 0 written). Ticket PROJ-241, phase 1 (PROJ-226), plan of record
 > [`public-launch.md`](public-launch.md) D23 and D34.
 
 ## What it does
