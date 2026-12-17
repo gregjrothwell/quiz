@@ -124,12 +124,12 @@ republished the unchanged rules, the vault job wrote 0, gh-pages stayed `f67fa80
 | Run | Expected | Got |
 |---|---|---|
 | `Ops — site` 50144384179 | green | green: `index-C9990Bas`, 5 assets, gh-pages `f67fa80` |
-| `Ops — site` 50144524354, `…/quiz-does-not-exist/` | red, email | red: HTTP 404. **The email is Greg's to confirm** |
+| `Ops — site` 50144524354, `…/quiz-does-not-exist/` | red, email | red: HTTP 404. **Greg: the email arrived** ("yes received", 17 Dec) |
 | `Ops — summary` 50144690616 | green | green as keyless `ops-reader`: 17 rounds, 102 seats; vault `3080544` |
 
 **Still owed:** the first *scheduled* runs (site Fri 18 Dec 08:07, summary Mon 21 Dec 08:03), which
 prove the time zone and who GitHub emails for a scheduled run (a dispatched run notifies whoever
-dispatched it). **Not proved:** that `ops-reader` is refused a write; only its role says so (Google's
+dispatched it; that email reached Greg, so his notification settings send failed runs). **Not proved:** that `ops-reader` is refused a write; only its role says so (Google's
 page lists no write permission in it), and the script never tries one. CI's Jira step moved nothing (no
 token, PROJ-72); once it has one, a PR titled with PROJ-242 would close the ticket before PR 2.
 
