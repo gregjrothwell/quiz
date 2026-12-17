@@ -18,7 +18,7 @@
 #
 # Actions used are GitHub's own (checkout, setup-node, setup-java, cache,
 # upload/download-artifact), plus **one that is not**: Google's
-# `google-github-actions/auth`, in the `rules` job only, pinned to a commit.
+# `google-github-actions/auth`, in the `rules` and `vault` jobs only, pinned to a commit.
 # That is the accepted cost of keyless rules publishing (D5, Greg, 15 October
 # 2026, docs/decisions/public-scale.md): the alternative was a long-lived
 # service-account key in a GitHub secret, which opens the vault if it leaks.
@@ -26,8 +26,9 @@
 # `firebase-tools`, both already in devDependencies — the same two tools a hand
 # deploy uses — so nothing else new enters the deploy path.
 #
-# The rules job holds a short-lived Google credential that can only be minted on
-# `master`: Google's own pool refuses any other ref. It is still
+# The rules and vault jobs each hold a short-lived Google credential, for one
+# service account each, that can only be minted on `master`: Google's own pool
+# refuses any other ref. It is still
 # not the debug token, and nothing here can reach the live project as a client,
 # which is why `npm run check-rules` stays a local step after a merge.
 #
@@ -50,8 +51,9 @@
 # `git ls-remote --tags`, so pinning changed nothing that runs. Dependabot
 # (.github/dependabot.yml) raises a PR when one of them has an advisory.
 #
-# The two jobs that hold a credential — `rules` (the Google OIDC token) and
-# `deploy` (a write-scoped GITHUB_TOKEN) — install with `--ignore-scripts`. A
+# The three jobs that hold a credential — `rules` and `vault` (a Google OIDC
+# token each) and `deploy` (a write-scoped GITHUB_TOKEN) — install with
+# `--ignore-scripts`. A
 # compromised package's install script runs inside `npm ci`, before any step
 # of ours, with whatever that job can reach; the 2026 npm worms (TanStack,
 # AntV, Red Hat) harvested CI credentials exactly that way. Neither job needs
@@ -59,7 +61,7 @@
 # clean `npm ci --ignore-scripts` on 22 October 2026
 # (docs/decisions/security-sweep-oct-2026.md). build, checks and e2e still run
 # them — they build and drive a browser, and hold nothing that writes. Those
-# three restore `node_modules` from a cache; the two credentialed jobs never do.
+# three restore `node_modules` from a cache; the credentialed jobs never do.
 #
 # **Plan comes first, and decides how much of the rest runs** (22 October 2026,
 # docs/decisions/ci-deploy.md, "Lead time"). A change that touches only
@@ -467,18 +469,83 @@ jobs:
       - name: Publish both rulesets
         run: npx firebase deploy --only firestore:rules,database --project quiz-d686e --non-interactive
 
-  deploy:
-    name: Publish to gh-pages
-    # After `rules`: see that job. Since `rules` runs only on `master`, so does
-    # this, a manual run included. Until W2 a workflow_dispatch from any other
-    # branch could publish that branch's site, which is the drift this file
-    # exists to stop.
+  # The answers a merge adds or corrects go into the live vault here, after the
+  # rules and before the site (PROJ-241, D23; docs/decisions/questions-as-data.md).
+  # Before this, a new pack needed `seed-vault` run on Greg's Mac, with a key,
+  # before the merge; run after it, every new question stalled at its reveal.
+  #
+  # What it writes is the difference between `content/answers/` here and at the
+  # commit that is live (gh-pages' `Deploy <sha>`), so a run that failed is
+  # caught up by the next. It reads nothing from the vault, and refuses before
+  # signing in if any published question has no answer. It prints counts and
+  # ids, never an answer: this repository's logs are public. Every run writes one
+  # `ops/vault-seed` record, so every run proves it can write.
+  vault:
+    name: Seed the answer vault
     needs: [plan, verify, e2e, rules]
     if: >-
       ${{ !cancelled()
       && github.ref == 'refs/heads/master'
       && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
       && needs.rules.result == 'success' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      # The OIDC token Google's pool checks, as in `rules`. A different service
+      # account: this one can write Firestore data and cannot publish rules.
+      id-token: write
+    concurrency:
+      group: firebase-vault
+      cancel-in-progress: false
+    steps:
+      # The repository is public, so the two fetches below need no token, and
+      # none is left in .git/config for later steps to read.
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+
+      - name: Fetch the live commit
+        run: |
+          git fetch --no-tags --depth=1 origin gh-pages:refs/remotes/origin/gh-pages
+          live=$(git log -1 --format=%B origin/gh-pages | sed -n 's/^Deploy \([0-9a-f]\{40\}\)$/\1/p')
+          if [ -z "$live" ]; then echo "gh-pages does not name a live commit"; exit 1; fi
+          git fetch --no-tags --depth=1 origin "$live"
+
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      # No install scripts: see the head of this file.
+      - run: npm ci --ignore-scripts
+
+      # Every check, and the count of what would be written, before any
+      # credential exists in this job.
+      - name: Check the answers
+        run: npx tsx scripts/vault-ci.ts --dry-run
+
+      - uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3.0.0
+        with:
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_VAULT_SERVICE_ACCOUNT }}
+
+      - name: Write new and changed answers
+        run: npx tsx scripts/vault-ci.ts --project quiz-d686e
+
+  deploy:
+    name: Publish to gh-pages
+    # After `rules` and `vault`: see those jobs. A site never goes live ahead
+    # of the rules it needs or the answers its packs ask for. Since both run
+    # only on `master`, so does this, a manual run included. Until W2 a
+    # workflow_dispatch from any other branch could publish that branch's site,
+    # which is the drift this file exists to stop.
+    needs: [plan, verify, e2e, rules, vault]
+    if: >-
+      ${{ !cancelled()
+      && github.ref == 'refs/heads/master'
+      && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+      && needs.rules.result == 'success'
+      && needs.vault.result == 'success' }}
     runs-on: ubuntu-latest
     permissions:
       # The repository default is read-only, so this is not decoration: without

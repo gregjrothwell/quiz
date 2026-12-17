@@ -3,6 +3,7 @@ import { join, resolve } from 'node:path';
 import { describe, expect, test } from 'vitest';
 import {
   ANSWERS_DIR,
+  deployedCommit,
   diffAnswers,
   filesTouched,
   formatAnswers,
@@ -134,5 +135,15 @@ describe('filesTouched', () => {
 describe('formatAnswers', () => {
   test('sorts keys and ends with a newline', () => {
     expect(formatAnswers({ b: '2', a: '1' })).toBe('{\n "a": "1",\n "b": "2"\n}\n');
+  });
+});
+
+describe('deployedCommit', () => {
+  test("reads the sha from CI's gh-pages message, and nothing else", () => {
+    const sha = '1a1b26978b26aef66e758caaf00239df180e4259';
+    expect(deployedCommit(`Deploy ${sha}\n`)).toBe(sha);
+    expect(deployedCommit('Updates')).toBeNull();
+    expect(deployedCommit(`Deploy ${sha.slice(0, 7)}`)).toBeNull();
+    expect(deployedCommit(`Deploy ${sha} by hand`)).toBeNull();
   });
 });

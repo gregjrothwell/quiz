@@ -130,6 +130,16 @@ export async function readPackAnswers(name: string, dir: string = ANSWERS_DIR): 
   return raw === null ? {} : (JSON.parse(raw) as Answers);
 }
 
+/**
+ * The source commit of what is live. CI's Publish step commits each deploy to
+ * gh-pages as `Deploy <sha>` (.github/workflows/ci.yml); anything else means
+ * the branch was written some other way, and a seed must not guess.
+ */
+export function deployedCommit(message: string): string | null {
+  const match = /^Deploy ([0-9a-f]{40})$/.exec(message.trim());
+  return match?.[1] ?? null;
+}
+
 /** Every file under `content/answers/`, by name without `.json`. */
 export async function readAnswerFiles(dir: string = ANSWERS_DIR): Promise<Record<string, Answers>> {
   const files: Record<string, Answers> = {};
