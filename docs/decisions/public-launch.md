@@ -1,6 +1,6 @@
 # Public launch — the plan of record
 
-> **Owner: Greg Rothwell. Last updated: 15 December 2026. Budget: 250 lines.**
+> **Owner: Greg Rothwell. Last updated: 17 December 2026. Budget: 250 lines.**
 > **Status: PLAN, decided 15 December 2026.** Jira epic **PROJ-225**. Greg answered all 27 calls of the
 > production review (a private page: https://claude.ai/artifact/6EZucYiUqYa31ASkkgBeVd), then four on the site
 > move (https://claude.ai/artifact/2tpJst85YfS6VEow4rvwuF), then three on an office edition
@@ -81,7 +81,7 @@ The one-off fold scripts are in `.cache/production-review/` (gitignored), with t
 | D23 | Questions as data | Phase 1, in this repo (D34) |
 | D24 | Who checks content | **Greg owns content and stops playing blind** |
 | D25 | Private repo, Cloudflare | **Start of phase 2, on the final name** (amended the same evening, below) |
-| D26 | Tracing | Sentry, report-a-problem, uptime check, weekly ops email, cookie-free analytics, phase 1 |
+| D26 | Tracing | Sentry, report-a-problem, uptime check, weekly ops email, cookie-free analytics, phase 1. **Amended 17 Dec** ([`tracing.md`](tracing.md)): Sentry to phase 5, analytics to phase 2 with the move; alerts by a red scheduled run; PROJ-242, built later |
 | D27 | Money | Free first; a host plan and an event pass once **25 groups we did not invite** each play two weeks running, or a monthly bill passes a backstop set at phase 5 |
 | D28 | Sharing | All five points (phase 4) |
 | D29 | Marketing | Friendly groups, then about £250 over four weeks, after phase 4 |
@@ -164,11 +164,11 @@ Each ships on its own; sizes are estimates. About 25–37 sessions.
 
 | Phase | Ticket | What | Size |
 |---|---|---|---|
-| 1 · Plumbing | PROJ-226 | PROJ-221 (Vite CVE, **live 15 Dec**, #226); PROJ-201; six-character codes; room lock; Beat the Chaser and The Double on the game record; questions as data, in this repo (**built 17 Dec**, PROJ-241, [`questions-as-data.md`](questions-as-data.md)); Sentry, report-a-problem, uptime, weekly ops email, analytics. No Blaze | 6–9 |
-| 2 · Two editions, then groups | PROJ-227 | Name, domain and register check first; the public Firebase project (App Check, sign-in, CI's keyless trust); edition settings and two deploys; public edition on Cloudflare; office build to `gregjrothwell.github.io/quiz/`; the repo private; owner sign-in; groups, invite links, co-hosts; teams; rolling seasons; per-group history, board, votes; the office a group in its own project | 9–13 |
+| 1 · Plumbing | PROJ-226 | PROJ-221 (Vite CVE, **live 15 Dec**, #226); PROJ-201; six-character codes; room lock; Beat the Chaser and The Double on the game record; questions as data, in this repo (**built 17 Dec**, PROJ-241, [`questions-as-data.md`](questions-as-data.md)); report-a-problem, uptime, weekly ops summary and alerts (decided 17 Dec, built later: PROJ-242). No Blaze | 6–9 |
+| 2 · Two editions, then groups | PROJ-227 | Name, domain and register check first; the public Firebase project (App Check, sign-in, CI's keyless trust); edition settings and two deploys; public edition on Cloudflare; office build to `gregjrothwell.github.io/quiz/`; the repo private; owner sign-in; groups, invite links, co-hosts; teams; rolling seasons; per-group history, board, votes; the office a group in its own project; Cloudflare Web Analytics (D26, moved 17 Dec) | 9–13 |
 | 3 · Public content | PROJ-228 | D7–D14 and D24 in the public edition's pack list; renames on the register check; first drawn film and TV round | 3–4, plus drawing |
 | 4 · Public shell | PROJ-229 | Landing page; five sharing points; privacy, terms, deletion, age line, name filter; phone pass; accessibility audit; office copy out | 4–6 |
-| 5 · Soft launch | PROJ-230 | Blaze on the public project, alerts, room cap, the bill backstop; 5–10 friendly groups; the £250 test | 3–5 |
+| 5 · Soft launch | PROJ-230 | Blaze on the public project, alerts, room cap, the bill backstop; 5–10 friendly groups; the £250 test; Sentry (D26, moved 17 Dec) | 3–5 |
 | 6 · Money | PROJ-231 | Host plan and event pass, on D27's trigger | later |
 
 **Phase 1's order**: PROJ-221 first (small, a security fix); then the rules work (PROJ-201, codes, the
