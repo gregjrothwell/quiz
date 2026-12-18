@@ -18,8 +18,7 @@ export interface Update {
 
 export const UPDATES: readonly Update[] = [
   {
-    // Set to the go-live day (PROJ-245), with NEW_UNTIL fourteen days on.
-    date: '2026-12-21',
+    date: '2026-12-18',
     lines: [
       'New for Christmas: the Full Fat Quiz of the Year 2026. 167 questions on the year we had, from January to mid-December, asked a month at a time in order, on a Christmas set. It is the first card in the lobby.',
     ],
