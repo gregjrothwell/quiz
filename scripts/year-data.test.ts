@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { checkEntry, checkYear, YEAR_MIN_DECEMBER, YEAR_MIN_PER_MONTH, type YearEntry } from './year-data';
+import { checkEntry, checkYear, loadYear, YEAR_MIN_DECEMBER, YEAR_MIN_PER_MONTH, type YearEntry } from './year-data';
 import { buildYearPack } from './write-year-pack';
 
 /*
@@ -170,5 +170,12 @@ describe('buildYearPack', () => {
       expect(question.options).toContain(answers[question.id]);
     }
     expect(JSON.stringify(pack)).not.toMatch(/eventDate|sources|bbc\.co\.uk/);
+  });
+});
+
+describe('the real pack — A1, A2, A8', () => {
+  test('every question in scripts/year-2026 meets every rule, and every month its floor', () => {
+    // Slugs and rule names only, so a failure here spoils nothing.
+    expect(checkYear(loadYear())).toEqual([]);
   });
 });

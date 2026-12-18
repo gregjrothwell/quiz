@@ -41,6 +41,7 @@
   ],
   [
     "e2e/round-end.spec.ts",
-    "e2e/room-lock.spec.ts"
+    "e2e/room-lock.spec.ts",
+    "e2e/quiz-of-the-year.spec.ts"
   ]
 ]

@@ -199,6 +199,10 @@
       {
         "url": "https://www.skysports.com/news/13615555/womens-world-cup-uk-announced-as-2035-hosts-as-costa-rica-jamaica-mexico-and-usa-host-in-2031",
         "publisher": "Sky Sports"
+      },
+      {
+        "url": "https://inside.fifa.com/en/news/extraordinary-congress-appoints-hosts-2031-2035-womens-world-cup",
+        "publisher": "FIFA"
       }
     ],
     "checked": "2026-12-18"
@@ -238,6 +242,10 @@
     "sources": [
       {
         "url": "https://www.ofgem.gov.uk/press-release/energy-price-cap-rise-26-january-2027",
+        "publisher": "Ofgem"
+      },
+      {
+        "url": "https://www.ofgem.gov.uk/publications/changes-energy-price-cap-between-1-january-and-31-march-2027",
         "publisher": "Ofgem"
       }
     ],

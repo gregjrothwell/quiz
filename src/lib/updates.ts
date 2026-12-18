@@ -18,6 +18,13 @@ export interface Update {
 
 export const UPDATES: readonly Update[] = [
   {
+    // Set to the go-live day (PROJ-245), with NEW_UNTIL fourteen days on.
+    date: '2026-12-21',
+    lines: [
+      'New for Christmas: the Full Fat Quiz of the Year 2026. 167 questions on the year we had, from January to mid-December, asked a month at a time in order, on a Christmas set. It is the first card in the lobby.',
+    ],
+  },
+  {
     date: '2026-12-16',
     lines: [
       'Fresh questions in five rounds. Fine Art has 152 paintings, up from 49, with some properly hard ones at last. On the box has 534 stills, up from 445. Catchphrase has 323 puzzles, up from 284. Blankety Blank has 202, up from 148. Theme Tunes has 114, up from 109.',
