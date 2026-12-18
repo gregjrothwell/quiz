@@ -1,0 +1,338 @@
+[
+  {
+    "slug": "y26-02-01",
+    "question": "Which skeleton racer won Team GB's first medal of the Milan Cortina Winter Olympics, taking gold?",
+    "correct": "Matt Weston",
+    "incorrect": [
+      "Dom Parsons",
+      "Dave Ryding",
+      "Zoe Atkin"
+    ],
+    "difficulty": "easy",
+    "topic": "sport",
+    "eventDate": "2026-02-13",
+    "sources": [
+      {
+        "url": "https://www.thestar.com.my/sport/others/2026/02/14/olympics-skeleton-dominant-weston-powers-to-britain039s-first-gold-of-the-games",
+        "publisher": "Reuters"
+      },
+      {
+        "url": "https://www.skysports.com/more-sports/olympics/news/30787/13508008/winter-olympics-2026-matt-weston-and-tabby-stoecker-win-mixed-team-skeleton-gold-for-team-gb",
+        "publisher": "Sky Sports"
+      }
+    ],
+    "checked": "2026-12-18"
+  },
+  {
+    "slug": "y26-02-02",
+    "question": "Which party won the Gorton and Denton by-election, pushing Labour into third place?",
+    "correct": "Green Party",
+    "incorrect": [
+      "Reform UK",
+      "Conservatives",
+      "Liberal Democrats"
+    ],
+    "difficulty": "easy",
+    "topic": "politics",
+    "eventDate": "2026-02-26",
+    "sources": [
+      {
+        "url": "https://electionresults.parliament.uk/elections/4531",
+        "publisher": "UK Parliament"
+      },
+      {
+        "url": "https://www.aljazeera.com/amp/news/2026/2/27/green-party-wins-uk-by-election-in-blow-to-labour-pm-starmer",
+        "publisher": "Al Jazeera"
+      }
+    ],
+    "checked": "2026-12-18"
+  },
+  {
+    "slug": "y26-02-03",
+    "question": "Who won both Artist of the Year and Album of the Year at the first BRIT Awards held outside London?",
+    "correct": "Olivia Dean",
+    "incorrect": [
+      "Sam Fender",
+      "Lola Young",
+      "Lily Allen"
+    ],
+    "difficulty": "easy",
+    "topic": "music",
+    "eventDate": "2026-02-28",
+    "sources": [
+      {
+        "url": "https://officialcharts.com/chart-news/brit-awards-2026-winners-list/",
+        "publisher": "Official Charts"
+      },
+      {
+        "url": "https://www.musicweek.com/public_html/index.php/media/read/olivia-dean-wins-four-brit-awards-7-key-moments-from-inaugural-co-op-live-ceremony-in-manchester/093661",
+        "publisher": "Music Week"
+      }
+    ],
+    "checked": "2026-12-18"
+  },
+  {
+    "slug": "y26-02-04",
+    "question": "Which couple won Love Island All Stars on ITV, taking the £50,000 prize?",
+    "correct": "Samie and Ciaran",
+    "incorrect": [
+      "Millie and Zac",
+      "Leanne and Scott",
+      "Lucinda and Sean"
+    ],
+    "difficulty": "easy",
+    "topic": "tv",
+    "eventDate": "2026-02-23",
+    "sources": [
+      {
+        "url": "https://www.capitalfm.com/news/tv-film/love-island/all-stars-series-three-winners/",
+        "publisher": "Capital FM"
+      },
+      {
+        "url": "https://www.heart.co.uk/showbiz/tv-movies/love-island/love-island-all-stars-2026-winners-revealed-samie-elishi-ciaran-davies/",
+        "publisher": "Heart"
+      }
+    ],
+    "checked": "2026-12-18"
+  },
+  {
+    "slug": "y26-02-05",
+    "question": "Halifax said the average UK house price had topped which figure for the first time?",
+    "correct": "£300,000",
+    "incorrect": [
+      "£250,000",
+      "£350,000",
+      "£400,000"
+    ],
+    "difficulty": "easy",
+    "topic": "money",
+    "eventDate": "2026-02-06",
+    "sources": [
+      {
+        "url": "https://www.gbnews.com/money/uk-average-house-prices-top-300k-first-time-halifax-announces",
+        "publisher": "GB News"
+      },
+      {
+        "url": "https://www.mortgagesolutions.co.uk/news/2026/02/06/average-house-prices-in-the-uk-rise-above-300k-for-first-time-halifax/",
+        "publisher": "Mortgage Solutions"
+      }
+    ],
+    "checked": "2026-12-18"
+  },
+  {
+    "slug": "y26-02-06",
+    "question": "What was the score when Scotland beat England at Murrayfield to regain the Calcutta Cup?",
+    "correct": "31-20",
+    "incorrect": [
+      "27-20",
+      "31-27",
+      "24-20"
+    ],
+    "difficulty": "medium",
+    "topic": "sport",
+    "eventDate": "2026-02-14",
+    "sources": [
+      {
+        "url": "https://www.skysports.com/rugby-union/news/12321/13507542/scotland-31-20-england-calcutta-cup-regained-as-murrayfield-misery-continues",
+        "publisher": "Sky Sports"
+      },
+      {
+        "url": "https://scottishrugby.org/news-and-features/match-report-scotland-31-20-england/",
+        "publisher": "Scottish Rugby"
+      }
+    ],
+    "checked": "2026-12-18"
+  },
+  {
+    "slug": "y26-02-07",
+    "question": "Which YouTuber and electronic musician was named as the UK's act for Eurovision 2026?",
+    "correct": "Look Mum No Computer",
+    "incorrect": [
+      "Sam Ryder",
+      "Mae Muller",
+      "Remember Monday"
+    ],
+    "difficulty": "medium",
+    "topic": "music",
+    "eventDate": "2026-02-17",
+    "sources": [
+      {
+        "url": "https://www.itv.com/news/meridian/2026-02-17/youtuber-and-experimental-singer-songwriter-named-as-uk-eurovision-entry",
+        "publisher": "ITV News"
+      },
+      {
+        "url": "https://officialcharts.com/chart-news/look-mum-no-computer-eurovision-2026-uk-represent-who-when/",
+        "publisher": "Official Charts"
+      }
+    ],
+    "checked": "2026-12-18"
+  },
+  {
+    "slug": "y26-02-08",
+    "question": "Which snooker player and commentator, a co-host of Big Break, died aged 79?",
+    "correct": "John Virgo",
+    "incorrect": [
+      "Dennis Taylor",
+      "Steve Davis",
+      "John Parrott"
+    ],
+    "difficulty": "medium",
+    "topic": "deaths",
+    "eventDate": "2026-02-04",
+    "sources": [
+      {
+        "url": "https://www.skysports.com/more-sports/snooker/news/12243/13503096/john-virgo-snooker-great-passes-away-at-the-age-of-79-world-snooker-announce",
+        "publisher": "Sky Sports"
+      },
+      {
+        "url": "https://www.rte.ie/sport/snooker/2026/0204/1556683-former-snooker-player-broadcaster-virgo-dies-aged-79",
+        "publisher": "RTÉ"
+      }
+    ],
+    "checked": "2026-12-18"
+  },
+  {
+    "slug": "y26-02-09",
+    "question": "Oatly lost a Supreme Court case over a trade mark slogan that used which dairy word?",
+    "correct": "Milk",
+    "incorrect": [
+      "Cream",
+      "Butter",
+      "Cheese"
+    ],
+    "difficulty": "medium",
+    "topic": "viral",
+    "eventDate": "2026-02-11",
+    "sources": [
+      {
+        "url": "https://www.supremecourt.uk/cases/press-summary/uksc-2025-0004",
+        "publisher": "UK Supreme Court"
+      },
+      {
+        "url": "https://ukhumanrightsblog.com/2026/02/12/do-oat-stalks-have-udders-consumer-confusion-in-the-supreme-court/",
+        "publisher": "UK Human Rights Blog"
+      }
+    ],
+    "checked": "2026-12-18"
+  },
+  {
+    "slug": "y26-02-11",
+    "question": "What did the King approve an extra bank holiday in Scotland on 15 June to mark?",
+    "correct": "Scotland at the men's World Cup",
+    "incorrect": [
+      "Glasgow hosting the Commonwealth Games",
+      "Scotland winning the Six Nations",
+      "A royal jubilee"
+    ],
+    "difficulty": "medium",
+    "topic": "royals",
+    "eventDate": "2026-02-05",
+    "sources": [
+      {
+        "url": "https://www.gov.scot/news/world-cup-bank-holiday-confirmed/",
+        "publisher": "Scottish Government"
+      },
+      {
+        "url": "https://www.gbnews.com/royal/king-charles-bank-holiday-world-cup-summer-uk",
+        "publisher": "GB News"
+      }
+    ],
+    "checked": "2026-12-18"
+  },
+  {
+    "slug": "y26-02-12",
+    "question": "By roughly what percentage did Ofgem say the energy price cap would fall from April?",
+    "correct": "7%",
+    "incorrect": [
+      "3%",
+      "12%",
+      "15%"
+    ],
+    "difficulty": "medium",
+    "topic": "money",
+    "eventDate": "2026-02-25",
+    "sources": [
+      {
+        "url": "https://www.ofgem.gov.uk/press-release/energy-price-cap-will-fall-7-april",
+        "publisher": "Ofgem"
+      },
+      {
+        "url": "https://www.lbc.co.uk/article/99c4789957c8405c8c5de2b2f94dbe38-5HjdTTf_2/",
+        "publisher": "LBC"
+      }
+    ],
+    "checked": "2026-12-18"
+  },
+  {
+    "slug": "y26-02-13",
+    "question": "Who won the Leading Actor BAFTA, as well as the Rising Star award, in February?",
+    "correct": "Robert Aramayo",
+    "incorrect": [
+      "Timothée Chalamet",
+      "Michael B. Jordan",
+      "Leonardo DiCaprio"
+    ],
+    "difficulty": "hard",
+    "topic": "film",
+    "eventDate": "2026-02-22",
+    "sources": [
+      {
+        "url": "https://www.bfi.org.uk/news/baftas-2026-winners-full",
+        "publisher": "BFI"
+      },
+      {
+        "url": "https://www.screendaily.com/news/baftas-2026-one-battle-after-another-sinners-robert-aramayo-lead-winners/5214152.article",
+        "publisher": "Screen Daily"
+      }
+    ],
+    "checked": "2026-12-18"
+  },
+  {
+    "slug": "y26-02-14",
+    "question": "Which renewable source powers the UK's first plant of its kind, switched on near Redruth in Cornwall?",
+    "correct": "Geothermal heat",
+    "incorrect": [
+      "Tidal power",
+      "Wave power",
+      "Biomass"
+    ],
+    "difficulty": "hard",
+    "topic": "science",
+    "eventDate": "2026-02-26",
+    "sources": [
+      {
+        "url": "https://businessgreen.com/news/4526196/constant-energy-source-beneath-feet-pioneering-geothermal-power-plant-cornwall",
+        "publisher": "BusinessGreen"
+      },
+      {
+        "url": "https://www.power-technology.com/news/uks-first-geothermal-plant-powers-up/",
+        "publisher": "Power Technology"
+      }
+    ],
+    "checked": "2026-12-18"
+  },
+  {
+    "slug": "y26-02-15",
+    "question": "How did the Bank of England's rate-setters vote when they held Bank Rate at 3.75%?",
+    "correct": "5-4",
+    "incorrect": [
+      "9-0",
+      "7-2",
+      "6-3"
+    ],
+    "difficulty": "hard",
+    "topic": "money",
+    "eventDate": "2026-02-05",
+    "sources": [
+      {
+        "url": "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/february-2026",
+        "publisher": "Bank of England"
+      },
+      {
+        "url": "https://www.rte.ie/news/business/2026/0205/1556863-bank-of-england-rates-meeting",
+        "publisher": "RTÉ"
+      }
+    ],
+    "checked": "2026-12-18"
+  }
+]

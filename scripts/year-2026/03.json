@@ -1,0 +1,338 @@
+[
+  {
+    "slug": "y26-03-01",
+    "question": "Which club beat Arsenal 2-0 in the Carabao Cup final at Wembley?",
+    "correct": "Manchester City",
+    "incorrect": [
+      "Liverpool",
+      "Chelsea",
+      "Newcastle United"
+    ],
+    "difficulty": "easy",
+    "topic": "sport",
+    "eventDate": "2026-03-22",
+    "sources": [
+      {
+        "url": "https://www.rte.ie/sport/soccer/2026/0322/1564631-oreilly-brace-sinks-arsenal-as-city-take-carabao-crown",
+        "publisher": "RTÉ"
+      },
+      {
+        "url": "https://www.pbs.org/newshour/amp/world/manchester-city-beats-arsenal-2-0-in-english-league-cup-final-win",
+        "publisher": "Associated Press"
+      }
+    ],
+    "checked": "2026-12-18"
+  },
+  {
+    "slug": "y26-03-02",
+    "question": "Italy's first-ever Six Nations win over which team came at the Stadio Olimpico in Rome?",
+    "correct": "England",
+    "incorrect": [
+      "France",
+      "Scotland",
+      "Wales"
+    ],
+    "difficulty": "easy",
+    "topic": "sport",
+    "eventDate": "2026-03-07",
+    "sources": [
+      {
+        "url": "https://www.skysports.com/rugby-union/news/12333/13516540/italy-23-18-england-azzurri-claim-first-ever-victory-over-england-in-six-nations-to-pile-misery-on-steve-borthwicks-men",
+        "publisher": "Sky Sports"
+      },
+      {
+        "url": "https://www.rte.ie/sport/six-nations/2026/0307/1562123-sensational-italy-claim-historic-victory-over-england",
+        "publisher": "RTÉ"
+      }
+    ],
+    "checked": "2026-12-18"
+  },
+  {
+    "slug": "y26-03-03",
+    "question": "Dame Sarah Mullally was installed at Canterbury Cathedral as the first woman to hold which office?",
+    "correct": "Archbishop of Canterbury",
+    "incorrect": [
+      "Dean of Canterbury",
+      "Archbishop of York",
+      "Chaplain to the King"
+    ],
+    "difficulty": "easy",
+    "topic": "news",
+    "eventDate": "2026-03-25",
+    "sources": [
+      {
+        "url": "https://www.anglicancommunion.org/installation-of-the-archbishop-of-canterbury/",
+        "publisher": "Anglican Communion Office"
+      },
+      {
+        "url": "https://www.aljazeera.com/news/2026/3/26/sarah-mullally-enthroned-as-first-female-archbishop-of-canterbury",
+        "publisher": "Al Jazeera"
+      }
+    ],
+    "checked": "2026-12-18"
+  },
+  {
+    "slug": "y26-03-04",
+    "question": "Jessie Buckley won the Oscar for Best Actress for which film?",
+    "correct": "Hamnet",
+    "incorrect": [
+      "Sinners",
+      "Marty Supreme",
+      "Sentimental Value"
+    ],
+    "difficulty": "easy",
+    "topic": "film",
+    "eventDate": "2026-03-15",
+    "sources": [
+      {
+        "url": "https://www.irishtimes.com/culture/film/2026/03/16/oscars-2026-full-list-of-winners-including-jessie-buckley-and-richard-baneham/",
+        "publisher": "The Irish Times"
+      },
+      {
+        "url": "https://www.aljazeera.com/news/2026/3/16/oscars-2026-full-list-of-winners",
+        "publisher": "Al Jazeera"
+      }
+    ],
+    "checked": "2026-12-18"
+  },
+  {
+    "slug": "y26-03-05",
+    "question": "Which British driver won the season-opening Australian Grand Prix for Mercedes?",
+    "correct": "George Russell",
+    "incorrect": [
+      "Lando Norris",
+      "Lewis Hamilton",
+      "Oliver Bearman"
+    ],
+    "difficulty": "easy",
+    "topic": "sport",
+    "eventDate": "2026-03-08",
+    "sources": [
+      {
+        "url": "https://www.formula1.com/en/latest/article/russell-wins-action-packed-australian-gp-from-antonelli-as-mercedes-secure-1.4WRxPAtF4dFtrKCsWIiQX2",
+        "publisher": "Formula 1"
+      },
+      {
+        "url": "https://www.skysports.com/f1/news/12433/13516642/australian-grand-prix-george-russell-wins-f1-2026-season-opener-for-mercedes-after-gripping-early-charles-leclerc-fight",
+        "publisher": "Sky Sports"
+      }
+    ],
+    "checked": "2026-12-18"
+  },
+  {
+    "slug": "y26-03-06",
+    "question": "Which team won the 2026 men's Six Nations after beating England 48-46 on the final day?",
+    "correct": "France",
+    "incorrect": [
+      "Ireland",
+      "Scotland",
+      "Italy"
+    ],
+    "difficulty": "medium",
+    "topic": "sport",
+    "eventDate": "2026-03-14",
+    "sources": [
+      {
+        "url": "https://www.skysports.com/rugby-union/news/12321/13519954/six-nations-2026-review-frances-winning-contradictions-englands-optimistic-loss-scotlands-eternal-issue-wales-relief-and-irelands-slip-up",
+        "publisher": "Sky Sports"
+      },
+      {
+        "url": "https://www.rugbyworld.com/tournaments/rugby-six-nations/six-nations-winners-106318",
+        "publisher": "Rugby World"
+      }
+    ],
+    "checked": "2026-12-18"
+  },
+  {
+    "slug": "y26-03-07",
+    "question": "Which programme led the nominations for the 2026 BAFTA TV Awards?",
+    "correct": "Adolescence",
+    "incorrect": [
+      "A Thousand Blows",
+      "Andor",
+      "Trespasses"
+    ],
+    "difficulty": "medium",
+    "topic": "tv",
+    "eventDate": "2026-03-24",
+    "sources": [
+      {
+        "url": "https://www.bafta.org/media-centre/press-releases/nominations-tv-craft-and-tv-2026/",
+        "publisher": "BAFTA"
+      },
+      {
+        "url": "https://www.irishtimes.com/culture/tv-radio/2026/03/24/bafta-tv-awards-2026-graham-norton-and-philippa-dunne-lead-irish-nominees/",
+        "publisher": "The Irish Times"
+      }
+    ],
+    "checked": "2026-12-18"
+  },
+  {
+    "slug": "y26-03-08",
+    "question": "Matt Brittin, confirmed as the next BBC Director-General, previously held a senior job at which company?",
+    "correct": "Google",
+    "incorrect": [
+      "Meta",
+      "Amazon",
+      "Microsoft"
+    ],
+    "difficulty": "medium",
+    "topic": "news",
+    "eventDate": "2026-03-25",
+    "sources": [
+      {
+        "url": "https://www.rte.ie/news/2026/0325/1565162-bbc-director-general",
+        "publisher": "RTÉ"
+      },
+      {
+        "url": "https://www.irishexaminer.com/world/arid-41816597.html",
+        "publisher": "Irish Examiner"
+      }
+    ],
+    "checked": "2026-12-18"
+  },
+  {
+    "slug": "y26-03-09",
+    "question": "What is the title of Harry Styles' fourth solo album, released in March?",
+    "correct": "Kiss All the Time. Disco, Occasionally.",
+    "incorrect": [
+      "Love All the Time. Disco, Occasionally.",
+      "Kiss All the Time. Pop, Sometimes.",
+      "Dance All the Time. Disco, Mostly."
+    ],
+    "difficulty": "medium",
+    "topic": "music",
+    "eventDate": "2026-03-06",
+    "sources": [
+      {
+        "url": "https://www.npr.org/2026/03/19/nx-s1-5752356/harry-styles-kiss-all-the-time-disco-occasionally-charts",
+        "publisher": "NPR"
+      },
+      {
+        "url": "https://www.musicweek.com/labels/read/harry-styles-does-chart-double-with-huge-sales-and-helps-uk-acts-to-best-no-1-run-in-a-decade/093762",
+        "publisher": "Music Week"
+      }
+    ],
+    "checked": "2026-12-18"
+  },
+  {
+    "slug": "y26-03-10",
+    "question": "What is the title of the song Look Mum No Computer will perform for the UK at Eurovision?",
+    "correct": "Eins, Zwei, Drei",
+    "incorrect": [
+      "Synthesise Me",
+      "Beep Boop Baby",
+      "Wires and Wonder"
+    ],
+    "difficulty": "medium",
+    "topic": "music",
+    "eventDate": "2026-03-02",
+    "sources": [
+      {
+        "url": "https://officialcharts.com/chart-news/eurovision-2026-look-mum-no-computer-eins-zwei-drei-listen-united-kingdom/",
+        "publisher": "Official Charts"
+      },
+      {
+        "url": "https://www.hellorayo.co.uk/downtown/uk/news/uk-eurovision-song-named",
+        "publisher": "Hits Radio"
+      }
+    ],
+    "checked": "2026-12-18"
+  },
+  {
+    "slug": "y26-03-11",
+    "question": "The Bank of England said its next banknote series would drop historical figures in favour of what?",
+    "correct": "UK wildlife",
+    "incorrect": [
+      "Famous buildings",
+      "Great inventions",
+      "Landmark bridges"
+    ],
+    "difficulty": "medium",
+    "topic": "money",
+    "eventDate": "2026-03-11",
+    "sources": [
+      {
+        "url": "https://www.bankofengland.co.uk/news/2026/march/wildlife-feature-on-next-series-of-banknotes",
+        "publisher": "Bank of England"
+      },
+      {
+        "url": "https://news.stv.tv/world/historical-figures-on-banknotes-to-be-replaced-with-british-wildlife",
+        "publisher": "STV News"
+      }
+    ],
+    "checked": "2026-12-18"
+  },
+  {
+    "slug": "y26-03-12",
+    "question": "At Seven Sisters in March, the King inaugurated a trail named after him. What is it?",
+    "correct": "A walking path around England's coast",
+    "incorrect": [
+      "A cycle route across Britain",
+      "A canal towpath network",
+      "A heritage railway line"
+    ],
+    "difficulty": "medium",
+    "topic": "royals",
+    "eventDate": "2026-03-19",
+    "sources": [
+      {
+        "url": "https://www.gov.uk/government/news/king-charles-iii-england-coast-path-inaugurated-with-royal-visit",
+        "publisher": "GOV.UK"
+      },
+      {
+        "url": "https://www.aol.com/news/stretching-2-689-miles-worlds-023607469.html",
+        "publisher": "The Independent"
+      }
+    ],
+    "checked": "2026-12-18"
+  },
+  {
+    "slug": "y26-03-13",
+    "question": "Wales snapped a losing run of how many Six Nations matches by beating Italy in Cardiff?",
+    "correct": "15",
+    "incorrect": [
+      "10",
+      "12",
+      "18"
+    ],
+    "difficulty": "hard",
+    "topic": "sport",
+    "eventDate": "2026-03-14",
+    "sources": [
+      {
+        "url": "https://www.skysports.com/rugby-union/wales-vs-italy/report/110517",
+        "publisher": "Sky Sports"
+      },
+      {
+        "url": "https://www.rte.ie/sport/rugby/2026/0314/1563392-wales-lengthy-losing-streak-ends-against-italy",
+        "publisher": "RTÉ"
+      }
+    ],
+    "checked": "2026-12-18"
+  },
+  {
+    "slug": "y26-03-14",
+    "question": "Which German publisher agreed to buy the Telegraph newspapers for £575m?",
+    "correct": "Axel Springer",
+    "incorrect": [
+      "Bertelsmann",
+      "Burda",
+      "Funke"
+    ],
+    "difficulty": "hard",
+    "topic": "money",
+    "eventDate": "2026-03-06",
+    "sources": [
+      {
+        "url": "https://www.irishtimes.com/business/2026/03/06/axel-springer-buys-telegraph-in-575m-deal",
+        "publisher": "The Irish Times"
+      },
+      {
+        "url": "https://pressgazette.co.uk/news/axel-springer-ousts-dmgt-with-deal-to-buy-telegraph-for-575m/",
+        "publisher": "Press Gazette"
+      }
+    ],
+    "checked": "2026-12-18"
+  }
+]
