@@ -1,0 +1,310 @@
+[
+  {
+    "slug": "y26-11-01",
+    "question": "Which Mercedes driver became Formula 1's youngest ever world champion, clinching the title at the Mexican Grand Prix?",
+    "correct": "Kimi Antonelli",
+    "incorrect": [
+      "George Russell",
+      "Lewis Hamilton",
+      "Max Verstappen"
+    ],
+    "difficulty": "medium",
+    "topic": "sport",
+    "eventDate": "2026-11-01",
+    "sources": [
+      {
+        "url": "https://www.irishnews.com/sport/motorsport/kimi-antonelli-crowned-f1-world-champion-after-third-place-finish-in-mexico-K36UVVETNVLWJPHBXJN4P6K6RM/",
+        "publisher": "Irish News"
+      }
+    ],
+    "checked": "2026-12-18"
+  },
+  {
+    "slug": "y26-11-02",
+    "question": "Which adventurer returned to Hull after walking around the world for 28 years?",
+    "correct": "Karl Bushby",
+    "incorrect": [
+      "Ranulph Fiennes",
+      "Bear Grylls",
+      "Ed Stafford"
+    ],
+    "difficulty": "medium",
+    "topic": "news",
+    "eventDate": "2026-11-02",
+    "sources": [
+      {
+        "url": "https://mymodernmet.com/karl-bushby-arrives-home/",
+        "publisher": "My Modern Met"
+      },
+      {
+        "url": "https://www.irishnews.com/news/uk/adventurer-karl-bushby-48-hours-away-from-completing-epic-28-year-journey-4MUVZ2T7FFIQ7D3MD2RQX5VWPQ/",
+        "publisher": "Irish News"
+      }
+    ],
+    "checked": "2026-12-18"
+  },
+  {
+    "slug": "y26-11-03",
+    "question": "Collins Dictionary chose which slang word, meaning to outshine someone, as its Word of the Year?",
+    "correct": "Mogging",
+    "incorrect": [
+      "Bixie",
+      "Friendslop",
+      "Carspreading"
+    ],
+    "difficulty": "hard",
+    "topic": "viral",
+    "eventDate": "2026-11-03",
+    "sources": [
+      {
+        "url": "https://www.lbc.co.uk/article/what-mogging-mean-collins-dictionary-word-year-2026-5HjdkpS_2/",
+        "publisher": "LBC"
+      }
+    ],
+    "checked": "2026-12-18"
+  },
+  {
+    "slug": "y26-11-04",
+    "question": "Which actress stars alongside a toy dog called Pickles in the John Lewis Christmas advert?",
+    "correct": "Kristin Scott Thomas",
+    "incorrect": [
+      "Olivia Colman",
+      "Emma Thompson",
+      "Helen Mirren"
+    ],
+    "difficulty": "medium",
+    "topic": "tv",
+    "eventDate": "2026-11-03",
+    "sources": [
+      {
+        "url": "https://www.thegrocer.co.uk/news/kristin-scott-thomas-and-sam-fender-star-in-john-lewis-christmas-advert-2026/725484.article",
+        "publisher": "The Grocer"
+      }
+    ],
+    "checked": "2026-12-18"
+  },
+  {
+    "slug": "y26-11-05",
+    "question": "The Bank of England raised Bank Rate by a quarter of a point from 3.75% to what?",
+    "correct": "4%",
+    "incorrect": [
+      "3.5%",
+      "4.25%",
+      "4.5%"
+    ],
+    "difficulty": "medium",
+    "topic": "money",
+    "eventDate": "2026-11-05",
+    "sources": [
+      {
+        "url": "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/november-2026?latest=1",
+        "publisher": "Bank of England"
+      }
+    ],
+    "checked": "2026-12-18"
+  },
+  {
+    "slug": "y26-11-06",
+    "question": "Which novel won the Booker Prize, making its author, aged 81, the oldest winner?",
+    "correct": "The End of Everything",
+    "incorrect": [
+      "The Disappearers",
+      "The Things We Never Say",
+      "John of John"
+    ],
+    "difficulty": "medium",
+    "topic": "books",
+    "eventDate": "2026-11-09",
+    "sources": [
+      {
+        "url": "https://www.kuow.org/npr-news/2026-11-09/apocalyptic-sci-fi-novel-the-end-of-everything-wins-this-years-booker-prize",
+        "publisher": "NPR"
+      }
+    ],
+    "checked": "2026-12-18"
+  },
+  {
+    "slug": "y26-11-07",
+    "question": "Who was announced as the next James Bond, taking over from Daniel Craig?",
+    "correct": "Robert Pattinson",
+    "incorrect": [
+      "Aaron Taylor-Johnson",
+      "Henry Cavill",
+      "Callum Turner"
+    ],
+    "difficulty": "easy",
+    "topic": "film",
+    "eventDate": "2026-11-16",
+    "sources": [
+      {
+        "url": "https://www.heart.co.uk/showbiz/robert-pattinson-new-james-bond/",
+        "publisher": "Heart"
+      }
+    ],
+    "checked": "2026-12-18"
+  },
+  {
+    "slug": "y26-11-08",
+    "question": "Rockstar's long-awaited game, released at midnight in November, was estimated to have taken almost £2bn. What is it?",
+    "correct": "Grand Theft Auto VI",
+    "incorrect": [
+      "Red Dead Redemption 3",
+      "Max Payne 4",
+      "Bully 2"
+    ],
+    "difficulty": "easy",
+    "topic": "viral",
+    "eventDate": "2026-11-19",
+    "sources": [
+      {
+        "url": "https://www.irishnews.com/news/uk/grand-theft-auto-vi-estimated-to-rake-in-almost-2-billion-in-sales-DFG3CNFP7ZNZXDHC37CENWA6LA/",
+        "publisher": "Irish News"
+      }
+    ],
+    "checked": "2026-12-18"
+  },
+  {
+    "slug": "y26-11-09",
+    "question": "Under the Youth Experience Scheme agreed with the EU, young people can live and work in Europe for up to how long?",
+    "correct": "Three years",
+    "incorrect": [
+      "One year",
+      "Two years",
+      "Five years"
+    ],
+    "difficulty": "hard",
+    "topic": "politics",
+    "eventDate": "2026-11-20",
+    "sources": [
+      {
+        "url": "https://www.gov.uk/government/news/costs-cut-prime-minister-secures-deal-with-eu-to-cut-costs-keep-prices-down-and-create-opportunities-for-young-people-worth-up-to-17-billion-per-year",
+        "publisher": "GOV.UK"
+      }
+    ],
+    "checked": "2026-12-18"
+  },
+  {
+    "slug": "y26-11-10",
+    "question": "FIFA confirmed the UK as hosts of the 2035 Women's World Cup. How many teams will take part?",
+    "correct": "48",
+    "incorrect": [
+      "24",
+      "32",
+      "64"
+    ],
+    "difficulty": "hard",
+    "topic": "sport",
+    "eventDate": "2026-11-23",
+    "sources": [
+      {
+        "url": "https://www.skysports.com/news/13615555/womens-world-cup-uk-announced-as-2035-hosts-as-costa-rica-jamaica-mexico-and-usa-host-in-2031",
+        "publisher": "Sky Sports"
+      }
+    ],
+    "checked": "2026-12-18"
+  },
+  {
+    "slug": "y26-11-11",
+    "question": "Which discount chain, with about 600 stores, went into administration?",
+    "correct": "Poundland",
+    "incorrect": [
+      "B&M",
+      "Home Bargains",
+      "The Range"
+    ],
+    "difficulty": "easy",
+    "topic": "money",
+    "eventDate": "2026-11-25",
+    "sources": [
+      {
+        "url": "https://www.irishnews.com/news/business/poundland-falls-into-administration-with-11000-jobs-at-risk-IKGXORI7HNDTNPVTD67U7M2YJE/",
+        "publisher": "Irish News"
+      }
+    ],
+    "checked": "2026-12-18"
+  },
+  {
+    "slug": "y26-11-12",
+    "question": "Ofgem announced the energy price cap would rise by what percentage from January?",
+    "correct": "26%",
+    "incorrect": [
+      "17%",
+      "19%",
+      "33%"
+    ],
+    "difficulty": "medium",
+    "topic": "money",
+    "eventDate": "2026-11-25",
+    "sources": [
+      {
+        "url": "https://www.ofgem.gov.uk/press-release/energy-price-cap-rise-26-january-2027",
+        "publisher": "Ofgem"
+      }
+    ],
+    "checked": "2026-12-18"
+  },
+  {
+    "slug": "y26-11-13",
+    "question": "Who won The Great British Bake Off 2026?",
+    "correct": "Moyin",
+    "incorrect": [
+      "Tom",
+      "Mo",
+      "Gabe"
+    ],
+    "difficulty": "medium",
+    "topic": "tv",
+    "eventDate": "2026-11-24",
+    "sources": [
+      {
+        "url": "https://www.stylist.co.uk/entertainment/who-won-the-great-british-bake-off-2026/1129268",
+        "publisher": "Stylist"
+      },
+      {
+        "url": "https://www.stylist.co.uk/entertainment/who-left-bake-off-2026/1114740",
+        "publisher": "Stylist"
+      }
+    ],
+    "checked": "2026-12-18"
+  },
+  {
+    "slug": "y26-11-14",
+    "question": "Which band took 'Carnaval De Luz' to Number 1 on the Official Albums Chart?",
+    "correct": "U2",
+    "incorrect": [
+      "Coldplay",
+      "Oasis",
+      "Muse"
+    ],
+    "difficulty": "medium",
+    "topic": "music",
+    "eventDate": "2026-11-20",
+    "sources": [
+      {
+        "url": "https://officialcharts.com/chart-news/u2-carnaval-de-luz-number-1-album/",
+        "publisher": "Official Charts"
+      }
+    ],
+    "checked": "2026-12-18"
+  },
+  {
+    "slug": "y26-11-15",
+    "question": "The ONS said net migration fell to what figure in the year to June, the lowest since 1997 outside the pandemic?",
+    "correct": "77,000",
+    "incorrect": [
+      "104,000",
+      "148,000",
+      "204,000"
+    ],
+    "difficulty": "hard",
+    "topic": "news",
+    "eventDate": "2026-11-26",
+    "sources": [
+      {
+        "url": "https://www.irishnews.com/news/uk/net-migration-plummets-to-77000-ons-estimates-X2THNAVAQZODJDIXCZHT277MMA/",
+        "publisher": "Irish News"
+      }
+    ],
+    "checked": "2026-12-18"
+  }
+]

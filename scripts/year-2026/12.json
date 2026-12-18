@@ -1,0 +1,234 @@
+[
+  {
+    "slug": "y26-12-01",
+    "question": "Sir Michael Caine, star of Alfie and The Italian Job, died at what age?",
+    "correct": "93",
+    "incorrect": [
+      "89",
+      "91",
+      "95"
+    ],
+    "difficulty": "medium",
+    "topic": "deaths",
+    "eventDate": "2026-12-01",
+    "sources": [
+      {
+        "url": "https://www.heart.co.uk/showbiz/sir-michael-caine-tributes-death/",
+        "publisher": "Heart"
+      }
+    ],
+    "checked": "2026-12-18"
+  },
+  {
+    "slug": "y26-12-02",
+    "question": "The UK's under-16 social media ban follows the model of which country?",
+    "correct": "Australia",
+    "incorrect": [
+      "France",
+      "Denmark",
+      "New Zealand"
+    ],
+    "difficulty": "medium",
+    "topic": "news",
+    "eventDate": "2026-12-08",
+    "sources": [
+      {
+        "url": "https://ny1.com/nyc/all-boroughs/ap-top-news/2026/12/08/britain-will-ban-children-under-16-from-social-media-platforms-from-may",
+        "publisher": "Associated Press"
+      }
+    ],
+    "checked": "2026-12-18"
+  },
+  {
+    "slug": "y26-12-03",
+    "question": "The Met Office forecast which year to be the hottest on record globally?",
+    "correct": "2027",
+    "incorrect": [
+      "2026",
+      "2028",
+      "2030"
+    ],
+    "difficulty": "medium",
+    "topic": "weather",
+    "eventDate": "2026-12-10",
+    "sources": [
+      {
+        "url": "https://www.metoffice.gov.uk/about-us/news-and-media/media-centre/weather-and-climate-news/2026/2027-heading-for-a-global-temperature-record",
+        "publisher": "Met Office"
+      }
+    ],
+    "checked": "2026-12-18"
+  },
+  {
+    "slug": "y26-12-04",
+    "question": "Who won the Turner Prize, announced in Middlesbrough?",
+    "correct": "Simeon Barclay",
+    "incorrect": [
+      "Kira Freije",
+      "Marguerite Humeau",
+      "Tanoa Sasraku"
+    ],
+    "difficulty": "hard",
+    "topic": "news",
+    "eventDate": "2026-12-10",
+    "sources": [
+      {
+        "url": "https://www.tate.org.uk/press/press-releases/simeon-barclay-wins-turner-prize-2026",
+        "publisher": "Tate"
+      },
+      {
+        "url": "https://www.irishnews.com/news/uk/british-artist-simeon-barclay-wins-turner-prize-2026-Q7NOIP3BZ5IMRMPVFGH3WSMKMA/",
+        "publisher": "Irish News"
+      }
+    ],
+    "checked": "2026-12-18"
+  },
+  {
+    "slug": "y26-12-05",
+    "question": "The owners of which toy brand agreed to take full control of Merlin Entertainments, which runs Alton Towers?",
+    "correct": "Lego",
+    "incorrect": [
+      "Hasbro",
+      "Mattel",
+      "Playmobil"
+    ],
+    "difficulty": "medium",
+    "topic": "money",
+    "eventDate": "2026-12-11",
+    "sources": [
+      {
+        "url": "https://skift.com/2026/12/11/legos-owners-buy-merlin-taking-full-control-of-a-struggling-theme-park-empire/",
+        "publisher": "Skift"
+      }
+    ],
+    "checked": "2026-12-18"
+  },
+  {
+    "slug": "y26-12-06",
+    "question": "Who beat Tyson Fury in Cardiff to become a three-time world heavyweight champion?",
+    "correct": "Anthony Joshua",
+    "incorrect": [
+      "Oleksandr Usyk",
+      "Daniel Dubois",
+      "Deontay Wilder"
+    ],
+    "difficulty": "easy",
+    "topic": "sport",
+    "eventDate": "2026-12-12",
+    "sources": [
+      {
+        "url": "https://www.sportinglife.com/boxing/news/anthony-joshua-beats-tyson-fury-by-unanimous-decision-but-boos-rang-out-during-cardiff-borefest/235993",
+        "publisher": "Sporting Life"
+      }
+    ],
+    "checked": "2026-12-18"
+  },
+  {
+    "slug": "y26-12-07",
+    "question": "Who beat Wu Yize 10-6 in York to win his third UK Championship?",
+    "correct": "Judd Trump",
+    "incorrect": [
+      "Mark Selby",
+      "Ronnie O'Sullivan",
+      "Mark Williams"
+    ],
+    "difficulty": "medium",
+    "topic": "sport",
+    "eventDate": "2026-12-06",
+    "sources": [
+      {
+        "url": "https://www.sportinglife.com/snooker/news/judd-trump-brushes-aside-wu-yize-10-6-to-win-third-uk-championship-in-york/235895",
+        "publisher": "Sporting Life"
+      }
+    ],
+    "checked": "2026-12-18"
+  },
+  {
+    "slug": "y26-12-08",
+    "question": "Who was crowned King of the Jungle in the 2026 I'm a Celebrity final?",
+    "correct": "Wayne Rooney",
+    "incorrect": [
+      "Ricky Wilson",
+      "Claire Sweeney",
+      "Mariella Frostrup"
+    ],
+    "difficulty": "easy",
+    "topic": "tv",
+    "eventDate": "2026-12-07",
+    "sources": [
+      {
+        "url": "https://www.capitalfm.com/news/tv-film/im-a-celebrity/2026-who-won-winner-wayne-rooney/",
+        "publisher": "Capital FM"
+      },
+      {
+        "url": "https://www.capitalfm.com/news/tv-film/im-a-celebrity/2026-who-left-voted-off/",
+        "publisher": "Capital FM"
+      }
+    ],
+    "checked": "2026-12-18"
+  },
+  {
+    "slug": "y26-12-09",
+    "question": "Who was voted BBC Sports Personality of the Year, ahead of sprinter Amy Hunt and skeleton racer Matt Weston?",
+    "correct": "Harry Kane",
+    "incorrect": [
+      "Luke Littler",
+      "Rory McIlroy",
+      "Josh Kerr"
+    ],
+    "difficulty": "medium",
+    "topic": "sport",
+    "eventDate": "2026-12-13",
+    "sources": [
+      {
+        "url": "https://cyprus-mail.com/2026/12/14/kane-crowned-bbc-sports-personality-of-the-year",
+        "publisher": "Cyprus Mail"
+      },
+      {
+        "url": "https://www.thenews.com.pk/latest/1426780-bbc-sports-personality-of-the-year-2026-full-list-of-nominees-revealed",
+        "publisher": "The News International"
+      }
+    ],
+    "checked": "2026-12-18"
+  },
+  {
+    "slug": "y26-12-10",
+    "question": "The government proposed replacing the BBC licence fee with a universal household charge of how much a year?",
+    "correct": "£150",
+    "incorrect": [
+      "£100",
+      "£180",
+      "£220"
+    ],
+    "difficulty": "medium",
+    "topic": "politics",
+    "eventDate": "2026-12-16",
+    "sources": [
+      {
+        "url": "https://www.cp24.com/news/world/2026/12/16/the-uk-plans-to-charge-every-household-to-fund-the-bbc/",
+        "publisher": "CP24 (AP)"
+      }
+    ],
+    "checked": "2026-12-18"
+  },
+  {
+    "slug": "y26-12-11",
+    "question": "The Bank of England held Bank Rate by five votes to four in December. What did the four who dissented want?",
+    "correct": "A rise of 0.25 percentage points",
+    "incorrect": [
+      "A cut of 0.25 percentage points",
+      "A rise of 0.5 percentage points",
+      "A cut of 0.5 percentage points"
+    ],
+    "difficulty": "hard",
+    "topic": "money",
+    "eventDate": "2026-12-17",
+    "sources": [
+      {
+        "url": "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/december-2026",
+        "publisher": "Bank of England"
+      }
+    ],
+    "checked": "2026-12-18"
+  }
+]

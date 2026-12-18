@@ -1,0 +1,286 @@
+[
+  {
+    "slug": "y26-10-01",
+    "question": "Which club won the Super League title for the first time, beating Warrington Wolves 23-10 in the Grand Final at Old Trafford?",
+    "correct": "Wakefield Trinity",
+    "incorrect": [
+      "Wigan Warriors",
+      "Hull KR",
+      "Leeds Rhinos"
+    ],
+    "difficulty": "medium",
+    "topic": "sport",
+    "eventDate": "2026-10-03",
+    "sources": [
+      {
+        "url": "https://www.skysports.com/rugby-league/warrington-vs-wakefield/report/63349",
+        "publisher": "Sky Sports"
+      }
+    ],
+    "checked": "2026-12-18"
+  },
+  {
+    "slug": "y26-10-02",
+    "question": "The RAC said the average UK price of which fuel passed £2 a litre for the first time?",
+    "correct": "Diesel",
+    "incorrect": [
+      "Unleaded petrol",
+      "Heating oil",
+      "LPG"
+    ],
+    "difficulty": "easy",
+    "topic": "money",
+    "eventDate": "2026-10-02",
+    "sources": [
+      {
+        "url": "https://www.irishnews.com/life/diesel-hits-2-a-litre-mark-in-the-uk-for-the-first-time-2L7CRBRYKRLV7O62ZN4XOOYLKI/",
+        "publisher": "Irish News"
+      }
+    ],
+    "checked": "2026-12-18"
+  },
+  {
+    "slug": "y26-10-03",
+    "question": "Which party's leader finished second to Labour in the by-election for the former prime minister's old seat?",
+    "correct": "Green Party",
+    "incorrect": [
+      "Reform UK",
+      "Conservatives",
+      "Liberal Democrats"
+    ],
+    "difficulty": "medium",
+    "topic": "politics",
+    "eventDate": "2026-10-08",
+    "sources": [
+      {
+        "url": "https://www.irishnews.com/news/uk/labour-retains-starmers-holborn-seat-defeating-green-leader-zack-polanski-NDHSTS6AVRLVNDSETCZGBOVEWU/",
+        "publisher": "Irish News"
+      }
+    ],
+    "checked": "2026-12-18"
+  },
+  {
+    "slug": "y26-10-04",
+    "question": "Who was the first celebrity eliminated from Strictly Come Dancing 2026, after a dance-off against Jaime Winstone?",
+    "correct": "Chris Appleton",
+    "incorrect": [
+      "Melanie Walters",
+      "Shaun Wright-Phillips",
+      "Sarah Storey"
+    ],
+    "difficulty": "hard",
+    "topic": "tv",
+    "eventDate": "2026-10-04",
+    "sources": [
+      {
+        "url": "https://www.thepinknews.com/2026/10/05/chris-appleton-strictly-come-dancing-elimination-2026/",
+        "publisher": "PinkNews"
+      }
+    ],
+    "checked": "2026-12-18"
+  },
+  {
+    "slug": "y26-10-05",
+    "question": "The Budget gave up to 20 million households in England a one-off £100 towards what?",
+    "correct": "Energy bills",
+    "incorrect": [
+      "Water bills",
+      "Rent",
+      "Food shopping"
+    ],
+    "difficulty": "easy",
+    "topic": "money",
+    "eventDate": "2026-10-28",
+    "sources": [
+      {
+        "url": "https://www.gov.uk/government/news/budget-2026-breathing-space-for-today-hope-for-the-future",
+        "publisher": "GOV.UK"
+      }
+    ],
+    "checked": "2026-12-18"
+  },
+  {
+    "slug": "y26-10-06",
+    "question": "The Budget said the National Living Wage would rise by 3.9% from next April to what hourly rate?",
+    "correct": "£13.21",
+    "incorrect": [
+      "£13.00",
+      "£13.45",
+      "£12.95"
+    ],
+    "difficulty": "hard",
+    "topic": "money",
+    "eventDate": "2026-10-28",
+    "sources": [
+      {
+        "url": "https://www.gov.uk/government/news/budget-2026-breathing-space-for-today-hope-for-the-future",
+        "publisher": "GOV.UK"
+      }
+    ],
+    "checked": "2026-12-18"
+  },
+  {
+    "slug": "y26-10-07",
+    "question": "CPI inflation rose to what rate in the 12 months to September, with motor fuels the biggest driver?",
+    "correct": "3.5%",
+    "incorrect": [
+      "2.9%",
+      "3.1%",
+      "3.9%"
+    ],
+    "difficulty": "medium",
+    "topic": "money",
+    "eventDate": "2026-10-21",
+    "sources": [
+      {
+        "url": "https://ons.gov.uk/economy/inflationandpriceindices/bulletins/consumerpriceinflation/september2026",
+        "publisher": "Office for National Statistics"
+      }
+    ],
+    "checked": "2026-12-18"
+  },
+  {
+    "slug": "y26-10-08",
+    "question": "Harry Brook's 202 against Sri Lanka passed whose record as England's highest individual score in a one-day international?",
+    "correct": "Ben Stokes",
+    "incorrect": [
+      "Jason Roy",
+      "Joe Root",
+      "Jonny Bairstow"
+    ],
+    "difficulty": "hard",
+    "topic": "sport",
+    "eventDate": "2026-10-22",
+    "sources": [
+      {
+        "url": "https://www.thenationalnews.com/sport/cricket/2026/10/22/harry-brook-smashes-fastest-odi-double-century-but-england-still-lose-to-sri-lanka-in-run-fest/",
+        "publisher": "The National"
+      }
+    ],
+    "checked": "2026-12-18"
+  },
+  {
+    "slug": "y26-10-09",
+    "question": "Who won the men's Ballon d'Or at a ceremony held in London?",
+    "correct": "Harry Kane",
+    "incorrect": [
+      "Kylian Mbappé",
+      "Lamine Yamal",
+      "Jude Bellingham"
+    ],
+    "difficulty": "easy",
+    "topic": "sport",
+    "eventDate": "2026-10-26",
+    "sources": [
+      {
+        "url": "https://www.thenationalnews.com/sport/football/2026/10/27/ballon-dor-2026-harry-kane-beats-kylian-mbappe-and-lamine-yamal-to-claim-top-prize/",
+        "publisher": "The National"
+      }
+    ],
+    "checked": "2026-12-18"
+  },
+  {
+    "slug": "y26-10-10",
+    "question": "Sadiq Khan launched the first phase of pedestrianising which famous London shopping street?",
+    "correct": "Oxford Street",
+    "incorrect": [
+      "Regent Street",
+      "Bond Street",
+      "Carnaby Street"
+    ],
+    "difficulty": "easy",
+    "topic": "news",
+    "eventDate": "2026-10-26",
+    "sources": [
+      {
+        "url": "https://www.cityam.com/?p=2471578",
+        "publisher": "City AM"
+      }
+    ],
+    "checked": "2026-12-18"
+  },
+  {
+    "slug": "y26-10-11",
+    "question": "Which singer-songwriter went to Number 1 on the Official Albums Chart with 'Ghosts (100 Days of Morning)'?",
+    "correct": "Jamie T",
+    "incorrect": [
+      "Olivia Dean",
+      "Sam Fender",
+      "Dua Lipa"
+    ],
+    "difficulty": "medium",
+    "topic": "music",
+    "eventDate": "2026-10-16",
+    "sources": [
+      {
+        "url": "https://www.officialcharts.com/charts/albums-chart/20261016/",
+        "publisher": "Official Charts"
+      }
+    ],
+    "checked": "2026-12-18"
+  },
+  {
+    "slug": "y26-10-12",
+    "question": "The King's autumn tour began with his first official visit as King to which country?",
+    "correct": "The Bahamas",
+    "incorrect": [
+      "Jamaica",
+      "Barbados",
+      "Belize"
+    ],
+    "difficulty": "medium",
+    "topic": "royals",
+    "eventDate": "2026-10-27",
+    "sources": [
+      {
+        "url": "https://www.aljazeera.com/news/2026/10/27/king-charless-caribbean-tour-will-he-discuss-slavery-reparations",
+        "publisher": "Al Jazeera"
+      },
+      {
+        "url": "https://www.caribjournal.com/2026/10/27/king-charles-bahamas/",
+        "publisher": "Caribbean Journal"
+      }
+    ],
+    "checked": "2026-12-18"
+  },
+  {
+    "slug": "y26-10-13",
+    "question": "On 15 October, severe drought was declared in parts of which of these counties?",
+    "correct": "Somerset",
+    "incorrect": [
+      "Lincolnshire",
+      "Cumbria",
+      "Northumberland"
+    ],
+    "difficulty": "hard",
+    "topic": "weather",
+    "eventDate": "2026-10-15",
+    "sources": [
+      {
+        "url": "https://www.gov.uk/government/news/government-activates-plan-to-protect-consumers-as-severe-drought-declared-in-parts-of-england",
+        "publisher": "GOV.UK"
+      }
+    ],
+    "checked": "2026-12-18"
+  },
+  {
+    "slug": "y26-10-14",
+    "question": "Sir Patrick Stewart, who has died aged 86, played which Star Trek captain?",
+    "correct": "Jean-Luc Picard",
+    "incorrect": [
+      "James T. Kirk",
+      "Kathryn Janeway",
+      "Jonathan Archer"
+    ],
+    "difficulty": "medium",
+    "topic": "deaths",
+    "eventDate": "2026-10-28",
+    "sources": [
+      {
+        "url": "https://www.irishnews.com/news/uk/sir-ian-mckellen-leads-tributes-to-respected-and-beloved-sir-patrick-stewart-23TY5JFMFVKQZF667GZYSRBFPU/",
+        "publisher": "Irish News"
+      }
+    ],
+    "checked": "2026-12-18"
+  }
+]
