@@ -3,7 +3,8 @@
 > **Owner: Greg Rothwell. Last updated: 18 December 2026. Budget: 250 lines.**
 > **Status: decided 17 December 2026. PR 1, the ops job, live the same evening** (#239, merge
 > `3080544`; [below](#live-17-december-2026)); its schedule **never fired** on 18 Dec, fix on
-> `fix/ops-schedule-utc` ([below](#never-fired-18-december-2026)); PR 2, the report button, not started.
+> `fix/ops-schedule-utc` ([below](#never-fired-18-december-2026)); **PR 2, the report button, built 18 Dec**
+> ([below](#pr-2-report-a-problem--built-18-december-2026-not-live)). Both in `release-2026-12-18`, live together.
 > Greg: "sounds good — finish up and this work can go later", then "carry on with productionisation".
 > Build ticket **PROJ-242**, phase 1 (PROJ-226). Page with the calls:
 > https://claude.ai/artifact/Rskn6VTUyjd7f45NrT2XB7 (private). Plan of record:
