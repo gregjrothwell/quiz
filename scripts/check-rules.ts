@@ -1837,6 +1837,49 @@ function buildChecks(probes: Probes): Check[] {
     },
     {
       /*
+        "Report a problem" (PROJ-242 PR 2, B2). The client swallows a refusal
+        into "That did not send", so unpublished, every report is lost and only
+        this says so. One probe row per run stays (no uid, no delete);
+        `read-errors` and the ops summary skip it by its build.
+      */
+      label: 'Firestore   · file a problem report',
+      expect: 'allow',
+      hint: 'firestore.rules is missing the problemReports block — every '
+        + '"Report a problem" press says "That did not send"',
+      run: () =>
+        addDoc(collection(db, 'problemReports'), {
+          build: 'rules-check',
+          device: 'other',
+          note: 'rules-check probe',
+          at: serverTimestamp(),
+        }),
+    },
+    {
+      label: 'Firestore   · put a uid on a problem report',
+      expect: 'deny',
+      hint: 'firestore.rules does not hasOnly problemReports — a report could name its writer',
+      run: () =>
+        addDoc(collection(db, 'problemReports'), {
+          build: 'rules-check',
+          device: 'other',
+          uid,
+          at: serverTimestamp(),
+        }),
+    },
+    {
+      label: 'Firestore   · a 201-character note on a problem report',
+      expect: 'deny',
+      hint: 'firestore.rules does not bound the problem report note at 200',
+      run: () =>
+        addDoc(collection(db, 'problemReports'), {
+          build: 'rules-check',
+          device: 'other',
+          note: 'x'.repeat(201),
+          at: serverTimestamp(),
+        }),
+    },
+    {
+      /*
         The Slop Cannon's kill switch (C2). Refused, every shot reads as pulled
         — safe, but nothing could ever be loaded.
       */

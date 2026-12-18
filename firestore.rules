@@ -1094,6 +1094,41 @@ service cloud.firestore {
         && beacon().at == request.time;
     }
 
+    // ── What players said was wrong ──────────────────────────────────────────
+    //
+    // "Report a problem" (PROJ-242 PR 2, D26, B1–B3, docs/decisions/tracing.md).
+    // The beacon's terms: an auto-id, no uid, create only, every field bounded,
+    // read by nobody but `npm run read-errors` and the Monday ops summary. The
+    // note is the player's own words, up to 200 characters; the summary prints
+    // a count, never the note. The ten-minute gap is the client's
+    // (`src/lib/problemReports.ts`): with no uid there is nothing to key it on here.
+    match /problemReports/{reportId} {
+      function filed() {
+        return request.resource.data;
+      }
+
+      function textUpTo(key, size) {
+        return !(key in filed().keys())
+          || (filed()[key] is string && filed()[key].size() > 0 && filed()[key].size() <= size);
+      }
+
+      allow read, update, delete: if false;
+
+      allow create: if request.auth != null
+        && filed().keys().hasAll(['build', 'device', 'at'])
+        && filed().keys().hasOnly(['build', 'device', 'room', 'phase', 'error', 'note', 'at'])
+        && filed().build is string
+        && filed().build.size() > 0
+        && filed().build.size() <= 32
+        && filed().device in ['ios', 'android', 'mac', 'windows', 'linux', 'other']
+        && textUpTo('room', 8)
+        && textUpTo('error', 300)
+        && textUpTo('note', 200)
+        && (!('phase' in filed().keys())
+            || filed().phase in ['lobby', 'question', 'reveal', 'scoreboard', 'standoff', 'finished'])
+        && filed().at == request.time;
+    }
+
     // ── The Slop Cannon ──────────────────────────────────────────────────────
     //
     // docs/decisions/slop-cannon.md. The kill switch (C2): one document,

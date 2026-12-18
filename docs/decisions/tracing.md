@@ -174,6 +174,26 @@ errors, stop and paste the error back.
 red, **and the email reaches Greg** — the one thing only he can see. 5. Dispatch `Ops — summary`:
 green, and its page reads as above. 6. Two Mondays beside the Mac's 08:00 notification (A6).
 
+## PR 2: report a problem — built 18 December 2026, not live
+
+Greg, 18 Dec: "continue and we go live after pr 2". Branch `feat/report-problem-PROJ-242`.
+
+- **B1** `src/components/ReportProblem.tsx`: a ghost "Report a problem" button under any error notice
+  (in a room, and the landing page's) and at the foot of the final screen. One press opens an optional
+  note (`maxLength` 200); Send files room, phase, build, device and the last error this page showed or
+  caught (`lastError` in `App.tsx`, kept even when the beacon's budget skipped the write). No uid, no name.
+- **B2** `problemReports` in `firestore.rules`: auto-id, create only, `hasOnly` seven keys, note ≤200,
+  error ≤300, server time; read, update and delete refused. `check-rules`: one allow (probe, build
+  `rules-check`), two denies (a uid; a 201-character note). Emulator, `e2e/slop-cannon.spec.ts` beside the
+  beacon's: allow first, then six denies and read, update, delete; the round there presses the button on
+  Final and reads the row back with the room, `finished` and the error the page had just caught.
+- **B3** One per tab every ten minutes, in `sessionStorage` so a reload does not reset it. Client-side
+  only: with no uid the rules have nothing to key a limit on. `read-errors` prints every report in full.
+- **A3, A4** The Monday summary counts reports, screens and builds, and goes red on any. **Never the
+  note, room or error**: the note is a player's own words and the run log is public. Probes left out.
+- **Not covered:** a report reaches Greg the Monday after, not the hour after: only the summary reads
+  them (the site check holds no credential). A stranger can file reports, as with beacon rows.
+
 ## Not covered
 
 - No stack traces until Sentry. No paging: hourly at best, and GitHub may delay or drop a run.
