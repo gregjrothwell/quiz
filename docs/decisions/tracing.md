@@ -4,7 +4,7 @@
 > **Status: decided 17 December 2026. PR 1, the ops job, live the same evening** (#239, merge
 > `3080544`; [below](#live-17-december-2026)); its schedule **never fired** on 18 Dec, fix on
 > `fix/ops-schedule-utc` ([below](#never-fired-18-december-2026)); **PR 2, the report button, built 18 Dec**
-> ([below](#pr-2-report-a-problem--built-18-december-2026-not-live)). Both in `release-2026-12-18`, live together.
+> ([below](#pr-2-report-a-problem--live-18-december-2026)). **Both live 18 Dec** (#247, merge `12e5f06`). PROJ-242 Done.
 > Greg: "sounds good — finish up and this work can go later", then "carry on with productionisation".
 > Build ticket **PROJ-242**, phase 1 (PROJ-226). Page with the calls:
 > https://claude.ai/artifact/Rskn6VTUyjd7f45NrT2XB7 (private). Plan of record:
@@ -189,7 +189,7 @@ errors, stop and paste the error back.
 red, **and the email reaches Greg** — the one thing only he can see. 5. Dispatch `Ops — summary`:
 green, and its page reads as above. 6. Two Mondays beside the Mac's 08:00 notification (A6).
 
-## PR 2: report a problem — built 18 December 2026, not live
+## PR 2: report a problem — live 18 December 2026
 
 Greg, 18 Dec: "continue and we go live after pr 2". Branch `feat/report-problem-PROJ-242`.
 
@@ -206,6 +206,9 @@ Greg, 18 Dec: "continue and we go live after pr 2". Branch `feat/report-problem-
   only: with no uid the rules have nothing to key a limit on. `read-errors` prints every report in full.
 - **A3, A4** The Monday summary counts reports, screens and builds, and goes red on any. **Never the
   note, room or error**: the note is a player's own words and the run log is public. Probes left out.
+- **Live 18 Dec** ("go live"): #247 merged `12e5f06`; master run 50315347012 green; live `index-BjcNxLrS`,
+  `ops site` green. `check-rules` live: the allow and both denies pass; `read-errors` read both probe
+  reports back and skipped them. Not proved: a press on the live site in a real browser.
 - **Not covered:** a report reaches Greg the Monday after, not the hour after: only the summary reads
   them (the site check holds no credential). A stranger can file reports, as with beacon rows.
 
