@@ -24,6 +24,10 @@ down breaks every relative link in it**: fourteen were, repaired 21 September.
 *Six paragraphs of split history condensed to this on 21 September — process
 notes, not chronology; every entry they described is still listed below by date.*
 
+## 2026-12-18 — Live: Full Fat Quiz of the Year 2026 (#244, PROJ-245 Done)
+
+Greg: "go live" (waited for the 13:00 usage reset). Merged `637ccc6`; master CI green; vault wrote 167, read back 167/167; live `index-DGl0RESh` and both pack files byte-identical to master's build. Done job has no Jira secrets (PROJ-76), ticket moved by hand.
+
 ## 2026-12-18 — Built, not live: Full Fat Quiz of the Year 2026 (PROJ-245)
 
 167 sourced, independently checked UK questions, a round that walks the months in order (no Ladder), a Christmas set. Research and checks by agents, every source fetched; a new rule: no prompt names a later answer. [`quiz-of-the-year.md`](decisions/quiz-of-the-year.md).
@@ -84,12 +88,9 @@ Greg asked whether to keep the current stack for private games, and chose two ed
 
 Greg asked for the trade-offs, then took all four calls as recommended. The move to Cloudflare happens at the start of phase 2 on the final name, flipping this repo private; joining the group is the handover (pick your name, a host confirms). No early split of the answers: 21 test files import one, which reverses the 25 Nov "C first". Paid-plan trigger: 25 groups we did not invite, each playing two weeks running, or a bill backstop. The review page had recommended phase 1 without carrying `cloudflare-move.md` forward. [`public-launch.md`](decisions/public-launch.md).
 
-## 2026-12-15 — Public launch: Greg's 27 calls become the plan of record (PROJ-225)
-
-Greg asked for a full production review. Measured live: 115 real rounds since 9 Sep, Random Round 36; about 44% of questions answered came from iTunes or TMDB; Jigsaw played once, the Slop Cannon never; the free plan caps the project at about 16 rooms at once. Greg answered all 27 calls: licensed rounds out of the public game with no enquiries; groups owned by a signed-in host, players anonymous; per-group rolling seasons; the office's asked history migrated; Blaze at the first public link; he owns content and stops playing blind (the rule holds until he says so). Six phases, PROJ-226–231; dated checks PROJ-232 (26 Jan) and PROJ-233 (1 Mar). D25's move to Cloudflare in phase 1 clashes with `cloudflare-move.md` (identity is per address): amendment proposed. [`public-launch.md`](decisions/public-launch.md).
-
 ## 2026-12-15 — archived, one line each
 
+- **2026-12-15** — [Public launch: Greg's 27 calls become the plan of record (PROJ-225)](recall/2026-12.md#2026-12-15--public-launch-gregs-27-calls-become-the-plan-of-record-proj-225)
 - **2026-12-15** — [Live: #223 (gh-pages `028309b`): early reveal and the boot, long answers, Random Round's eight](recall/2026-12.md#2026-12-15--live-223-gh-pages-028309b-early-reveal-and-the-boot-long-answers-random-rounds-eight)
 - **2026-12-15** — [Greg's calls: the boot, and Random Round's eight](recall/2026-12.md#2026-12-15--gregs-calls-the-boot-and-random-rounds-eight)
 - **2026-12-15** — [Built, not live: the early reveal, long answers that fit, Sleeves retired](recall/2026-12.md#2026-12-15--built-not-live-the-early-reveal-long-answers-that-fit-sleeves-retired)
