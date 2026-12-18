@@ -8,7 +8,7 @@
  * and why: docs/decisions/slop-cannon.md, A.
  *
  * **Needs a service account**, as `read-traces` does: the rules let no client
- * read `clientErrors`. Point `GOOGLE_APPLICATION_CREDENTIALS` at a key under
+ * read `clientErrors` or `problemReports`. Point `GOOGLE_APPLICATION_CREDENTIALS` at a key under
  * `.secrets/`.
  *
  * Not part of the build or the tests: it talks to the live project. The
@@ -18,7 +18,17 @@
 import { readFile } from 'node:fs/promises';
 import { cert, initializeApp as initAdmin, type ServiceAccount } from 'firebase-admin/app';
 import { Timestamp, getFirestore as getAdminFirestore } from 'firebase-admin/firestore';
-import { formatGroup, groupErrors, parseErrorRow, parseSince, type ErrorRow } from './error-report';
+import {
+  formatGroup,
+  formatReport,
+  groupErrors,
+  parseErrorRow,
+  parseReportRow,
+  parseSince,
+  realReports,
+  type ErrorRow,
+  type ReportRow,
+} from './error-report';
 
 function required(name: string): string {
   const value = process.env[name];
@@ -60,6 +70,21 @@ async function main(): Promise<void> {
       + `${probes ? `; ${probes} check-rules probe rows skipped` : ''}`
       + `${malformed ? `; ${malformed} malformed` : ''}.`,
   );
+
+  // "Report a problem" (PROJ-242 PR 2, B3): every report in full, notes included. The Mac only.
+  const reportRows: ReportRow[] = [];
+  for (const snapshot of (
+    await db.collection('problemReports').where('at', '>=', Timestamp.fromMillis(from)).orderBy('at', 'desc').get()
+  ).docs) {
+    const data = snapshot.data();
+    const row = parseReportRow(data, data['at'] instanceof Timestamp ? data['at'].toMillis() : null);
+    if (row) reportRows.push(row);
+  }
+  const { reports, probes: reportProbes } = realReports(reportRows);
+  console.log(`\nProblem reports in the last ${since}:\n`);
+  if (reports.length === 0) console.log('None.');
+  for (const report of reports) console.log(`${formatReport(report)}\n`);
+  if (reportProbes) console.log(`${reportProbes} check-rules probe report(s) skipped.`);
 }
 
 main().then(

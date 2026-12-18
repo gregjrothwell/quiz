@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import type { ErrorRow } from './error-report';
+import type { ErrorRow, ReportRow } from './error-report';
 import type { FreshnessRow } from './freshness-core';
 import {
   DEPLOY_GRACE_MS,
@@ -218,6 +218,7 @@ describe('summarise (A3, A4)', () => {
     ],
     titles: { general: 'General Knowledge', tunes: 'Name that Tune' },
     errors: [row('Answers stopped reaching this device (Missing or insufficient permissions)', 40)],
+    reports: [] as ReportRow[],
     freshness: [fresh('General Knowledge', 9)],
     season: 'season-2',
     vault: { commit: 'dfd093f0000', run: '50135404333', at: Date.UTC(2026, 11, 17, 19, 13), added: 0, changed: 0 },
@@ -254,6 +255,32 @@ describe('summarise (A3, A4)', () => {
     const text = verdict.lines.join('\n');
     expect(text).not.toContain('ZQX9PL');
     expect(text).not.toContain('android');
+  });
+
+  const report = (overrides: Partial<ReportRow> = {}): ReportRow => ({
+    build: 'index-abc',
+    device: 'windows',
+    room: 'ZQX9PL',
+    phase: 'finished',
+    error: 'A report-only error line',
+    note: 'Jo Bloggs says the scores froze',
+    at: NOW - DAY,
+    ...overrides,
+  });
+
+  test('red on a problem report, and the public log counts it without the note, room or error', () => {
+    const verdict = summarise({ ...quiet, reports: [report()] });
+    const text = verdict.lines.join('\n');
+    expect(verdict.ok).toBe(false);
+    expect(verdict.alerts).toEqual(['1 problem report(s) from players']);
+    expect(text).toContain('- 1 report(s) · finished · 1 build(s).');
+    for (const secret of ['Jo Bloggs', 'ZQX9PL', 'report-only error', 'windows']) expect(text).not.toContain(secret);
+  });
+
+  test('a check-rules probe report or last week\'s report stays green', () => {
+    const verdict = summarise({ ...quiet, reports: [report({ build: 'rules-check' }), report({ at: NOW - 8 * DAY })] });
+    expect(verdict.ok).toBe(true);
+    expect(verdict.lines.join('\n')).toContain('1 `check-rules` probe report(s) left out.');
   });
 
   test('says so when the vault has no record', () => {

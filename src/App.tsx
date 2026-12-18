@@ -2,6 +2,7 @@ import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
 import { ChaserIntro } from './components/ChaserIntro';
 import { ColdOpen } from './components/ColdOpen';
 import { RigCheck } from './components/RigCheck';
+import { ReportProblem } from './components/ReportProblem';
 import { RoomLock } from './components/RoomLock';
 import { Stage } from './components/Stage';
 import { arrivalFor, walkedIn, NO_ARRIVAL, type Arrival } from './engine/arrival';
@@ -24,7 +25,8 @@ import {
 } from './engine/state';
 import { NO_ROOM, messageOf, type ErrorContext } from './engine/clientError';
 import { firestore, isFirebaseConfigured, vaultFirestore } from './firebase';
-import { createBeacon } from './lib/clientErrors';
+import { createBeacon, type Beacon } from './lib/clientErrors';
+import { createReporter } from './lib/problemReports';
 import {
   askedOnFinal,
   available,
@@ -98,7 +100,20 @@ function Loading({ what }: { what: string }) {
  * The error beacon, one per page (docs/decisions/slop-cannon.md, A). Lazy on
  * Firestore, so a page with nothing to report never opens Lite for it.
  */
-const beacon = createBeacon(vaultFirestore);
+const sendBeacon = createBeacon(vaultFirestore);
+
+/**
+ * The last error this page showed or caught, for "Report a problem" (PROJ-242
+ * PR 2, B1). Kept whether or not the beacon's budget let it be written.
+ */
+let lastError: string | null = null;
+const beacon: Beacon = (message, ...rest) => {
+  if (message) lastError = message;
+  sendBeacon(message, ...rest);
+};
+
+/** "Report a problem", one per page (B1–B3). Lazy on Firestore, as the beacon is. */
+const reporter = createReporter(vaultFirestore);
 
 /** The Slop Cannon's registry for this page: empty live in v1, the test shot under the emulators. */
 const SHOTS_HERE = registeredShots();
@@ -872,6 +887,13 @@ function Game() {
     };
   }, []);
 
+  // "Report a problem" (B1): the room and screen on show when Send is pressed.
+  const sendReport = useCallback(
+    (note: string) => reporter.send({ room: roomCode, phase: roomPhase, error: lastError }, note),
+    [roomCode, roomPhase],
+  );
+  const reportButton = <ReportProblem wait={reporter.wait} onSend={sendReport} />;
+
   if (connection === 'error') {
     return (
       <Stage>
@@ -923,6 +945,7 @@ function Game() {
           onSeason={() => setSeasonFrom({ gameId: null })}
           onUpdates={() => setShowUpdates(true)}
         />
+        {problem ? reportButton : null}
       </Stage>
     );
   }
@@ -930,6 +953,7 @@ function Game() {
   return (
     <Stage mood={room.phase} festive={isFestivePack(room.packId)}>
       {problem ? <p className="notice">{problem}</p> : null}
+      {problem ? reportButton : null}
 
       {/* The quizmaster's lock, in every phase (PROJ-236): off by default (D39). */}
       {isQuizmaster ? (
@@ -1075,6 +1099,9 @@ function Game() {
             </div>
           </div>
         )}
+
+      {/* B1: at the foot of the final screen, unless the notice above already has it. */}
+      {!problem && room.phase === 'finished' ? reportButton : null}
     </Stage>
   );
 }

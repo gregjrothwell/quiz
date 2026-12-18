@@ -1,8 +1,10 @@
 # Tracing (D26)
 
-> **Owner: Greg Rothwell. Last updated: 17 December 2026. Budget: 250 lines.**
+> **Owner: Greg Rothwell. Last updated: 18 December 2026. Budget: 250 lines.**
 > **Status: decided 17 December 2026. PR 1, the ops job, live the same evening** (#239, merge
-> `3080544`; [below](#live-17-december-2026)); PR 2, the report button, not started.
+> `3080544`; [below](#live-17-december-2026)); its schedule **never fired** on 18 Dec, fix on
+> `fix/ops-schedule-utc` ([below](#never-fired-18-december-2026)); **PR 2, the report button, built 18 Dec**
+> ([below](#pr-2-report-a-problem--built-18-december-2026-not-live)). Both in `release-2026-12-18`, live together.
 > Greg: "sounds good — finish up and this work can go later", then "carry on with productionisation".
 > Build ticket **PROJ-242**, phase 1 (PROJ-226). Page with the calls:
 > https://claude.ai/artifact/Rskn6VTUyjd7f45NrT2XB7 (private). Plan of record:
@@ -133,6 +135,19 @@ dispatched it; that email reached Greg, so his notification settings send failed
 page lists no write permission in it), and the script never tries one. CI's Jira step moved nothing (no
 token, PROJ-72); once it has one, a PR titled with PROJ-242 would close the ticket before PR 2.
 
+### Never fired, 18 December 2026
+
+By 13:27 UK, 0 of the 6 weekday slots (08:07–13:07) had run; `gh run list --event schedule` was empty
+for this repository and for every other repository on the account, so no schedule there has ever been
+seen to fire. Checked: the workflow is `active` and on master since 17 Dec 19:57Z; the YAML is the shape
+GitHub's docs show (`timezone:` beside `cron:`, re-read 18 Dec); githubstatus.com had no Actions incident
+on 17 or 18 Dec. Not known: whether the `timezone:` key or something account-wide is the cause.
+
+**Fix:** drop `timezone:`, keep the crons in UTC (GitHub's original form). UTC is London time until
+29 March 2027; from then the site check runs 09:07–19:07 UK and the summary 09:03. The workflow test now
+refuses a `timezone:` key. **Proof:** the first scheduled run after the merge. If none comes, the file was
+not the cause, and the alarm needs a sender outside GitHub's scheduler (the Mac's `launchd`, as freshness).
+
 ### Greg's step — before going live
 
 **In Google Cloud Shell.** Same pool as W2 and D23, a third account. The role is
@@ -174,10 +189,29 @@ errors, stop and paste the error back.
 red, **and the email reaches Greg** — the one thing only he can see. 5. Dispatch `Ops — summary`:
 green, and its page reads as above. 6. Two Mondays beside the Mac's 08:00 notification (A6).
 
+## PR 2: report a problem — built 18 December 2026, not live
+
+Greg, 18 Dec: "continue and we go live after pr 2". Branch `feat/report-problem-PROJ-242`.
+
+- **B1** `src/components/ReportProblem.tsx`: a ghost "Report a problem" button under any error notice
+  (in a room, and the landing page's) and at the foot of the final screen. One press opens an optional
+  note (`maxLength` 200); Send files room, phase, build, device and the last error this page showed or
+  caught (`lastError` in `App.tsx`, kept even when the beacon's budget skipped the write). No uid, no name.
+- **B2** `problemReports` in `firestore.rules`: auto-id, create only, `hasOnly` seven keys, note ≤200,
+  error ≤300, server time; read, update and delete refused. `check-rules`: one allow (probe, build
+  `rules-check`), two denies (a uid; a 201-character note). Emulator, `e2e/slop-cannon.spec.ts` beside the
+  beacon's: allow first, then six denies and read, update, delete; the round there presses the button on
+  Final and reads the row back with the room, `finished` and the error the page had just caught.
+- **B3** One per tab every ten minutes, in `sessionStorage` so a reload does not reset it. Client-side
+  only: with no uid the rules have nothing to key a limit on. `read-errors` prints every report in full.
+- **A3, A4** The Monday summary counts reports, screens and builds, and goes red on any. **Never the
+  note, room or error**: the note is a player's own words and the run log is public. Probes left out.
+- **Not covered:** a report reaches Greg the Monday after, not the hour after: only the summary reads
+  them (the site check holds no credential). A stranger can file reports, as with beacon rows.
+
 ## Not covered
 
 - No stack traces until Sentry. No paging: hourly at best, and GitHub may delay or drop a run.
 - Whether Greg's GitHub settings email him on a failed scheduled run: unproved until the first red run.
-- That `timezone: Europe/London` fires at the hours GitHub's docs say: unproved until the first
-  scheduled run (check its start time, 8 Dec–Mar is GMT, so UTC and London agree until March).
+- That a schedule fires at all on this account: unproved. With `timezone:` none did (18 Dec, above).
 - The weekly summary's Firestore reads: about `read-owed`'s, once a week (estimate).

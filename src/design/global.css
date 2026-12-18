@@ -5615,3 +5615,21 @@ select.input option {
 .pack--festive::after {
   --lit-edge-fill: repeating-linear-gradient(135deg, #e0313f 0 10px, #fff 10px 20px);
 }
+
+/*
+ * "Report a problem" (PROJ-242 PR 2): quiet, at the foot of the final screen
+ * and under an error notice. A ghost button, never a prompt.
+ */
+.report-problem {
+  display: flex;
+  justify-content: center;
+  margin-block: 1rem 0;
+}
+
+.report-problem--open {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: min(100%, 28rem);
+  margin-inline: auto;
+}

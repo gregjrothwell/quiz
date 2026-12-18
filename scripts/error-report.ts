@@ -98,3 +98,47 @@ export function parseSince(value: string): number {
   const unit = { d: 86_400_000, h: 3_600_000, m: 60_000 }[match[2] as 'd' | 'h' | 'm'];
   return Number.parseInt(match[1], 10) * unit;
 }
+
+// ── Problem reports (PROJ-242 PR 2, B3) ─────────────────────────────────────
+
+/** What `check-rules` files for its problem-report allow case. Skipped by this build, as beacon probes are by message. */
+export const PROBE_BUILD = 'rules-check';
+
+export interface ReportRow {
+  build: string;
+  device: string;
+  room: string | null;
+  phase: string | null;
+  error: string | null;
+  /** The player's own words. Printed on the Mac only, never in a public log. */
+  note: string | null;
+  at: number;
+}
+
+/** A `problemReports` row, or null when it is not one. */
+export function parseReportRow(data: Record<string, unknown>, at: number | null): ReportRow | null {
+  const text = (key: string): string | null => {
+    const value = data[key];
+    return typeof value === 'string' ? value : null;
+  };
+  const build = text('build');
+  const device = text('device');
+  if (!build || !device || at === null) return null;
+  return { build, device, room: text('room'), phase: text('phase'), error: text('error'), note: text('note'), at };
+}
+
+/** Probe rows dropped and counted, newest first. */
+export function realReports(rows: readonly ReportRow[]): { reports: ReportRow[]; probes: number } {
+  const reports = rows.filter((row) => row.build !== PROBE_BUILD).sort((a, b) => b.at - a.at);
+  return { reports, probes: rows.length - reports.length };
+}
+
+/** One report in full, for `read-errors` on the Mac. */
+export function formatReport(row: ReportRow): string {
+  const where = [row.room ?? 'no room', row.phase ?? 'no phase', row.device, row.build].join(' · ');
+  return [
+    `  ${stamp(row.at)}  ${where}`,
+    `      said: ${row.note ?? '(no note)'}`,
+    `      last error: ${row.error ?? '(none)'}`,
+  ].join('\n');
+}
