@@ -12,7 +12,7 @@ describe('isNewRound', () => {
     expect(isNewRound(null, '2026-10-23')).toBe(false);
   });
 
-  it('dates the four rounds that are actually new', () => {
+  it('dates the rounds that are actually new', () => {
     expect(NEW_UNTIL).toEqual({
       random: '2026-10-26',
       artists: '2026-10-26',
@@ -20,6 +20,7 @@ describe('isNewRound', () => {
       survey: '2026-11-05',
       themes: '2026-11-08',
       higher: '2026-11-08',
+      'year-2026': '2027-01-04',
     });
   });
 });

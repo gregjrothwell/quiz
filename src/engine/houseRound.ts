@@ -14,7 +14,7 @@
  *   (round-end.md); this is the guard against the next one.
  */
 
-import { fixedDurationFor, type PackId, type PackSummary } from '../questions/types';
+import { chronologicalOrder, fixedDurationFor, type PackId, type PackSummary } from '../questions/types';
 import { toLoaded, type Loaded, type Shot } from './cannon';
 import { answeringSecs } from './leadIn';
 import { DEFAULT_DURATION_SECS, DURATION_CHOICES, LEVELS, type Level, type RoomState } from './state';
@@ -120,8 +120,13 @@ export function startingSettings(room: LastRound, played: boolean, remembered: R
  * How many questions a pack can supply at a given level. `mixed` and `ramp`
  * draw on everything; a flat level is capped by its own bucket, which is what
  * stops "Fiendish, 20" quietly turning into a six-question round.
+ *
+ * The Ladder has nothing to offer a pack that walks the calendar (Quiz of the
+ * Year, Greg's call 8): none here shuts its button, and {@link planRound}
+ * plays the round as it comes, as for any level a pack cannot fill.
  */
 export function availableFor(pack: PackSummary, level: Level, jigsaw = false): number {
+  if (level === 'ramp' && chronologicalOrder(pack.id) !== null) return 0;
   if (jigsaw && (level === 'mixed' || level === 'ramp') && pack.jigsawCount != null) {
     return pack.jigsawCount;
   }

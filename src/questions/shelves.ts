@@ -17,6 +17,9 @@
 import type { PackId, PackSummary } from './types';
 
 export const SHOW_ROUNDS: readonly PackId[] = [
+  // Full Fat Quiz of the Year 2026, 18 December 2026: first on the shelf
+  // (Greg's call 10). The featured card stays Random Round's.
+  'year-2026',
   'random',
   'survey',
   'screens',

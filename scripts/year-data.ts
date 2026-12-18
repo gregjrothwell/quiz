@@ -15,7 +15,7 @@
 
 import { readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
-import type { Difficulty } from '../src/questions/types';
+import { MONTH_NAMES, type Difficulty } from '../src/questions/types';
 
 export const YEAR = 2026;
 export const YEAR_DIR = join(import.meta.dirname, `year-${YEAR}`);
@@ -26,20 +26,8 @@ export const YEAR_DIR = join(import.meta.dirname, `year-${YEAR}`);
  */
 export const YEAR_CUTOFF = '2026-12-18';
 
-export const MONTHS = [
-  'January',
-  'February',
-  'March',
-  'April',
-  'May',
-  'June',
-  'July',
-  'August',
-  'September',
-  'October',
-  'November',
-  'December',
-] as const;
+/** The chip each question wears, and the order a round walks. */
+export const MONTHS = MONTH_NAMES;
 
 export type MonthName = (typeof MONTHS)[number];
 
