@@ -1,7 +1,7 @@
 # Quiz of the Year 2026
 
 > **Owner: Greg Rothwell. Last updated: 18 December 2026. Budget: 250 lines.**
-> **Status: calls decided 18 December 2026; building.** Ticket PROJ-245. Blind: counts and slugs only.
+> **Status: calls decided 18 December 2026; building.** Ticket PROJ-245. Counts in chat by default; Greg is not precious about blindness here (18 Dec).
 
 ## The ask
 
@@ -145,6 +145,26 @@ Copy button worked for Greg in claude.ai.
 | 9 | After January | **Kept as an archive pack** (not retired) |
 | 10 | Lobby | First on the show shelf |
 | 11 | Story and A1–A10 | Approved |
+
+## The Christmas set — Greg, 18 December 2026
+
+"We should add some christmas styling to it also (only if we have time)." Built (`4a82729`): while
+a round on this pack is on, `Stage` carries `data-season="festive"` (`isFestivePack`): berry red and
+gold light columns, a gold halo, a holly-green floor, and slow snow behind everything, stopped by
+`prefers-reduced-motion`. The lobby card gets a candy-stripe edge. Text colours untouched. Styling only.
+
+## Built so far — 18 December 2026
+
+- **The draw** (`f3d9252`): `selectChronological`, fewest-month-first with ties by chance, fresh
+  before repeats, then calendar order. `availableFor` gives the Ladder 0 on this pack, so the house
+  default plays as it comes. 13 engine tests; breaking the sort failed 2, breaking the spread 5.
+- **The rules** (`scripts/year-data.ts`): A2 and A8 per entry, A1 per month, and (added after the
+  check found one) **no prompt may name the answer to a question asked no earlier in the round**.
+  Six everyday-name pairs reviewed and allowed (`HINTS_REVIEWED`).
+- **Research and the check run in Sonnet agents**, one quarter each; the check fetches every source,
+  fixes or cuts. January–March: 45 written, 2 cut for a spoiling report (before Greg said blindness
+  is not precious), check 24 pass / 18 fixed / 1 cut, **42 left**. Log `.cache/quiz-of-the-year/`.
+- The e2e spec (`e2e/quiz-of-the-year.spec.ts`, shard 7) waits for the built pack.
 
 ## What is not covered
 
