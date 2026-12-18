@@ -19,8 +19,8 @@ name: Ops — summary
 
 on:
   schedule:
+    # UTC, no `timezone:` key: see ops-site.yml. 09:03 UK in summer.
     - cron: '3 8 * * 1'
-      timezone: Europe/London
   workflow_dispatch:
 
 permissions:

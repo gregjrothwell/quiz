@@ -13,8 +13,10 @@ const FILES = ['ops-site.yml', 'ops-summary.yml'] as const;
 describe.each(FILES)('%s', (name) => {
   const text = read(name);
 
-  test('runs on UK time, off the hour', () => {
-    expect(text).toMatch(/- cron: '[1-9]\d? [^']+'\n\s+timezone: Europe\/London/);
+  test('runs off the hour, in UTC', () => {
+    expect(text).toMatch(/- cron: '[1-9]\d? [^']+'/);
+    // A `timezone:` key never fired, 18 December 2026 (tracing.md).
+    expect(text).not.toMatch(/^\s+timezone:/m);
   });
 
   test('every action is pinned to a commit', () => {
