@@ -1,0 +1,262 @@
+[
+ {
+  "slug": "y26-09-01",
+  "question": "Who beat Mark Selby 10-6 in the final of the British Open snooker in Cheltenham?",
+  "correct": "Jak Jones",
+  "incorrect": [
+   "Judd Trump",
+   "Liam Highfield",
+   "Ronnie O'Sullivan"
+  ],
+  "difficulty": "medium",
+  "topic": "sport",
+  "eventDate": "2026-09-06",
+  "sources": [
+   {
+    "url": "https://www.sportinglife.com/snooker/news/snooker-results-jak-jones-beats-mark-selby-10-6-to-win-british-open-final/234142",
+    "publisher": "Sporting Life"
+   }
+  ],
+  "checked": "2026-12-18"
+ },
+ {
+  "slug": "y26-09-02",
+  "question": "The Bank of England held Bank Rate at 3.75% by six votes to three. What did the three want?",
+  "correct": "A rise to 4%",
+  "incorrect": [
+   "A cut to 3.5%",
+   "A cut to 3.25%",
+   "A rise to 4.5%"
+  ],
+  "difficulty": "hard",
+  "topic": "money",
+  "eventDate": "2026-09-17",
+  "sources": [
+   {
+    "url": "https://www.euronews.com/2026/09/17/bank-of-england-holds-rates-at-375-in-6-3-split-vote-as-inflation-hits-five-month-high",
+    "publisher": "Euronews"
+   }
+  ],
+  "checked": "2026-12-18"
+ },
+ {
+  "slug": "y26-09-03",
+  "question": "Summer 2026 became the UK's hottest on record. Which summer, at 16.1°C, held the record before?",
+  "correct": "2025",
+  "incorrect": [
+   "2022",
+   "2018",
+   "1976"
+  ],
+  "difficulty": "medium",
+  "topic": "weather",
+  "eventDate": "2026-09-01",
+  "sources": [
+   {
+    "url": "https://www.metoffice.gov.uk/about-us/news-and-media/media-centre/weather-and-climate-news/2026/summer-2026-provisionally-hottest-on-record-for-the-uk",
+    "publisher": "Met Office"
+   }
+  ],
+  "checked": "2026-12-18"
+ },
+ {
+  "slug": "y26-09-04",
+  "question": "Uber launched London's first robotaxi service, with a safety driver on board. Which British firm supplies the driving technology?",
+  "correct": "Wayve",
+  "incorrect": [
+   "Oxa",
+   "Five AI",
+   "Starship Technologies"
+  ],
+  "difficulty": "hard",
+  "topic": "science",
+  "eventDate": "2026-09-03",
+  "sources": [
+   {
+    "url": "https://news.stv.tv/world/uber-launches-first-self-driving-taxis-in-london",
+    "publisher": "STV News"
+   }
+  ],
+  "checked": "2026-12-18"
+ },
+ {
+  "slug": "y26-09-05",
+  "question": "What did MPs reject by 286 votes to 270?",
+  "correct": "Legalising assisted dying",
+  "incorrect": [
+   "Lowering the voting age to 15",
+   "A four-day working week",
+   "Making voting compulsory"
+  ],
+  "difficulty": "medium",
+  "topic": "politics",
+  "eventDate": "2026-09-11",
+  "sources": [
+   {
+    "url": "https://www.aljazeera.com/news/2026/9/11/uk-lawmakers-vote-against-bill-to-legalise-assisted-dying",
+    "publisher": "Al Jazeera"
+   }
+  ],
+  "checked": "2026-12-18"
+ },
+ {
+  "slug": "y26-09-06",
+  "question": "The former prime minister's decision to quit as an MP triggers a by-election in which constituency?",
+  "correct": "Holborn and St Pancras",
+  "incorrect": [
+   "Islington North",
+   "Hampstead and Highgate",
+   "Camden Town"
+  ],
+  "difficulty": "medium",
+  "topic": "politics",
+  "eventDate": "2026-09-01",
+  "sources": [
+   {
+    "url": "https://irishtimes.com/world/uk/2026/09/01/keir-starmer-to-stand-down-as-mp/",
+    "publisher": "The Irish Times"
+   }
+  ],
+  "checked": "2026-12-18"
+ },
+ {
+  "slug": "y26-09-07",
+  "question": "Which broadcaster, who founded Childline and presented That's Life!, died aged 86?",
+  "correct": "Esther Rantzen",
+  "incorrect": [
+   "Anneka Rice",
+   "Floella Benjamin",
+   "Sue Lawley"
+  ],
+  "difficulty": "easy",
+  "topic": "deaths",
+  "eventDate": "2026-09-30",
+  "sources": [
+   {
+    "url": "https://www.lbc.co.uk/news/entertainment/broadcaster-dame-esther-rantzen-dies-aged-86-after-cancer-battle/",
+    "publisher": "LBC"
+   }
+  ],
+  "checked": "2026-12-18"
+ },
+ {
+  "slug": "y26-09-08",
+  "question": "The original two-part West End production of which play closed after a ten-year run?",
+  "correct": "Harry Potter and the Cursed Child",
+  "incorrect": [
+   "The Mousetrap",
+   "The Woman in Black",
+   "Hamilton"
+  ],
+  "difficulty": "easy",
+  "topic": "film",
+  "eventDate": "2026-09-20",
+  "sources": [
+   {
+    "url": "https://www.harrypotter.com/news/first-cast-revealed-for-one-part-production-of-harry-potter-and-the-cursed-child",
+    "publisher": "Harry Potter (official)"
+   }
+  ],
+  "checked": "2026-12-18"
+ },
+ {
+  "slug": "y26-09-09",
+  "question": "Who joined Paul Hollywood on the Great British Bake Off judging panel, replacing Prue Leith?",
+  "correct": "Nigella Lawson",
+  "incorrect": [
+   "Mary Berry",
+   "Monica Galetti",
+   "Nadiya Hussain"
+  ],
+  "difficulty": "easy",
+  "topic": "tv",
+  "eventDate": "2026-09-22",
+  "sources": [
+   {
+    "url": "https://www.thepinknews.com/2026/09/07/bake-off-2026-date/",
+    "publisher": "PinkNews"
+   }
+  ],
+  "checked": "2026-12-18"
+ },
+ {
+  "slug": "y26-09-10",
+  "question": "Which Oxfordshire village voted to 'leave the UK' in a symbolic referendum, protesting a nearby asylum site?",
+  "correct": "Piddington",
+  "incorrect": [
+   "Ambrosden",
+   "Kidlington",
+   "Woodstock"
+  ],
+  "difficulty": "medium",
+  "topic": "viral",
+  "eventDate": "2026-09-15",
+  "sources": [
+   {
+    "url": "https://www.lbc.co.uk/news/uk/sleepy-village-of-piddington-votes-to-leave-the-uk-in-symbolic-referendum/",
+    "publisher": "LBC"
+   }
+  ],
+  "checked": "2026-12-18"
+ },
+ {
+  "slug": "y26-09-11",
+  "question": "Which London museum reopened a gallery that had been closed to the public since 1943?",
+  "correct": "The Natural History Museum",
+  "incorrect": [
+   "The Science Museum",
+   "The V&A",
+   "The Imperial War Museum"
+  ],
+  "difficulty": "medium",
+  "topic": "news",
+  "eventDate": "2026-09-16",
+  "sources": [
+   {
+    "url": "https://news.stv.tv/world/natural-history-museum-to-reopen-hidden-gallery-closed-since-second-world-war",
+    "publisher": "STV News"
+   }
+  ],
+  "checked": "2026-12-18"
+ },
+ {
+  "slug": "y26-09-12",
+  "question": "The Prime Minister announced plans to change which pension guarantee from 2030 to help fund a National Care Service?",
+  "correct": "The triple lock",
+  "incorrect": [
+   "The winter fuel payment",
+   "The state pension age",
+   "The pension credit"
+  ],
+  "difficulty": "medium",
+  "topic": "politics",
+  "eventDate": "2026-09-29",
+  "sources": [
+   {
+    "url": "https://www.aljazeera.com/news/2026/9/29/new-path-uks-burnham-promises-huge-expansion-of-public-services",
+    "publisher": "Al Jazeera"
+   }
+  ],
+  "checked": "2026-12-18"
+ },
+ {
+  "slug": "y26-09-13",
+  "question": "NICE reversed its 2024 decision and recommended which drug for HER2-low advanced breast cancer?",
+  "correct": "Enhertu",
+  "incorrect": [
+   "Herceptin",
+   "Kadcyla",
+   "Perjeta"
+  ],
+  "difficulty": "hard",
+  "topic": "science",
+  "eventDate": "2026-09-17",
+  "sources": [
+   {
+    "url": "https://www.lbc.co.uk/news/health/nhs-u-turn-gives-breast-cancer-patients-access-to-life-extending-drug/",
+    "publisher": "LBC"
+   }
+  ],
+  "checked": "2026-12-18"
+ }
+]
