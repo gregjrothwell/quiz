@@ -162,7 +162,8 @@ both plists sit beside the script; on the mini they live in `~/Library/LaunchAge
 `~/.local/bin`, the log in `~/Library/Logs/quiz-ops-dispatch.log`. Over ssh `gh` cannot reach the keychain
 and says it is signed out; from launchd it is signed in, with push. Proved through launchd itself:
 site 50344768409 green, summary 50344768401 green, and site at `…/quiz-does-not-exist/` 50344985852 red
-("answered HTTP 404"), started by `gregjrothwell`, so its email goes to Greg. **Not covered:** a failed
+("answered HTTP 404"), started by `gregjrothwell`; **its email reached Greg** (18 Dec). First unattended slot: dispatched 17:07:07Z,
+run 50345671675 green. **Not covered:** a failed
 dispatch only reaches the mini's log, and nothing notices the mini being off. The `schedule:` lines stay:
 if GitHub ever starts firing them, a slot runs twice, which is harmless.
 
