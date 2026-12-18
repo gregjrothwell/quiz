@@ -127,6 +127,22 @@ describe('checkYear — A1', () => {
     );
   });
 
+  test("a question that names another question's answer is caught", () => {
+    const byMonth = year(15, 15);
+    const jan = month(1, 15);
+    const feb = month(2, 15);
+    const target = feb[2];
+    const asking = jan[12];
+    if (target && asking) {
+      target.correct = 'Synthetic Singer';
+      asking.question = 'Synthetic Singer and which other act led the nominations?';
+    }
+    byMonth.set(1, jan);
+    byMonth.set(2, feb);
+    expect(checkYear(byMonth)).toContainEqual({ slug: 'y26-01-13', rule: 'names the answer to y26-02-03' });
+    expect(checkYear(year(15, 15))).toEqual([]);
+  });
+
   test('a slug used twice is caught across months', () => {
     const byMonth = year(15, 15);
     const may = month(5, 15);

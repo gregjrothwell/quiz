@@ -90,6 +90,21 @@ const BANNED_IN_QUESTION: readonly RegExp[] = [
   /\bwhen did\b/i,
 ];
 
+/**
+ * Pairs where a prompt names another question's answer and it gives nothing
+ * away: an everyday name (a country, a club, the Prime Minister) that the
+ * room would think of anyway. Each was looked at, 18 December 2026.
+ * `asking>answered`.
+ */
+export const HINTS_REVIEWED: ReadonlySet<string> = new Set([
+  'y26-01-03>y26-06-01',
+  'y26-02-06>y26-03-02',
+  'y26-02-15>y26-03-02',
+  'y26-03-01>y26-05-03',
+  'y26-03-06>y26-03-02',
+  'y26-03-11>y26-03-02',
+]);
+
 export interface Problem {
   slug: string;
   rule: string;
@@ -202,6 +217,24 @@ export function checkYear(byMonth: ReadonlyMap<number, readonly YearEntry[]>, cu
     for (const level of ['easy', 'hard'] as const) {
       if (!entries.some((entry) => entry.difficulty === level)) {
         problems.push({ slug: label, rule: `no ${level} question` });
+      }
+    }
+  }
+  // One question must not give away another's answer. Found by the check,
+  // 18 Dec: a January prompt named the February answer. A round plays in
+  // calendar order, so only a prompt asked no later than the answer's month
+  // can spoil it. Short answers are left out, as words too common to mean it.
+  const all = [...byMonth.values()].flat();
+  const monthOfSlug = (slug: string): number => Number(SLUG.exec(slug)?.[1] ?? 0);
+  for (const asking of all) {
+    const prompt = norm(typeof asking.question === 'string' ? asking.question : '');
+    for (const other of all) {
+      const answer = norm(typeof other.correct === 'string' ? other.correct : '');
+      if (other === asking || answer.length < 5) continue;
+      if (monthOfSlug(asking.slug) > monthOfSlug(other.slug)) continue;
+      if (HINTS_REVIEWED.has(`${asking.slug}>${other.slug}`)) continue;
+      if (new RegExp(`\\b${answer.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`).test(prompt)) {
+        problems.push({ slug: asking.slug, rule: `names the answer to ${other.slug}` });
       }
     }
   }
