@@ -37,10 +37,6 @@
     "eventDate": "2026-01-15",
     "sources": [
       {
-        "url": "https://www.itv.com/news/2026-01-16/kemi-badenoch-bids-to-steady-tories-after-robert-jenricks-defection-to-reform",
-        "publisher": "ITV News"
-      },
-      {
         "url": "https://www.irishtimes.com/world/uk/2026/01/15/tory-leader-kemi-bandenoch-sacks-robert-jenrick-for-plotting-in-secret-to-defect",
         "publisher": "The Irish Times"
       }
@@ -60,10 +56,6 @@
     "topic": "news",
     "eventDate": "2026-01-29",
     "sources": [
-      {
-        "url": "https://www.npr.org/2026/01/29/g-s1-107743/starmer-and-xi-call-for-deeper-uk-china-ties",
-        "publisher": "NPR"
-      },
       {
         "url": "https://www.aljazeera.com/news/2026/1/29/chinas-xi-jinping-uks-kier-starmer-agree-to-deepen-economic-ties",
         "publisher": "Al Jazeera"
@@ -133,10 +125,6 @@
     "eventDate": "2026-01-10",
     "sources": [
       {
-        "url": "https://www.itv.com/news/granada/2026-01-10/macclesfield-knock-title-holders-crystal-palace-out-of-fa-cup",
-        "publisher": "ITV News"
-      },
-      {
         "url": "https://www.thefa.com/news/2026/jan/10/emirates-fa-cup-third-round-wrap-saturday-20261001",
         "publisher": "The FA"
       }
@@ -159,10 +147,6 @@
       {
         "url": "https://www.rte.ie/sport/snooker/2026/0118/1553796-wilson-grinds-out-scrappy-masters-victory-over-higgins",
         "publisher": "RTÉ"
-      },
-      {
-        "url": "https://wtop.com/news/2026/01/kyren-wilson-beats-50-year-old-john-higgins-to-win-masters-snooker-tournament",
-        "publisher": "Associated Press"
       }
     ],
     "checked": "2026-12-18"
@@ -229,12 +213,12 @@
     "eventDate": "2026-01-13",
     "sources": [
       {
-        "url": "https://www.itv.com/news/meridian/2026-01-13/opportunity-of-a-lifetime-as-red-arrows-appoints-first-female-leader",
-        "publisher": "ITV News"
+        "url": "https://www.irishnews.com/news/uk/opportunity-of-a-lifetime-as-red-arrows-appoints-first-female-leader-B2ARE3JVPJOE5KFNELYFGCOCOU/",
+        "publisher": "The Irish News"
       },
       {
-        "url": "https://www.raf.mod.uk/display-teams/red-arrows/news/new-red-arrows-officer-commanding/",
-        "publisher": "Royal Air Force"
+        "url": "https://www.geo.tv/latest/645271-red-arrows-gets-its-first-ever-female-leader-in-60-years-know-every-detail-about-who-is-sasha-nash",
+        "publisher": "Geo News"
       }
     ],
     "checked": "2026-12-18"
@@ -253,12 +237,8 @@
     "eventDate": "2026-01-26",
     "sources": [
       {
-        "url": "https://www.lshtm.ac.uk/newsevents/news/2026/rapid-reaction-uk-loses-measles-elimination-status",
-        "publisher": "London School of Hygiene & Tropical Medicine"
-      },
-      {
-        "url": "https://www.staradvertiser.com/2026/01/26/breaking-news/european-countries-including-u-k-lose-measles-elimination-status/",
-        "publisher": "Associated Press"
+        "url": "https://www.dawn.com/news/1969341/european-countries-including-uk-lose-measles-elimination-status",
+        "publisher": "Dawn (Reuters)"
       }
     ],
     "checked": "2026-12-18"
@@ -277,19 +257,19 @@
     "eventDate": "2026-01-23",
     "sources": [
       {
-        "url": "https://www.nme.com/news/music/harry-styles-to-drop-new-single-aperture-this-week-3924541",
-        "publisher": "NME"
+        "url": "https://uproxx.com/?p=404358081",
+        "publisher": "Uproxx"
       },
       {
-        "url": "https://www.musicweek.com/labels/read/harry-styles-scores-third-no-1-single-with-aperture/093479",
-        "publisher": "Music Week"
+        "url": "https://au.variety.com/2026/music/news/harry-styles-hits-the-dance-floor-new-single-aperture-32238/",
+        "publisher": "Variety"
       }
     ],
     "checked": "2026-12-18"
   },
   {
     "slug": "y26-01-13",
-    "question": "Olivia Dean and which other singer led the BRIT Awards nominations with five each?",
+    "question": "Which of these singers jointly led the BRIT Awards nominations, with five?",
     "correct": "Lola Young",
     "incorrect": [
       "Sam Fender",
@@ -325,10 +305,6 @@
     "eventDate": "2026-01-27",
     "sources": [
       {
-        "url": "https://www.bafta.org/media-centre/press-releases/nominations-2026-ee-bafta-film-awards/",
-        "publisher": "BAFTA"
-      },
-      {
         "url": "https://www.euronews.com/2026/01/27/bafta-nominations-2026-one-battle-after-another-and-sinners-lead-the-charge",
         "publisher": "Euronews"
       }
@@ -346,7 +322,7 @@
     ],
     "difficulty": "hard",
     "topic": "deaths",
-    "eventDate": "2026-01-07",
+    "eventDate": "2026-01-08",
     "sources": [
       {
         "url": "https://www.skysports.com/football/news/12040/13491923/terry-yorath-former-leeds-and-wales-midfielder-dies-at-the-age-of-75",

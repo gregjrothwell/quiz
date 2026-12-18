@@ -61,10 +61,6 @@
     "eventDate": "2026-03-25",
     "sources": [
       {
-        "url": "https://www.anglicancommunion.org/installation-of-the-archbishop-of-canterbury/",
-        "publisher": "Anglican Communion Office"
-      },
-      {
         "url": "https://www.aljazeera.com/news/2026/3/26/sarah-mullally-enthroned-as-first-female-archbishop-of-canterbury",
         "publisher": "Al Jazeera"
       }
@@ -149,17 +145,13 @@
     "correct": "Adolescence",
     "incorrect": [
       "A Thousand Blows",
-      "Andor",
+      "The Celebrity Traitors",
       "Trespasses"
     ],
     "difficulty": "medium",
     "topic": "tv",
     "eventDate": "2026-03-24",
     "sources": [
-      {
-        "url": "https://www.bafta.org/media-centre/press-releases/nominations-tv-craft-and-tv-2026/",
-        "publisher": "BAFTA"
-      },
       {
         "url": "https://www.irishtimes.com/culture/tv-radio/2026/03/24/bafta-tv-awards-2026-graham-norton-and-philippa-dunne-lead-irish-nominees/",
         "publisher": "The Irish Times"
@@ -194,22 +186,22 @@
   {
     "slug": "y26-03-09",
     "question": "What is the title of Harry Styles' fourth solo album, released in March?",
-    "correct": "Kiss All the Time. Disco, Occasionally.",
+    "correct": "Kiss All the Time. Disco, Occasionally",
     "incorrect": [
-      "Love All the Time. Disco, Occasionally.",
-      "Kiss All the Time. Pop, Sometimes.",
-      "Dance All the Time. Disco, Mostly."
+      "Love All the Time. Disco, Occasionally",
+      "Kiss All the Time. Pop, Sometimes",
+      "Dance All the Time. Disco, Mostly"
     ],
     "difficulty": "medium",
     "topic": "music",
     "eventDate": "2026-03-06",
     "sources": [
       {
-        "url": "https://www.npr.org/2026/03/19/nx-s1-5752356/harry-styles-kiss-all-the-time-disco-occasionally-charts",
-        "publisher": "NPR"
+        "url": "https://www.musicweek.com/labels/read/harry-styles-does-chart-double-with-huge-sales-and-helps-uk-acts-to-best-no-1-run-in-a-decade/093762",
+        "publisher": "Music Week"
       },
       {
-        "url": "https://www.musicweek.com/labels/read/harry-styles-does-chart-double-with-huge-sales-and-helps-uk-acts-to-best-no-1-run-in-a-decade/093762",
+        "url": "https://www.musicweek.com/labels/read/harry-styles-scores-third-no-1-single-with-aperture/093479",
         "publisher": "Music Week"
       }
     ],
@@ -226,15 +218,15 @@
     ],
     "difficulty": "medium",
     "topic": "music",
-    "eventDate": "2026-03-02",
+    "eventDate": "2026-03-06",
     "sources": [
       {
         "url": "https://officialcharts.com/chart-news/eurovision-2026-look-mum-no-computer-eins-zwei-drei-listen-united-kingdom/",
         "publisher": "Official Charts"
       },
       {
-        "url": "https://www.hellorayo.co.uk/downtown/uk/news/uk-eurovision-song-named",
-        "publisher": "Hits Radio"
+        "url": "https://eurovisionworld.com/esc/united-kingdom-look-mum-no-computer-releases-eins-zwei-drei-for-eurovision-2026",
+        "publisher": "Eurovision World"
       }
     ],
     "checked": "2026-12-18"
@@ -279,10 +271,6 @@
       {
         "url": "https://www.gov.uk/government/news/king-charles-iii-england-coast-path-inaugurated-with-royal-visit",
         "publisher": "GOV.UK"
-      },
-      {
-        "url": "https://www.aol.com/news/stretching-2-689-miles-worlds-023607469.html",
-        "publisher": "The Independent"
       }
     ],
     "checked": "2026-12-18"

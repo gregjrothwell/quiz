@@ -1,7 +1,7 @@
 [
   {
     "slug": "y26-02-01",
-    "question": "Which skeleton racer won Team GB's first medal of the Milan Cortina Winter Olympics, taking gold?",
+    "question": "Which British athlete won Team GB's first medal of the Milan Cortina Winter Olympics, taking gold in the skeleton?",
     "correct": "Matt Weston",
     "incorrect": [
       "Dom Parsons",
@@ -15,10 +15,6 @@
       {
         "url": "https://www.thestar.com.my/sport/others/2026/02/14/olympics-skeleton-dominant-weston-powers-to-britain039s-first-gold-of-the-games",
         "publisher": "Reuters"
-      },
-      {
-        "url": "https://www.skysports.com/more-sports/olympics/news/30787/13508008/winter-olympics-2026-matt-weston-and-tabby-stoecker-win-mixed-team-skeleton-gold-for-team-gb",
-        "publisher": "Sky Sports"
       }
     ],
     "checked": "2026-12-18"
@@ -109,10 +105,6 @@
     "eventDate": "2026-02-06",
     "sources": [
       {
-        "url": "https://www.gbnews.com/money/uk-average-house-prices-top-300k-first-time-halifax-announces",
-        "publisher": "GB News"
-      },
-      {
         "url": "https://www.mortgagesolutions.co.uk/news/2026/02/06/average-house-prices-in-the-uk-rise-above-300k-for-first-time-halifax/",
         "publisher": "Mortgage Solutions"
       }
@@ -157,12 +149,12 @@
     "eventDate": "2026-02-17",
     "sources": [
       {
-        "url": "https://www.itv.com/news/meridian/2026-02-17/youtuber-and-experimental-singer-songwriter-named-as-uk-eurovision-entry",
-        "publisher": "ITV News"
+        "url": "https://www.rte.ie/entertainment/2026/0217/1558888-youtube-star-to-represent-uk-in-eurovision-song-contest",
+        "publisher": "RTÉ"
       },
       {
-        "url": "https://officialcharts.com/chart-news/look-mum-no-computer-eurovision-2026-uk-represent-who-when/",
-        "publisher": "Official Charts"
+        "url": "https://www.rollingstone.co.uk/music/electronic-musician-look-mum-no-computer-to-represent-the-uk-at-eurovision-2026-58439/",
+        "publisher": "Rolling Stone UK"
       }
     ],
     "checked": "2026-12-18"
@@ -231,10 +223,6 @@
       {
         "url": "https://www.gov.scot/news/world-cup-bank-holiday-confirmed/",
         "publisher": "Scottish Government"
-      },
-      {
-        "url": "https://www.gbnews.com/royal/king-charles-bank-holiday-world-cup-summer-uk",
-        "publisher": "GB News"
       }
     ],
     "checked": "2026-12-18"
@@ -283,30 +271,6 @@
       {
         "url": "https://www.screendaily.com/news/baftas-2026-one-battle-after-another-sinners-robert-aramayo-lead-winners/5214152.article",
         "publisher": "Screen Daily"
-      }
-    ],
-    "checked": "2026-12-18"
-  },
-  {
-    "slug": "y26-02-14",
-    "question": "Which renewable source powers the UK's first plant of its kind, switched on near Redruth in Cornwall?",
-    "correct": "Geothermal heat",
-    "incorrect": [
-      "Tidal power",
-      "Wave power",
-      "Biomass"
-    ],
-    "difficulty": "hard",
-    "topic": "science",
-    "eventDate": "2026-02-26",
-    "sources": [
-      {
-        "url": "https://businessgreen.com/news/4526196/constant-energy-source-beneath-feet-pioneering-geothermal-power-plant-cornwall",
-        "publisher": "BusinessGreen"
-      },
-      {
-        "url": "https://www.power-technology.com/news/uks-first-geothermal-plant-powers-up/",
-        "publisher": "Power Technology"
       }
     ],
     "checked": "2026-12-18"
