@@ -3,7 +3,7 @@ import { dealRandomRound, perSource, RANDOM_SOURCES, type RandomSource } from '.
 import { buildQuizQuestions, ladderFallbackNotices, type Level, type QuizQuestion, type Rng } from '../engine/state';
 import { rateFor } from '../engine/chaser';
 import { dealSurveyRound } from '../engine/survey';
-import type { PackId, SealedQuestion } from '../questions/types';
+import { chronologicalOrder, type PackId, type SealedQuestion } from '../questions/types';
 import type { PackPorts } from './ports';
 
 /**
@@ -67,10 +67,12 @@ async function dealSinglePack(
   const pool = await ports.loadPack(packId);
   const asked = await ports.loadAsked(packId).catch(() => NO_HISTORY);
   const playable = jigsawEnabled ? pool.filter((question) => question.jigsaw === true) : pool;
-  const questions = buildQuizQuestions(playable, count, level, rng, asked.ids);
+  // Quiz of the Year walks the months in order and is never a ladder.
+  const order = chronologicalOrder(packId);
+  const questions = buildQuizQuestions(playable, count, level, rng, asked.ids, order);
   return {
     questions,
-    ladderNotices: level === 'ramp' ? ladderFallbackNotices(questions, count) : [],
+    ladderNotices: level === 'ramp' && order === null ? ladderFallbackNotices(questions, count) : [],
     remember: async () => {
       await ports
         .recordAsked(

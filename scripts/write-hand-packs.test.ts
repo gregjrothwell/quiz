@@ -63,6 +63,7 @@ describe('mergeIndex', () => {
       'themes',
       'tags',
       'higher',
+      'year-2026',
     ]);
   });
 });

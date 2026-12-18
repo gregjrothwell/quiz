@@ -21,6 +21,8 @@ export const NEW_UNTIL: Partial<Record<PackId, string>> = {
   // Theme Tunes and Higher or Lower, 25 Oct 2026 (release-25-oct).
   themes: '2026-11-08',
   higher: '2026-11-08',
+  // Full Fat Quiz of the Year 2026, live 18 Dec 2026. Greg: off on 10 January.
+  'year-2026': '2027-01-09',
 };
 
 /**

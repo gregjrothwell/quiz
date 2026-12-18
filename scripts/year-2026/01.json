@@ -1,0 +1,338 @@
+[
+  {
+    "slug": "y26-01-01",
+    "question": "Which darts star successfully defended his PDC World Championship title with a 7-1 win in the final at Alexandra Palace?",
+    "correct": "Luke Littler",
+    "incorrect": [
+      "Luke Humphries",
+      "Michael van Gerwen",
+      "Gerwyn Price"
+    ],
+    "difficulty": "easy",
+    "topic": "sport",
+    "eventDate": "2026-01-03",
+    "sources": [
+      {
+        "url": "https://www.skysports.com/darts/news/13489993/world-darts-championship-2026-luke-littler-thrashes-gian-van-veen-in-final-to-retain-title-at-alexandra-palace",
+        "publisher": "Sky Sports"
+      },
+      {
+        "url": "https://www.irishtimes.com/sport/2026/01/03/luke-littler-claims-back-to-back-pdc-world-championship-titles/",
+        "publisher": "The Irish Times"
+      }
+    ],
+    "checked": "2026-12-18"
+  },
+  {
+    "slug": "y26-01-02",
+    "question": "Which party did Robert Jenrick join after Kemi Badenoch sacked him from the Conservative shadow cabinet?",
+    "correct": "Reform UK",
+    "incorrect": [
+      "Labour",
+      "Liberal Democrats",
+      "Green Party"
+    ],
+    "difficulty": "easy",
+    "topic": "politics",
+    "eventDate": "2026-01-15",
+    "sources": [
+      {
+        "url": "https://www.irishtimes.com/world/uk/2026/01/15/tory-leader-kemi-bandenoch-sacks-robert-jenrick-for-plotting-in-secret-to-defect",
+        "publisher": "The Irish Times"
+      }
+    ],
+    "checked": "2026-12-18"
+  },
+  {
+    "slug": "y26-01-03",
+    "question": "Keir Starmer became the first British prime minister since 2018 to visit which country?",
+    "correct": "China",
+    "incorrect": [
+      "India",
+      "Japan",
+      "Brazil"
+    ],
+    "difficulty": "easy",
+    "topic": "news",
+    "eventDate": "2026-01-29",
+    "sources": [
+      {
+        "url": "https://www.aljazeera.com/news/2026/1/29/chinas-xi-jinping-uks-kier-starmer-agree-to-deepen-economic-ties",
+        "publisher": "Al Jazeera"
+      }
+    ],
+    "checked": "2026-12-18"
+  },
+  {
+    "slug": "y26-01-04",
+    "question": "What first did the winners of series four of The Traitors UK achieve?",
+    "correct": "First time two Traitors won together",
+    "incorrect": [
+      "A lone Faithful won for the first time",
+      "Three finalists split the prize pot",
+      "The pot topped £100,000 for the first time"
+    ],
+    "difficulty": "easy",
+    "topic": "tv",
+    "eventDate": "2026-01-23",
+    "sources": [
+      {
+        "url": "https://news.stv.tv/entertainment/traitors-rachel-and-stephen-make-series-history-as-dual-winners",
+        "publisher": "STV News"
+      },
+      {
+        "url": "https://www.hellorayo.co.uk/cool-fm/local/news/traitors-stephen-rachel-final",
+        "publisher": "Hits Radio"
+      }
+    ],
+    "checked": "2026-12-18"
+  },
+  {
+    "slug": "y26-01-05",
+    "question": "Which BBC Breakfast weather presenter announced she was leaving the BBC after more than 25 years?",
+    "correct": "Carol Kirkwood",
+    "incorrect": [
+      "Sarah Keith-Lucas",
+      "Matt Taylor",
+      "Tomasz Schafernaker"
+    ],
+    "difficulty": "easy",
+    "topic": "tv",
+    "eventDate": "2026-01-27",
+    "sources": [
+      {
+        "url": "https://www.rte.ie/entertainment/2026/0127/1555311-weather-presenter-carol-kirkwood-signs-off-from-bbc",
+        "publisher": "RTÉ"
+      },
+      {
+        "url": "https://news.stv.tv/entertainment/weather-presenter-carol-kirkwood-to-leave-bbc-after-more-than-25-years",
+        "publisher": "STV News"
+      }
+    ],
+    "checked": "2026-12-18"
+  },
+  {
+    "slug": "y26-01-06",
+    "question": "Which sixth-tier club beat FA Cup holders Crystal Palace 2-1 in the third round?",
+    "correct": "Macclesfield",
+    "incorrect": [
+      "Altrincham",
+      "Chester",
+      "Southport"
+    ],
+    "difficulty": "medium",
+    "topic": "sport",
+    "eventDate": "2026-01-10",
+    "sources": [
+      {
+        "url": "https://www.thefa.com/news/2026/jan/10/emirates-fa-cup-third-round-wrap-saturday-20261001",
+        "publisher": "The FA"
+      }
+    ],
+    "checked": "2026-12-18"
+  },
+  {
+    "slug": "y26-01-07",
+    "question": "Who beat 50-year-old John Higgins in the final to win the Masters snooker at Alexandra Palace?",
+    "correct": "Kyren Wilson",
+    "incorrect": [
+      "Judd Trump",
+      "Mark Selby",
+      "Ronnie O'Sullivan"
+    ],
+    "difficulty": "medium",
+    "topic": "sport",
+    "eventDate": "2026-01-18",
+    "sources": [
+      {
+        "url": "https://www.rte.ie/sport/snooker/2026/0118/1553796-wilson-grinds-out-scrappy-masters-victory-over-higgins",
+        "publisher": "RTÉ"
+      }
+    ],
+    "checked": "2026-12-18"
+  },
+  {
+    "slug": "y26-01-08",
+    "question": "Which round-number milestone did the FTSE 100 pass for the first time?",
+    "correct": "10,000 points",
+    "incorrect": [
+      "9,000 points",
+      "11,000 points",
+      "12,500 points"
+    ],
+    "difficulty": "medium",
+    "topic": "money",
+    "eventDate": "2026-01-02",
+    "sources": [
+      {
+        "url": "https://www.thestar.com.my/business/business-news/2026/01/02/britain039s-ftse-100-index-hits-10000-mark-for-first-time",
+        "publisher": "Reuters"
+      },
+      {
+        "url": "https://www.thenationalnews.com/business/markets/2026/01/02/uks-ftse-breaks-10000-mark-for-first-time-in-new-year-rally",
+        "publisher": "The National"
+      }
+    ],
+    "checked": "2026-12-18"
+  },
+  {
+    "slug": "y26-01-09",
+    "question": "Which named storm led the Met Office to issue a rare red wind warning for Cornwall and the Isles of Scilly?",
+    "correct": "Storm Goretti",
+    "incorrect": [
+      "Storm Eowyn",
+      "Storm Darragh",
+      "Storm Ciarán"
+    ],
+    "difficulty": "medium",
+    "topic": "weather",
+    "eventDate": "2026-01-08",
+    "sources": [
+      {
+        "url": "https://www.metoffice.gov.uk/about-us/news-and-media/media-centre/weather-and-climate-news/2026/red-warning-for-wind-issued-as-storm-goretti-approaches",
+        "publisher": "Met Office"
+      },
+      {
+        "url": "https://www.irishnews.com/news/uk/rare-red-warning-for-wind-issued-for-parts-of-south-west-as-storm-goretti-nears-PAEFJALQBBM2VH3346QCHFIVQE/",
+        "publisher": "The Irish News"
+      }
+    ],
+    "checked": "2026-12-18"
+  },
+  {
+    "slug": "y26-01-10",
+    "question": "Wing Commander Sasha Nash became the first woman to do what for the Red Arrows?",
+    "correct": "Lead the team",
+    "incorrect": [
+      "Fly as one of its pilots",
+      "Work on its ground crew",
+      "Command the whole Royal Air Force"
+    ],
+    "difficulty": "medium",
+    "topic": "news",
+    "eventDate": "2026-01-13",
+    "sources": [
+      {
+        "url": "https://www.irishnews.com/news/uk/opportunity-of-a-lifetime-as-red-arrows-appoints-first-female-leader-B2ARE3JVPJOE5KFNELYFGCOCOU/",
+        "publisher": "The Irish News"
+      },
+      {
+        "url": "https://www.geo.tv/latest/645271-red-arrows-gets-its-first-ever-female-leader-in-60-years-know-every-detail-about-who-is-sasha-nash",
+        "publisher": "Geo News"
+      }
+    ],
+    "checked": "2026-12-18"
+  },
+  {
+    "slug": "y26-01-11",
+    "question": "In January the World Health Organization said the UK had lost its elimination status for which disease?",
+    "correct": "Measles",
+    "incorrect": [
+      "Polio",
+      "Mumps",
+      "Whooping cough"
+    ],
+    "difficulty": "medium",
+    "topic": "science",
+    "eventDate": "2026-01-26",
+    "sources": [
+      {
+        "url": "https://www.dawn.com/news/1969341/european-countries-including-uk-lose-measles-elimination-status",
+        "publisher": "Dawn (Reuters)"
+      }
+    ],
+    "checked": "2026-12-18"
+  },
+  {
+    "slug": "y26-01-12",
+    "question": "Which British pop star returned with the single 'Aperture', his first new music in several years?",
+    "correct": "Harry Styles",
+    "incorrect": [
+      "Louis Tomlinson",
+      "Niall Horan",
+      "Zayn Malik"
+    ],
+    "difficulty": "medium",
+    "topic": "music",
+    "eventDate": "2026-01-23",
+    "sources": [
+      {
+        "url": "https://uproxx.com/?p=404358081",
+        "publisher": "Uproxx"
+      },
+      {
+        "url": "https://au.variety.com/2026/music/news/harry-styles-hits-the-dance-floor-new-single-aperture-32238/",
+        "publisher": "Variety"
+      }
+    ],
+    "checked": "2026-12-18"
+  },
+  {
+    "slug": "y26-01-13",
+    "question": "Which of these singers jointly led the BRIT Awards nominations, with five?",
+    "correct": "Lola Young",
+    "incorrect": [
+      "Sam Fender",
+      "Dua Lipa",
+      "Lily Allen"
+    ],
+    "difficulty": "hard",
+    "topic": "music",
+    "eventDate": "2026-01-21",
+    "sources": [
+      {
+        "url": "https://www.musicweek.com/public_html/index.php/media/read/olivia-dean-and-lola-young-lead-next-generation-brit-awards-2026-nominations-with-five-nods-each/093422",
+        "publisher": "Music Week"
+      },
+      {
+        "url": "https://www.udiscovermusic.com/news/brit-awards-2026-nominations/",
+        "publisher": "uDiscover Music"
+      }
+    ],
+    "checked": "2026-12-18"
+  },
+  {
+    "slug": "y26-01-14",
+    "question": "Which film led the 2026 BAFTA Film Award nominations with 14?",
+    "correct": "One Battle After Another",
+    "incorrect": [
+      "Sinners",
+      "Hamnet",
+      "Frankenstein"
+    ],
+    "difficulty": "hard",
+    "topic": "film",
+    "eventDate": "2026-01-27",
+    "sources": [
+      {
+        "url": "https://www.euronews.com/2026/01/27/bafta-nominations-2026-one-battle-after-another-and-sinners-lead-the-charge",
+        "publisher": "Euronews"
+      }
+    ],
+    "checked": "2026-12-18"
+  },
+  {
+    "slug": "y26-01-15",
+    "question": "Which former Leeds United midfielder and Wales manager died aged 75?",
+    "correct": "Terry Yorath",
+    "incorrect": [
+      "Chris Coleman",
+      "Mark Hughes",
+      "Ryan Giggs"
+    ],
+    "difficulty": "hard",
+    "topic": "deaths",
+    "eventDate": "2026-01-08",
+    "sources": [
+      {
+        "url": "https://www.skysports.com/football/news/12040/13491923/terry-yorath-former-leeds-and-wales-midfielder-dies-at-the-age-of-75",
+        "publisher": "Sky Sports"
+      },
+      {
+        "url": "https://www.rte.ie/sport/soccer/2026/0108/1552071-former-leeds-and-wales-star-terry-yorath-dies-aged-75",
+        "publisher": "RTÉ"
+      }
+    ],
+    "checked": "2026-12-18"
+  }
+]

@@ -1,0 +1,266 @@
+[
+  {
+    "slug": "y26-08-01",
+    "question": "On 13 August Kew Gardens provisionally recorded what temperature, the UK's fifth-hottest day on record?",
+    "correct": "38.1°C",
+    "incorrect": [
+      "36.4°C",
+      "37.2°C",
+      "39.6°C"
+    ],
+    "difficulty": "hard",
+    "topic": "weather",
+    "eventDate": "2026-08-13",
+    "sources": [
+      {
+        "url": "https://www.metoffice.gov.uk/about-us/news-and-media/media-centre/weather-and-climate-news/2026/latest-heatwave-peaks-with-381c-recorded-and-rain-on-the-horizon-in-the-south",
+        "publisher": "Met Office"
+      }
+    ],
+    "checked": "2026-12-18"
+  },
+  {
+    "slug": "y26-08-02",
+    "question": "Most of the UK saw over 90% of the Sun covered, the best view since 1999. What was the event?",
+    "correct": "A partial solar eclipse",
+    "incorrect": [
+      "A lunar eclipse",
+      "A supermoon",
+      "A meteor storm"
+    ],
+    "difficulty": "easy",
+    "topic": "science",
+    "eventDate": "2026-08-12",
+    "sources": [
+      {
+        "url": "https://ras.ac.uk/news-and-press/news/solar-eclipse-pictures-uk-and-europe-treated-best-show-27-years",
+        "publisher": "Royal Astronomical Society"
+      }
+    ],
+    "checked": "2026-12-18"
+  },
+  {
+    "slug": "y26-08-03",
+    "question": "Which satirical candidate came second behind Nigel Farage in the Clacton by-election?",
+    "correct": "Count Binface",
+    "incorrect": [
+      "Lord Buckethead",
+      "Howling Laud Hope",
+      "Laurence Fox"
+    ],
+    "difficulty": "medium",
+    "topic": "politics",
+    "eventDate": "2026-08-14",
+    "sources": [
+      {
+        "url": "https://www.lbc.co.uk/politics/uk-politics/nigel-farage-clacton-by-election-win/",
+        "publisher": "LBC"
+      }
+    ],
+    "checked": "2026-12-18"
+  },
+  {
+    "slug": "y26-08-04",
+    "question": "Wetherspoons banned customers from doing what in its pubs?",
+    "correct": "Playing music or taking calls on speaker",
+    "incorrect": [
+      "Using laptops at tables",
+      "Bringing dogs into the bar",
+      "Paying with cash at the bar"
+    ],
+    "difficulty": "easy",
+    "topic": "viral",
+    "eventDate": "2026-08-17",
+    "sources": [
+      {
+        "url": "https://www.irishnews.com/news/uk/wetherspoons-bans-customers-from-playing-music-and-taking-calls-on-speaker-A4PMDYGP6VNGNPVE3NQ3UTDKLM/",
+        "publisher": "The Irish News"
+      }
+    ],
+    "checked": "2026-12-18"
+  },
+  {
+    "slug": "y26-08-05",
+    "question": "Which team won the men's Hundred, beating Trent Rockets in the final at Lord's?",
+    "correct": "Manchester Super Giants",
+    "incorrect": [
+      "Oval Invincibles",
+      "Southern Brave",
+      "Birmingham Phoenix"
+    ],
+    "difficulty": "hard",
+    "topic": "sport",
+    "eventDate": "2026-08-16",
+    "sources": [
+      {
+        "url": "https://www.skysports.com/share/13573676",
+        "publisher": "Sky Sports"
+      }
+    ],
+    "checked": "2026-12-18"
+  },
+  {
+    "slug": "y26-08-06",
+    "question": "Which newly promoted side beat Manchester United 2-0 on the opening weekend of the Premier League season?",
+    "correct": "Hull City",
+    "incorrect": [
+      "Ipswich Town",
+      "Sunderland",
+      "Brighton"
+    ],
+    "difficulty": "medium",
+    "topic": "sport",
+    "eventDate": "2026-08-22",
+    "sources": [
+      {
+        "url": "https://www.premierleague.com/en/news/4692754/saturday-wrap-dream-returns-for-promoted-hull-and-ipswich/",
+        "publisher": "Premier League"
+      }
+    ],
+    "checked": "2026-12-18"
+  },
+  {
+    "slug": "y26-08-07",
+    "question": "By roughly what percentage did Ofgem say the energy price cap would rise from October?",
+    "correct": "4%",
+    "incorrect": [
+      "2%",
+      "7%",
+      "12%"
+    ],
+    "difficulty": "medium",
+    "topic": "money",
+    "eventDate": "2026-08-26",
+    "sources": [
+      {
+        "url": "https://ofgem.gov.uk/press-release/energy-price-cap-will-rise-4-october-2026",
+        "publisher": "Ofgem"
+      }
+    ],
+    "checked": "2026-12-18"
+  },
+  {
+    "slug": "y26-08-08",
+    "question": "Plug-in solar kits became legal in Great Britain. Each can produce up to how many watts?",
+    "correct": "800",
+    "incorrect": [
+      "400",
+      "1,200",
+      "2,000"
+    ],
+    "difficulty": "medium",
+    "topic": "science",
+    "eventDate": "2026-08-27",
+    "sources": [
+      {
+        "url": "https://gov.uk/government/news/households-can-save-as-plug-in-solar-panels-come-to-market",
+        "publisher": "GOV.UK"
+      }
+    ],
+    "checked": "2026-12-18"
+  },
+  {
+    "slug": "y26-08-09",
+    "question": "Alongside a wildfire Emergency Alert on phones, the government temporarily banned shops from selling what?",
+    "correct": "Disposable barbecues",
+    "incorrect": [
+      "Cigarette lighters",
+      "Camping stoves",
+      "Portable petrol cans"
+    ],
+    "difficulty": "easy",
+    "topic": "news",
+    "eventDate": "2026-08-14",
+    "sources": [
+      {
+        "url": "https://www.gov.uk/government/news/emergency-alert-to-be-sent-to-england-and-wales-as-government-steps-up-wildfire-response-with-funding-military-support-and-bbq-ban",
+        "publisher": "GOV.UK"
+      }
+    ],
+    "checked": "2026-12-18"
+  },
+  {
+    "slug": "y26-08-10",
+    "question": "UK CPI inflation rose to what rate in the 12 months to July?",
+    "correct": "2.9%",
+    "incorrect": [
+      "2.7%",
+      "3.1%",
+      "3.5%"
+    ],
+    "difficulty": "hard",
+    "topic": "money",
+    "eventDate": "2026-08-19",
+    "sources": [
+      {
+        "url": "https://www.ons.gov.uk/economy/inflationandpriceindices/bulletins/consumerpriceinflation/july2026",
+        "publisher": "Office for National Statistics"
+      }
+    ],
+    "checked": "2026-12-18"
+  },
+  {
+    "slug": "y26-08-11",
+    "question": "Which of these countries did Buckingham Palace say the King would visit on his autumn tour?",
+    "correct": "Guyana",
+    "incorrect": [
+      "Jamaica",
+      "Barbados",
+      "Belize"
+    ],
+    "difficulty": "medium",
+    "topic": "royals",
+    "eventDate": "2026-08-26",
+    "sources": [
+      {
+        "url": "https://www.irishnews.com/news/uk/king-and-queens-autumn-tour-destination-revealed-DUKKEBVNWZJGXP6KO6WENTJOPM/",
+        "publisher": "The Irish News"
+      },
+      {
+        "url": "https://www.cp24.com/news/world/2026/08/26/king-charles-and-queen-camilla-to-carry-out-tour-of-caribbean-nations/",
+        "publisher": "CP24"
+      }
+    ],
+    "checked": "2026-12-18"
+  },
+  {
+    "slug": "y26-08-13",
+    "question": "Which British sprinter won a record four gold medals at the European Athletics Championships in Birmingham?",
+    "correct": "Amy Hunt",
+    "incorrect": [
+      "Dina Asher-Smith",
+      "Daryll Neita",
+      "Imani-Lara Lansiquot"
+    ],
+    "difficulty": "medium",
+    "topic": "sport",
+    "eventDate": "2026-08-16",
+    "sources": [
+      {
+        "url": "https://worldathletics.org/news/report/european-championships-2026-birmingham-duplantis-hunt-vainio",
+        "publisher": "World Athletics"
+      }
+    ],
+    "checked": "2026-12-18"
+  },
+  {
+    "slug": "y26-08-14",
+    "question": "Which Conservative quit the shadow cabinet to stand for London mayor?",
+    "correct": "James Cleverly",
+    "incorrect": [
+      "Priti Patel",
+      "Chris Philp",
+      "Mel Stride"
+    ],
+    "difficulty": "medium",
+    "topic": "politics",
+    "eventDate": "2026-08-29",
+    "sources": [
+      {
+        "url": "https://www.irishnews.com/news/uk/cleverly-announces-resignation-from-shadow-cabinet-to-run-for-london-mayor-3PH6GGUAWNMCFNNS34PDEMXZ3E/",
+        "publisher": "The Irish News"
+      }
+    ],
+    "checked": "2026-12-18"
+  }
+]

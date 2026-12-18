@@ -252,5 +252,16 @@
       "medium": 30,
       "hard": 30
     }
+  },
+  {
+    "id": "year-2026",
+    "title": "Full Fat Quiz of the Year 2026",
+    "blurb": "The year we had, a month at a time: news, sport, telly and the rest, January to mid-December.",
+    "count": 167,
+    "counts": {
+      "easy": 50,
+      "medium": 83,
+      "hard": 34
+    }
   }
 ]

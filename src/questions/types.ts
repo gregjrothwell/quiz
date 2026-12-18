@@ -52,6 +52,9 @@ export const PACK_IDS = [
   'higher',
   // No answers anywhere: the room is the answer. docs/decisions/survey-says.md.
   'survey',
+  // Full Fat Quiz of the Year 2026: a round walks the months in order.
+  // docs/decisions/quiz-of-the-year.md.
+  'year-2026',
 ] as const;
 
 /**
@@ -72,6 +75,7 @@ export const HAND_BUILT_PACK_IDS = [
   'themes',
   'tags',
   'higher',
+  'year-2026',
 ] as const;
 
 /**
@@ -84,6 +88,50 @@ export const HAND_BUILT_PACK_IDS = [
  * to its title, so the round played as a pick at random.
  */
 export const RETIRED_PACK_IDS: readonly string[] = ['sleeves'];
+
+export const MONTH_NAMES = [
+  'January',
+  'February',
+  'March',
+  'April',
+  'May',
+  'June',
+  'July',
+  'August',
+  'September',
+  'October',
+  'November',
+  'December',
+] as const;
+
+/**
+ * Packs whose rounds walk their categories in a fixed order, and that order.
+ *
+ * Quiz of the Year's category is the month, shown as the chip on the question
+ * screen, so a round spreads across the months and plays January first and
+ * December last (`selectChronological`). The Ladder is not offered on these:
+ * a climb by level and a walk through the calendar cannot both hold
+ * (`availableFor`). docs/decisions/quiz-of-the-year.md, Greg's calls 5 and 8.
+ */
+export const CHRONOLOGICAL_PACKS: Partial<Record<string, readonly string[]>> = {
+  'year-2026': MONTH_NAMES,
+};
+
+/**
+ * Packs played on the Christmas set: warm lights and slow snow on the stage,
+ * and a festive card in the lobby. Greg, 18 December 2026, for Quiz of the
+ * Year ("some christmas styling"). Styling only: nothing about the round.
+ */
+export const FESTIVE_PACKS: readonly string[] = ['year-2026'];
+
+export function isFestivePack(id: string | null | undefined): boolean {
+  return id != null && FESTIVE_PACKS.includes(id);
+}
+
+/** The order a pack's rounds walk, or null for a pack drawn as usual. */
+export function chronologicalOrder(packId: string): readonly string[] | null {
+  return CHRONOLOGICAL_PACKS[packId] ?? null;
+}
 
 export function isRetiredPack(id: string): boolean {
   return RETIRED_PACK_IDS.includes(id);
@@ -374,7 +422,12 @@ export const PACK_META: Record<PackId, { title: string; blurb: string }> = {
   higher: {
     title: 'Higher or Lower',
     blurb: 'One price you are given, one you are not. Does it cost more or less?',
-  },  survey: {
+  },
+  'year-2026': {
+    title: 'Full Fat Quiz of the Year 2026',
+    blurb: 'The year we had, a month at a time: news, sport, telly and the rest, January to mid-December.',
+  },
+  survey: {
     title: 'Survey Says',
     blurb: 'We asked the office. Tell us first, then guess what the room said.',
   },

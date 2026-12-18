@@ -114,7 +114,7 @@ describe('the published packs are sealed', () => {
   // Guards the guard. A glob that quietly matched nothing would make every
   // assertion below pass while checking not one thing.
   test('there are packs to check', () => {
-    expect(packFiles.length).toBe(24);
+    expect(packFiles.length).toBe(25);
   });
 
   test.each(packFiles)('%s ships no answer', (name) => {

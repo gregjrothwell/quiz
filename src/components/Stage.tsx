@@ -27,15 +27,18 @@ import { SoundToggle } from './SoundToggle';
  * was. Nothing here decides anything: the stylesheet reads `data-mood` and the
  * whole effect lives there, so a lighting change never costs a render.
  */
-export function Stage({ children, mood }: { children: ReactNode; mood?: Phase }) {
+export function Stage({ children, mood, festive = false }: { children: ReactNode; mood?: Phase; festive?: boolean }) {
   return (
-    <div className="stage" data-mood={mood}>
+    <div className="stage" data-mood={mood} data-season={festive ? 'festive' : undefined}>
       <div className="beams" aria-hidden="true">
         <i />
         <i />
         <i />
         <i />
       </div>
+      {/* The Christmas set (`isFestivePack`): a layer of slow snow behind
+          everything, which the stylesheet stops for reduced motion. */}
+      {festive ? <div className="snow" aria-hidden="true" /> : null}
       {/* Keyed on the phase, so each new screen remounts it and it crosses once —
           the television stinger between segments. Never in the way: it is
           `pointer-events: none` and off the edge of the stage when it stops. */}

@@ -446,7 +446,7 @@ const EVERY_PACK: PackSummary[] = (
     ['uk-leaning', 1500], ['video-games', 1400], ['melody', 70], ['picture', 49],
     ['flags', 76], ['tunes', 424], ['sleeves', 212], ['screens', 445],
     ['catchphrase', 233], ['blanks', 148], ['prices', 154], ['artists', 259], ['themes', 65], ['random', 294],
-    ['tags', 81], ['survey', 40], ['higher', 90],
+    ['tags', 81], ['survey', 40], ['higher', 90], ['year-2026', 180],
   ] as const
 ).map(([id, count]) => ({
   id,

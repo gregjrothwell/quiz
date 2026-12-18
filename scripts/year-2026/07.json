@@ -1,0 +1,306 @@
+[
+ {
+  "slug": "y26-07-01",
+  "question": "Which Welsh singer, famous for 'Total Eclipse of the Heart', died aged 75?",
+  "correct": "Bonnie Tyler",
+  "incorrect": [
+   "Shirley Bassey",
+   "Mary Hopkin",
+   "Cerys Matthews"
+  ],
+  "difficulty": "easy",
+  "topic": "deaths",
+  "eventDate": "2026-07-09",
+  "sources": [
+   {
+    "url": "https://www.officialcharts.com/chart-news/bonnie-tyler-dies-aged-75/",
+    "publisher": "Official Charts"
+   }
+  ],
+  "checked": "2026-12-18"
+ },
+ {
+  "slug": "y26-07-02",
+  "question": "Which British runner broke the men's mile world record in London, ending a record that had stood since 1999?",
+  "correct": "Josh Kerr",
+  "incorrect": [
+   "Jake Wightman",
+   "Jake Heyward",
+   "Neil Gourley"
+  ],
+  "difficulty": "medium",
+  "topic": "sport",
+  "eventDate": "2026-07-18",
+  "sources": [
+   {
+    "url": "https://worldathletics.org/news/report/london-athletics-meet-2026-josh-kerr-world-mile-record",
+    "publisher": "World Athletics"
+   }
+  ],
+  "checked": "2026-12-18"
+ },
+ {
+  "slug": "y26-07-03",
+  "question": "Which country won the World Cup, beating Argentina 1-0 after extra time in the final?",
+  "correct": "Spain",
+  "incorrect": [
+   "France",
+   "Brazil",
+   "Germany"
+  ],
+  "difficulty": "easy",
+  "topic": "sport",
+  "eventDate": "2026-07-19",
+  "sources": [
+   {
+    "url": "https://inside.fifa.com/en/news/spain-unprecedented-global-double-new-milestones-historic-world-cup-2026",
+    "publisher": "FIFA"
+   }
+  ],
+  "checked": "2026-12-18"
+ },
+ {
+  "slug": "y26-07-04",
+  "question": "Who won the Open at Royal Birkdale, finishing one shot clear of the runner-up?",
+  "correct": "Ryan Fox",
+  "incorrect": [
+   "Cameron Young",
+   "Scottie Scheffler",
+   "Tommy Fleetwood"
+  ],
+  "difficulty": "medium",
+  "topic": "sport",
+  "eventDate": "2026-07-19",
+  "sources": [
+   {
+    "url": "https://www.skysports.com/golf/news/11061/13563608/the-open-2026-leaderboard-latest-golf-scores-from-royal-birkdale-and-weather-tee-times-for-final-mens-major-of-the-year",
+    "publisher": "Sky Sports"
+   }
+  ],
+  "checked": "2026-12-18"
+ },
+ {
+  "slug": "y26-07-05",
+  "question": "Who scored England's only goal in their 2-1 World Cup semi-final defeat by Argentina?",
+  "correct": "Anthony Gordon",
+  "incorrect": [
+   "Harry Kane",
+   "Jude Bellingham",
+   "Bukayo Saka"
+  ],
+  "difficulty": "hard",
+  "topic": "sport",
+  "eventDate": "2026-07-15",
+  "sources": [
+   {
+    "url": "https://skysports.com/football/england-vs-argentina/report/549867",
+    "publisher": "Sky Sports"
+   }
+  ],
+  "checked": "2026-12-18"
+ },
+ {
+  "slug": "y26-07-06",
+  "question": "Ofcom fined which broadband provider £28m for making it too hard for customers to cancel their contracts?",
+  "correct": "Virgin Media",
+  "incorrect": [
+   "BT",
+   "TalkTalk",
+   "Plusnet"
+  ],
+  "difficulty": "medium",
+  "topic": "money",
+  "eventDate": "2026-07-08",
+  "sources": [
+   {
+    "url": "https://www.ofcom.org.uk/phones-and-broadband/switching-provider/ofcom-fines-virgin-media-28m-for-repeatedly-preventing-customers-from-cancelling-contracts",
+    "publisher": "Ofcom"
+   }
+  ],
+  "checked": "2026-12-18"
+ },
+ {
+  "slug": "y26-07-07",
+  "question": "Cutting VAT on household electricity to zero was expected to save a typical household about how much a year?",
+  "correct": "£45",
+  "incorrect": [
+   "£15",
+   "£100",
+   "£250"
+  ],
+  "difficulty": "hard",
+  "topic": "money",
+  "eventDate": "2026-07-21",
+  "sources": [
+   {
+    "url": "https://www.gov.uk/government/news/new-pm-cuts-tax-on-household-electricity-bills-to-give-breathing-space-on-cost-of-living",
+    "publisher": "GOV.UK"
+   }
+  ],
+  "checked": "2026-12-18"
+ },
+ {
+  "slug": "y26-07-08",
+  "question": "England had its driest July on record. Roughly what share of its average July rainfall did it get?",
+  "correct": "About 10%",
+  "incorrect": [
+   "About 30%",
+   "About 50%",
+   "About 70%"
+  ],
+  "difficulty": "medium",
+  "topic": "weather",
+  "eventDate": "2026-07-31",
+  "sources": [
+   {
+    "url": "https://www.metoffice.gov.uk/about-us/news-and-media/media-centre/weather-and-climate-news/2026/historic-july-sees-record-dryness-unprecedented-sunshine-and-exceptional-warmth",
+    "publisher": "Met Office"
+   }
+  ],
+  "checked": "2026-12-18"
+ },
+ {
+  "slug": "y26-07-09",
+  "question": "The Bayeux Tapestry arrived in England on loan from France. Which London museum is showing it?",
+  "correct": "The British Museum",
+  "incorrect": [
+   "The V&A",
+   "The Science Museum",
+   "The British Library"
+  ],
+  "difficulty": "easy",
+  "topic": "news",
+  "eventDate": "2026-07-10",
+  "sources": [
+   {
+    "url": "https://news.stv.tv/world/bayeux-tapestry-arrives-in-england-after-secret-overnight-journey-from-france",
+    "publisher": "STV News"
+   }
+  ],
+  "checked": "2026-12-18"
+ },
+ {
+  "slug": "y26-07-10",
+  "question": "Which broadcaster agreed to buy ITV's media and entertainment business, including ITVX, for £1.6bn?",
+  "correct": "Sky",
+  "incorrect": [
+   "Netflix",
+   "Amazon",
+   "Paramount"
+  ],
+  "difficulty": "medium",
+  "topic": "tv",
+  "eventDate": "2026-07-06",
+  "sources": [
+   {
+    "url": "https://www.cityam.com/sky-snaps-up-itv-broadcasting-arm-in-1-6bn-deal/",
+    "publisher": "City AM"
+   }
+  ],
+  "checked": "2026-12-18"
+ },
+ {
+  "slug": "y26-07-11",
+  "question": "Which BBC stand-up showcase was axed after 22 years?",
+  "correct": "Live at the Apollo",
+  "incorrect": [
+   "Have I Got News for You",
+   "Taskmaster",
+   "Would I Lie to You?"
+  ],
+  "difficulty": "hard",
+  "topic": "tv",
+  "eventDate": "2026-07-29",
+  "sources": [
+   {
+    "url": "https://www.irishnews.com/news/uk/bbc-cancels-blankety-blank-celebrity-mastermind-and-live-at-the-apollo-PNVXTDHDEFKL5F3GKYN76VYDTE/",
+    "publisher": "The Irish News"
+   }
+  ],
+  "checked": "2026-12-18"
+ },
+ {
+  "slug": "y26-07-12",
+  "question": "Sam Fender and Olivia Dean's 'Rein Me In' broke the longest-running British number one record, held by which band's 'Love Is All Around'?",
+  "correct": "Wet Wet Wet",
+  "incorrect": [
+   "Take That",
+   "Oasis",
+   "Spice Girls"
+  ],
+  "difficulty": "easy",
+  "topic": "music",
+  "eventDate": "2026-07-10",
+  "sources": [
+   {
+    "url": "https://www.officialcharts.com/chart-news/sam-fender-olivia-dean-rein-me-in-record-breaking-longest-running-british-number-1/",
+    "publisher": "Official Charts"
+   }
+  ],
+  "checked": "2026-12-18"
+ },
+ {
+  "slug": "y26-07-13",
+  "question": "Which music legend's album 'The Boys of Dungeon Lane' was shortlisted for the Mercury Prize?",
+  "correct": "Paul McCartney",
+  "incorrect": [
+   "Elton John",
+   "Rod Stewart",
+   "Ringo Starr"
+  ],
+  "difficulty": "easy",
+  "topic": "music",
+  "eventDate": "2026-07-30",
+  "sources": [
+   {
+    "url": "https://www.officialcharts.com/chart-news/mercury-prize-2026-album-of-the-year-nominees-shortlisted/",
+    "publisher": "Official Charts"
+   }
+  ],
+  "checked": "2026-12-18"
+ },
+ {
+  "slug": "y26-07-14",
+  "question": "Which couple won Love Island and the £50,000 prize?",
+  "correct": "Lorenzo and Julia",
+  "incorrect": [
+   "Jasmine and Kavan",
+   "Angelista and Simba",
+   "Mica and Samraj"
+  ],
+  "difficulty": "medium",
+  "topic": "tv",
+  "eventDate": "2026-07-27",
+  "sources": [
+   {
+    "url": "https://www.lbc.co.uk/news/entertainment/love-island-2026-winners-crowned-after-bombshell-filled-series-of-shock-twists/",
+    "publisher": "LBC"
+   },
+   {
+    "url": "https://www.capitalfm.com/news/tv-film/love-island/2026-winners-lorenzo-and-julia/",
+    "publisher": "Capital FM"
+   }
+  ],
+  "checked": "2026-12-18"
+ },
+ {
+  "slug": "y26-07-15",
+  "question": "Before becoming Prime Minister, Andy Burnham was Mayor of which city region?",
+  "correct": "Greater Manchester",
+  "incorrect": [
+   "West Yorkshire",
+   "Liverpool City Region",
+   "West Midlands"
+  ],
+  "difficulty": "easy",
+  "topic": "politics",
+  "eventDate": "2026-07-20",
+  "sources": [
+   {
+    "url": "https://www.opb.org/article/2026/07/20/andy-burnham-succeeds-keir-starmer-as-the-u-k-s-7th-prime-minister-in-10-years/",
+    "publisher": "OPB"
+   }
+  ],
+  "checked": "2026-12-18"
+ }
+]

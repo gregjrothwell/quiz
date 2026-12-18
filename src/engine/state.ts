@@ -823,6 +823,77 @@ function partitionByAsked(
 }
 
 /**
+ * A round that walks its categories in a fixed order: Quiz of the Year, where
+ * the category is the month (`chronologicalOrder`).
+ *
+ * **Spread first, then order.** Each question comes from whichever category
+ * has given the fewest so far, ties settled by chance, until the round is
+ * full. Twenty from twelve months is every month once and eight of them twice,
+ * never three times; which eight changes round to round. The round is then
+ * sorted by the category's place in `order`, stably, so the shuffle within a
+ * month survives.
+ *
+ * Fresh questions are spent before any repeat, as in every other draw: the
+ * repeats are a second pass, oldest first within each category.
+ *
+ * `ramp` is played as `mixed`. The Ladder is not offered on these packs
+ * (`availableFor`), and a climb by level would undo the calendar anyway.
+ * Categories missing from `order` go after the last one, so a stray question
+ * is still asked rather than dropped.
+ */
+export function selectChronological(
+  pool: readonly SealedQuestion[],
+  count: number,
+  level: Level,
+  rng: Rng,
+  asked: ReadonlySet<string>,
+  order: readonly string[],
+): SealedQuestion[] {
+  const wanted = Math.max(0, count);
+  const eligible = level === 'mixed' || level === 'ramp' ? pool : pool.filter((q) => q.difficulty === level);
+  const { fresh, repeats } = partitionByAsked(eligible, asked);
+  const rank = (category: string): number => {
+    const index = order.indexOf(category);
+    return index === -1 ? order.length : index;
+  };
+
+  const picked: SealedQuestion[] = [];
+  const taken = new Map<string, number>();
+  const passes: [SealedQuestion[], (bucket: SealedQuestion[]) => SealedQuestion[]][] = [
+    [fresh, (bucket) => shuffle(bucket, rng)],
+    [repeats, (bucket) => bucket],
+  ];
+  for (const [questions, arrange] of passes) {
+    const buckets = new Map<string, SealedQuestion[]>();
+    for (const question of questions) {
+      const bucket = buckets.get(question.category) ?? [];
+      bucket.push(question);
+      buckets.set(question.category, bucket);
+    }
+    for (const [category, bucket] of buckets) buckets.set(category, arrange(bucket));
+
+    while (picked.length < wanted) {
+      const open = [...buckets.keys()].filter((category) => (buckets.get(category)?.length ?? 0) > 0);
+      if (open.length === 0) break;
+      // The category with the fewest so far, across both passes; ties by chance.
+      const least = Math.min(...open.map((category) => taken.get(category) ?? 0));
+      const tied = open.filter((category) => (taken.get(category) ?? 0) === least);
+      const category = tied[Math.min(tied.length - 1, Math.floor(rng() * tied.length))];
+      const next = category === undefined ? undefined : buckets.get(category)?.shift();
+      if (category === undefined || !next) break;
+      picked.push(next);
+      taken.set(category, (taken.get(category) ?? 0) + 1);
+    }
+    if (picked.length >= wanted) break;
+  }
+
+  return picked
+    .map((question, index) => ({ question, index }))
+    .sort((a, b) => rank(a.question.category) - rank(b.question.category) || a.index - b.index)
+    .map(({ question }) => question);
+}
+
+/**
  * Chooses which questions a round is made of, in the order they will be asked.
  * Returns fewer than `count` only when the pool genuinely cannot supply them.
  *
@@ -838,9 +909,11 @@ export function selectQuestions(
   level: Level = 'mixed',
   rng: Rng = Math.random,
   asked: ReadonlySet<string> = new Set(),
+  order: readonly string[] | null = null,
 ): SealedQuestion[] {
   const wanted = Math.max(0, count);
   if (wanted === 0) return [];
+  if (order !== null) return selectChronological(pool, wanted, level, rng, asked, order);
 
   const eligible = level === 'mixed' || level === 'ramp'
     ? pool
@@ -879,8 +952,9 @@ export function buildQuizQuestions(
   level: Level = 'mixed',
   rng: Rng = Math.random,
   asked: ReadonlySet<string> = new Set(),
+  order: readonly string[] | null = null,
 ): QuizQuestion[] {
-  return selectQuestions(pool, count, level, rng, asked).map((question) => {
+  return selectQuestions(pool, count, level, rng, asked, order).map((question) => {
     const built: QuizQuestion = {
       id: question.id,
       prompt: question.question,
