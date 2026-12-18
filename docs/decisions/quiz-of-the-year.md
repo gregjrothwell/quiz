@@ -1,7 +1,7 @@
 # Quiz of the Year 2026
 
 > **Owner: Greg Rothwell. Last updated: 18 December 2026. Budget: 250 lines.**
-> **Status: calls decided 18 December 2026; building.** Ticket PROJ-245. Counts in chat by default; Greg is not precious about blindness here (18 Dec).
+> **Status: live 18 December 2026** (#244, merge `637ccc6`, `index-DGl0RESh`; vault 167/167). Ticket PROJ-245. Counts in chat by default; Greg is not precious about blindness here (18 Dec).
 
 ## The ask
 
