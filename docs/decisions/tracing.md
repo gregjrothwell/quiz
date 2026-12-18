@@ -143,10 +143,28 @@ seen to fire. Checked: the workflow is `active` and on master since 17 Dec 19:57
 GitHub's docs show (`timezone:` beside `cron:`, re-read 18 Dec); githubstatus.com had no Actions incident
 on 17 or 18 Dec. Not known: whether the `timezone:` key or something account-wide is the cause.
 
+**Correction, 18 Dec 16:35:** "no schedule there has ever been seen to fire" compared against nothing:
+no other repository on the account has a scheduled workflow (every `.github/workflows` read).
+
 **Fix:** drop `timezone:`, keep the crons in UTC (GitHub's original form). UTC is London time until
 29 March 2027; from then the site check runs 09:07–19:07 UK and the summary 09:03. The workflow test now
 refuses a `timezone:` key. **Proof:** the first scheduled run after the merge. If none comes, the file was
 not the cause, and the alarm needs a sender outside GitHub's scheduler (the Mac's `launchd`, as freshness).
+
+**It did not work.** Live 14:26 (#247); the 15:07 and 16:07 UTC slots fired nothing either. Cause still
+unknown (default branch is master; Actions enabled; workflow `active`).
+
+**So the Mac mini starts them, 18 Dec 17:02** (Greg: "it's clearly not working", then "back at home").
+`launchd` in his login session runs [`docs/ops-mini/quiz-ops-dispatch.sh`](../ops-mini/quiz-ops-dispatch.sh),
+which calls `gh workflow run` as Greg: `com.gregrothwell.quiz-ops-site` weekdays 08:07–18:07 *UK* time (the
+mini is on Europe/London, so no March shift), `com.gregrothwell.quiz-ops-summary` Mondays 08:03. Copies of
+both plists sit beside the script; on the mini they live in `~/Library/LaunchAgents`, the script in
+`~/.local/bin`, the log in `~/Library/Logs/quiz-ops-dispatch.log`. Over ssh `gh` cannot reach the keychain
+and says it is signed out; from launchd it is signed in, with push. Proved through launchd itself:
+site 50344768409 green, summary 50344768401 green, and site at `…/quiz-does-not-exist/` 50344985852 red
+("answered HTTP 404"), started by `gregjrothwell`, so its email goes to Greg. **Not covered:** a failed
+dispatch only reaches the mini's log, and nothing notices the mini being off. The `schedule:` lines stay:
+if GitHub ever starts firing them, a slot runs twice, which is harmless.
 
 ### Greg's step — before going live
 
