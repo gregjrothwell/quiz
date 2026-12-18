@@ -24,6 +24,10 @@ down breaks every relative link in it**: fourteen were, repaired 21 September.
 *Six paragraphs of split history condensed to this on 21 September — process
 notes, not chronology; every entry they described is still listed below by date.*
 
+## 2026-12-18 — Live: freshness by level (#242, PROJ-244 Done)
+
+Greg: "go live". Merged `6ef3d10`; master CI green. Run from master: Best of British `0* / 1296 / 0*`, LOW. The Done job found PROJ-244 but has no Jira secrets (PROJ-72), so the ticket was moved by hand.
+
 ## 2026-12-18 — Built, not live: freshness by level (PROJ-244)
 
 Best of British said "Out of easy questions" while the 08:00 check called it fresh: 1,306 unseen, all medium. The table now counts easy/medium/hard; a level under one Ladder round, on a pack played as its own round, is LOW. Live run: Best of British the only row flagged — [`pack-freshness.md`](decisions/pack-freshness.md#ladder-levels--18-december-2026-proj-244).
