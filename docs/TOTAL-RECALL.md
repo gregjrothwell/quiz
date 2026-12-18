@@ -28,6 +28,14 @@ notes, not chronology; every entry they described is still listed below by date.
 
 167 sourced, independently checked UK questions, a round that walks the months in order (no Ladder), a Christmas set. Research and checks by agents, every source fetched; a new rule: no prompt names a later answer. [`quiz-of-the-year.md`](decisions/quiz-of-the-year.md).
 
+## 2026-12-18 — Live: freshness by level (#242, PROJ-244 Done)
+
+Greg: "go live". Merged `6ef3d10`; master CI green. Run from master: Best of British `0* / 1296 / 0*`, LOW. The Done job found PROJ-244 but has no Jira secrets (PROJ-72), so the ticket was moved by hand.
+
+## 2026-12-18 — Built, not live: freshness by level (PROJ-244)
+
+Best of British said "Out of easy questions" while the 08:00 check called it fresh: 1,306 unseen, all medium. The table now counts easy/medium/hard; a level under one Ladder round, on a pack played as its own round, is LOW. Live run: Best of British the only row flagged — [`pack-freshness.md`](decisions/pack-freshness.md#ladder-levels--18-december-2026-proj-244).
+
 ## 2026-12-17 — Live: the ops job (#239, tracing PR 1)
 
 Greg ran the `ops-reader` step, then "go live". Merged `3080544`; no site change (gh-pages `f67fa80`). Dispatched on master: site green, a dead address red, summary green as keyless `ops-reader`. Owed: the first scheduled runs (Fri 08:07, Mon 08:03) and Greg's word that the red run's email arrived. `ops-reader`'s write refusal rests on its role, not a test — [`tracing.md`](decisions/tracing.md#live-17-december-2026).
@@ -80,17 +88,11 @@ Greg asked for the trade-offs, then took all four calls as recommended. The move
 
 Greg asked for a full production review. Measured live: 115 real rounds since 9 Sep, Random Round 36; about 44% of questions answered came from iTunes or TMDB; Jigsaw played once, the Slop Cannon never; the free plan caps the project at about 16 rooms at once. Greg answered all 27 calls: licensed rounds out of the public game with no enquiries; groups owned by a signed-in host, players anonymous; per-group rolling seasons; the office's asked history migrated; Blaze at the first public link; he owns content and stops playing blind (the rule holds until he says so). Six phases, PROJ-226–231; dated checks PROJ-232 (26 Jan) and PROJ-233 (1 Mar). D25's move to Cloudflare in phase 1 clashes with `cloudflare-move.md` (identity is per address): amendment proposed. [`public-launch.md`](decisions/public-launch.md).
 
-## 2026-12-15 — Live: #223 (gh-pages `028309b`): early reveal and the boot, long answers, Random Round's eight
+## 2026-12-15 — archived, one line each
 
-On Greg's "go live". First CI run failed one spec still voting for the retired Sleeves card (fixed, `bd60c8c`); auto-merge then merged `62159cc` at 12:28:35Z. Rules published by CI; live `index-DKFI5LWZ` byte-identical to master; `check-rules` 177/0 with the six new checks; `rank-harness` green; `sync-harness 10` 10/10. PROJ-222/223/224 Done by hand (PROJ-76).
-
-## 2026-12-15 — Greg's calls: the boot, and Random Round's eight
-
-Answered on the calls page. **The boot**: the quizmaster taps a silent name twice; built as `benched` on the room (host-only, counted as in by the reveal rule), not a removal, which would drop their season points and be undone by an open tab — [`early-reveal.md`](decisions/early-reveal.md#the-boot--greg-15-dec-2026-let-quiz-master-boot-them). **Random Round**: Prices out; Theme Tunes, Name the Artist, General Knowledge, Fine Art in; weighted 4/4/4/2/2/2/1/1, every source once; a theme clip stops at 15s — [`random-round.md`](decisions/random-round.md).
-
-## 2026-12-15 — Built, not live: the early reveal, long answers that fit, Sleeves retired
-
-Greg: reveal as soon as everyone has locked in; a long answer hid the room's picks; too much scrolling, worst on picture rounds; drop the album round; rethink Random Round. **Early reveal** needs the rules: `locks/{questionId}` (own field, this opening's `openedAt`, only after your answer lands) and `windowClosed() || everyoneLocked()` — [`early-reveal.md`](decisions/early-reveal.md); 87% of 814 questions had every seat in, median 2.8s saved. **Layout:** prompt steps by length, picks on their own row, compact picture lecterns — [`long-answers.md`](decisions/long-answers.md). **Sleeves** retired (`RETIRED_PACK_IDS`); Random Round is five sources; Prices hits 32% inside it, near a blind 25% — Greg's call, [`random-round.md`](decisions/random-round.md).
+- **2026-12-15** — [Live: #223 (gh-pages `028309b`): early reveal and the boot, long answers, Random Round's eight](recall/2026-12.md#2026-12-15--live-223-gh-pages-028309b-early-reveal-and-the-boot-long-answers-random-rounds-eight)
+- **2026-12-15** — [Greg's calls: the boot, and Random Round's eight](recall/2026-12.md#2026-12-15--gregs-calls-the-boot-and-random-rounds-eight)
+- **2026-12-15** — [Built, not live: the early reveal, long answers that fit, Sleeves retired](recall/2026-12.md#2026-12-15--built-not-live-the-early-reveal-long-answers-that-fit-sleeves-retired)
 
 ## 2026-11-02 to 2026-11-27 — archived, one line each
 

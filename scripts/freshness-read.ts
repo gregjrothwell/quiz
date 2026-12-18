@@ -12,6 +12,7 @@ import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { Timestamp, type Firestore } from 'firebase-admin/firestore';
 import { liveSeason, type PackIds, type PlayedRound } from './freshness-core';
+import type { Difficulty } from '../src/questions/types';
 import { seatedNames, testRunOf } from '../src/engine/testRun';
 
 const PACKS = join(import.meta.dirname, '..', 'public', 'packs');
@@ -41,8 +42,12 @@ export async function publishedPacks(from: 'live' | 'local'): Promise<PackIds[]>
   const index = (await read('index.json')) as { id: string; title: string }[];
   return Promise.all(
     index.map(async ({ id, title }) => {
-      const pack = (await read(`${id}.json`)) as { questions: { id: string }[] };
-      return { id, title, ids: pack.questions.map((question) => question.id) };
+      const pack = (await read(`${id}.json`)) as { questions: { id: string; difficulty?: unknown }[] };
+      const levels: Record<string, Difficulty> = {};
+      for (const { id: question, difficulty } of pack.questions) {
+        if (difficulty === 'easy' || difficulty === 'medium' || difficulty === 'hard') levels[question] = difficulty;
+      }
+      return { id, title, ids: pack.questions.map((question) => question.id), levels };
     }),
   );
 }
