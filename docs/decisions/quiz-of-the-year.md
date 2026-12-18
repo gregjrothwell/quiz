@@ -164,7 +164,13 @@ gold light columns, a gold halo, a holly-green floor, and slow snow behind every
 - **Research and the check run in Sonnet agents**, one quarter each; the check fetches every source,
   fixes or cuts. January–March: 45 written, 2 cut for a spoiling report (before Greg said blindness
   is not precious), check 24 pass / 18 fixed / 1 cut, **42 left**. Log `.cache/quiz-of-the-year/`.
-- The e2e spec (`e2e/quiz-of-the-year.spec.ts`, shard 7) waits for the built pack.
+- **All four quarters checked**: Q1 42, Q2 45 (0 cut), Q3 41 (box-office run cut on review), Q4 39
+  (drought counties cut on review). **167 in the pack** (`b44c0d6`): January 15, February 13, March 14,
+  April–July 15 each, August 13, September 13, October 13, November 15, December 11. A test runs the
+  rules over the real files. Logs `.cache/quiz-of-the-year/check-q1…q4.json`.
+- **e2e** (`e2e/quiz-of-the-year.spec.ts`, shard 7) passed locally with random-round, house-round,
+  ladder-notice and smoke, 8/8; it failed with month order switched off in the deal.
+- **At go-live:** set the What's new date (`2026-12-21` placeholder) and `NEW_UNTIL` (go-live + 14).
 
 ## What is not covered
 

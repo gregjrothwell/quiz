@@ -1,6 +1,6 @@
 # TOTAL-RECALL
 
-> **Owner: Greg Rothwell. Last updated: 17 December 2026. Budget: 300 lines.**
+> **Owner: Greg Rothwell. Last updated: 18 December 2026. Budget: 300 lines.**
 
 The dated spine. Newest first, a few lines per entry. When one needs more room
 than that it moves to `decisions/<topic>.md` and the entry here keeps a pointer —
@@ -23,6 +23,10 @@ down breaks every relative link in it**: fourteen were, repaired 21 September.
 
 *Six paragraphs of split history condensed to this on 21 September — process
 notes, not chronology; every entry they described is still listed below by date.*
+
+## 2026-12-18 — Built, not live: Full Fat Quiz of the Year 2026 (PROJ-245)
+
+167 sourced, independently checked UK questions, a round that walks the months in order (no Ladder), a Christmas set. Research and checks by agents, every source fetched; a new rule: no prompt names a later answer. [`quiz-of-the-year.md`](decisions/quiz-of-the-year.md).
 
 ## 2026-12-17 — Live: the ops job (#239, tracing PR 1)
 
