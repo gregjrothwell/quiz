@@ -62,7 +62,7 @@ import { useHost } from './lib/useHost';
 import { useQuestionClock } from './lib/useQuestionClock';
 import { useRoom } from './lib/useRoom';
 import { useStandoff } from './lib/useStandoff';
-import type { PackId } from './questions/types';
+import { isFestivePack, type PackId } from './questions/types';
 import { Final } from './screens/Final';
 import { Landing } from './screens/Landing';
 import { Lobby } from './screens/Lobby';
@@ -928,7 +928,7 @@ function Game() {
   }
 
   return (
-    <Stage mood={room.phase}>
+    <Stage mood={room.phase} festive={isFestivePack(room.packId)}>
       {problem ? <p className="notice">{problem}</p> : null}
 
       {/* The quizmaster's lock, in every phase (PROJ-236): off by default (D39). */}

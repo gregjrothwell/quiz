@@ -1,47 +1,38 @@
 import { cleanup, render } from '@testing-library/react';
 import { afterEach, describe, expect, test } from 'vitest';
-import type { Phase } from '../engine/state';
+import { FESTIVE_PACKS, isFestivePack } from '../questions/types';
 import { Stage } from './Stage';
 
 afterEach(cleanup);
 
-// Omitted rather than passed as undefined: `mood` is optional, and the project
-// compiles with `exactOptionalPropertyTypes`.
-const wipeOn = (mood?: Phase): boolean =>
-  render(mood ? <Stage mood={mood}>content</Stage> : <Stage>content</Stage>).container.querySelector(
-    '.stage__wipe',
-  ) !== null;
+/* The Christmas set (Greg, 18 Dec 2026): Quiz of the Year only, styling only. */
+describe('Stage — the Christmas set', () => {
+  test('a festive round dresses the stage and lets it snow', () => {
+    const { container } = render(
+      <Stage mood="question" festive>
+        <p>Round</p>
+      </Stage>,
+    );
+    const stage = container.querySelector('.stage');
+    expect(stage?.getAttribute('data-season')).toBe('festive');
+    expect(container.querySelector('.snow')?.getAttribute('aria-hidden')).toBe('true');
+  });
 
-describe('the wipe between screens', () => {
-  test('crosses each screen that is a new screen', () => {
-    for (const mood of ['lobby', 'scoreboard', 'standoff', 'finished'] as const) {
-      expect(wipeOn(mood)).toBe(true);
-      cleanup();
+  test('every other stage is the studio as it was', () => {
+    const { container } = render(
+      <Stage mood="question">
+        <p>Round</p>
+      </Stage>,
+    );
+    expect(container.querySelector('.stage')?.hasAttribute('data-season')).toBe(false);
+    expect(container.querySelector('.snow')).toBeNull();
+  });
+
+  test('only Quiz of the Year is festive', () => {
+    expect(FESTIVE_PACKS).toEqual(['year-2026']);
+    expect(isFestivePack('year-2026')).toBe(true);
+    for (const id of ['general-knowledge', 'random', 'screens', null, undefined]) {
+      expect(isFestivePack(id)).toBe(false);
     }
-  });
-
-  test('never crosses the question or the reveal', () => {
-    // #then the clock and the drum roll keep the stage to themselves
-    expect(wipeOn('question')).toBe(false);
-    cleanup();
-    expect(wipeOn('reveal')).toBe(false);
-  });
-
-  test('stays off every screen outside a room', () => {
-    expect(wipeOn(undefined)).toBe(false);
-  });
-
-  test('crosses again when the screen changes', () => {
-    // #given the standings
-    const { container, rerender } = render(<Stage mood="scoreboard">content</Stage>);
-    const first = container.querySelector('.stage__wipe');
-
-    // #when the round moves on to the final
-    rerender(<Stage mood="standoff">content</Stage>);
-
-    // #then it is a fresh element, so its animation plays again
-    const second = container.querySelector('.stage__wipe');
-    expect(second).not.toBeNull();
-    expect(second).not.toBe(first);
   });
 });

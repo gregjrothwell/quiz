@@ -33,7 +33,7 @@ import { updatesNotice, updatesSeen, UPDATES, type UpdatesNotice } from '../lib/
 import { DURATION_CHOICES, LEVELS, type Level, type RoomState } from '../engine/state';
 import { isNewMode, isNewRound, todayIso, type LobbyMode } from '../questions/newRounds';
 import { FEATURED_PACK, shelvePacks } from '../questions/shelves';
-import { fixedDurationFor, packNeedsSound, type PackId, type PackSummary } from '../questions/types';
+import { fixedDurationFor, isFestivePack, packNeedsSound, type PackId, type PackSummary } from '../questions/types';
 
 /**
  * The modes with a button behind Change on every pack, so a new one can be
@@ -932,6 +932,7 @@ function packClass(id: PackId, leading: PackId[], browsing: PackId | null): stri
   return [
     'pack',
     id === FEATURED_PACK ? 'pack--feature' : null,
+    isFestivePack(id) ? 'pack--festive' : null,
     leading.includes(id) ? 'pack--leading' : null,
     browsing === id ? 'pack--browsing' : null,
   ]

@@ -117,6 +117,17 @@ export const CHRONOLOGICAL_PACKS: Partial<Record<string, readonly string[]>> = {
   'year-2026': MONTH_NAMES,
 };
 
+/**
+ * Packs played on the Christmas set: warm lights and slow snow on the stage,
+ * and a festive card in the lobby. Greg, 18 December 2026, for Quiz of the
+ * Year ("some christmas styling"). Styling only: nothing about the round.
+ */
+export const FESTIVE_PACKS: readonly string[] = ['year-2026'];
+
+export function isFestivePack(id: string | null | undefined): boolean {
+  return id != null && FESTIVE_PACKS.includes(id);
+}
+
 /** The order a pack's rounds walk, or null for a pack drawn as usual. */
 export function chronologicalOrder(packId: string): readonly string[] | null {
   return CHRONOLOGICAL_PACKS[packId] ?? null;

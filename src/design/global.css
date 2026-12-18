@@ -5536,3 +5536,82 @@ select.input option {
     order: 1;
   }
 }
+
+/* ── The Christmas set ──────────────────────────────────────────────────────
+   Full Fat Quiz of the Year (`isFestivePack`, Greg, 18 Dec 2026). The studio
+   keeps its shape — wall, halo, beams — and changes its gels: holly green on
+   the floor, berry red and gold in the columns, a warm halo, and slow snow in
+   front of the wall and behind everything else. Text colours are untouched,
+   so every contrast the set already passes still holds.
+   ──────────────────────────────────────────────────────────────────────────── */
+.stage[data-season='festive'] {
+  background:
+    radial-gradient(90% 60% at 50% 115%, color-mix(in srgb, #1f7a43 42%, transparent), transparent 70%),
+    radial-gradient(120% 80% at 50% -10%, #5a1426 0%, #2a0d1c 42%, var(--night) 80%);
+}
+
+.stage[data-season='festive']::before {
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0 38px,
+    color-mix(in srgb, #e0313f 24%, transparent) 38px 42px,
+    transparent 42px 78px,
+    color-mix(in srgb, #f4c64e 18%, transparent) 78px 82px
+  );
+}
+
+.stage[data-season='festive']::after {
+  border-color: color-mix(in srgb, #f4c64e 45%, transparent);
+  box-shadow:
+    0 0 70px 12px color-mix(in srgb, #f4c64e 16%, transparent),
+    inset 0 0 70px 8px color-mix(in srgb, #e0313f 12%, transparent);
+  background: radial-gradient(60% 60% at 50% 100%, color-mix(in srgb, #f4c64e 12%, transparent), transparent 70%);
+}
+
+/* Two sizes of flake on two tiles that fall at different speeds, so the
+   repeat never lines up. Behind the content (z-index), never in the way. */
+.snow {
+  position: absolute;
+  inset: -60px 0 0 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.55;
+  background-image:
+    radial-gradient(circle at 20% 30%, #fff 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 70% 60%, #fff 0 1px, transparent 2px),
+    radial-gradient(circle at 45% 85%, #fff 0 2px, transparent 3px),
+    radial-gradient(circle at 85% 15%, #fff 0 1px, transparent 2px),
+    radial-gradient(circle at 10% 70%, #fff 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 60% 40%, #fff 0 1px, transparent 2px);
+  /* Sizes that share no factor, so the flakes do not line up in a grid. */
+  background-size: 173px 197px, 139px 151px, 263px 241px, 109px 127px, 211px 223px, 97px 113px;
+  animation: snow-fall 22s linear infinite;
+}
+
+@keyframes snow-fall {
+  from {
+    background-position: 0 0, 0 0, 0 0, 0 0, 0 0, 0 0;
+  }
+  to {
+    background-position: 30px 197px, -20px 302px, 40px 241px, -10px 381px, 25px 223px, -15px 339px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snow {
+    animation: none;
+  }
+}
+
+/* The lobby card: a candy-stripe lit edge and a red-and-green wash. */
+.pack--festive {
+  background:
+    radial-gradient(120% 140% at 0% 0%, color-mix(in srgb, #e0313f 34%, transparent), transparent 60%),
+    radial-gradient(120% 140% at 100% 100%, color-mix(in srgb, #1f7a43 38%, transparent), transparent 60%),
+    linear-gradient(180deg, var(--panel-hi), var(--panel));
+  border-color: color-mix(in srgb, #f4c64e 45%, var(--edge));
+}
+
+.pack--festive::after {
+  --lit-edge-fill: repeating-linear-gradient(135deg, #e0313f 0 10px, #fff 10px 20px);
+}
