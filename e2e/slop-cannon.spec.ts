@@ -11,11 +11,13 @@ import {
 import { Timestamp as AdminTimestamp } from 'firebase-admin/firestore';
 
 import { errorDoc, NO_ROOM } from '../src/engine/clientError';
+import { reportDoc } from '../src/engine/problemReport';
 import { reduce } from '../src/engine/reducer';
 import { randomRoomCode } from '../src/engine/roomCode';
 import { createRoom } from '../src/engine/state';
 import { readCannonKillSwitch, verdictRef, writeCannonVerdict } from '../src/lib/cannon';
 import { writeClientError } from '../src/lib/clientErrors';
+import { writeProblemReport } from '../src/lib/problemReports';
 import { toPersisted } from '../src/lib/roomDoc';
 import { chaserNew, playToFinal, readRoom, startRound, twoSeats, uidOf } from './cannonRounds';
 import { isolateFiles } from './isolate';
@@ -83,6 +85,51 @@ test('A4 deny: no uid riding along, nothing unbounded, no client time, no read, 
   expect(await denied(liteGet(liteDoc(p.lite, 'clientErrors', kept.id)))).toBe(true);
   expect(await denied(updateDoc(doc(p.db, 'clientErrors', kept.id), { message: 'rewritten' }))).toBe(true);
   expect(await denied(deleteDoc(doc(p.db, 'clientErrors', kept.id)))).toBe(true);
+  await p.close();
+});
+
+/*
+  "Report a problem" (PROJ-242 PR 2, B2; docs/decisions/tracing.md). The
+  beacon's terms, so its cases sit beside the beacon's: allow first, through
+  the client's own functions.
+*/
+test('B2 allow: a player files a problem report, as the client builds it', async () => {
+  const p = await player();
+  const filed = reportDoc(
+    { room: 'B498QZ', phase: 'finished', error: 'Missing or insufficient permissions.' },
+    'e2e: B2 allow',
+    'index-e2e',
+    'linux',
+  );
+  await writeProblemReport(p.lite, filed);
+
+  const kept = (await admin().collection('problemReports').where('note', '==', 'e2e: B2 allow').get()).docs;
+  expect(kept).toHaveLength(1);
+  expect(kept[0]?.data()).toMatchObject({ ...filed });
+  expect(kept[0]?.data()['at']).toBeInstanceOf(AdminTimestamp);
+  expect(Object.keys(kept[0]?.data() ?? {})).not.toContain('uid');
+  await p.close();
+});
+
+test('B2 deny: no uid, nothing unbounded, no stray key, no client time, no read, update or delete', async () => {
+  const p = await player();
+  const filed = reportDoc({ room: null, phase: null, error: null }, '', 'index-e2e', 'linux');
+  const rows = collection(p.lite, 'problemReports');
+  const at = liteServerTimestamp();
+
+  expect(await denied(addDoc(rows, { ...filed, uid: p.uid, at }))).toBe(true);
+  expect(await denied(addDoc(rows, { ...filed, note: 'x'.repeat(201), at }))).toBe(true);
+  expect(await denied(addDoc(rows, { ...filed, error: 'x'.repeat(301), at }))).toBe(true);
+  expect(await denied(addDoc(rows, { ...filed, name: 'Jo', at }))).toBe(true);
+  expect(await denied(addDoc(rows, { ...filed, phase: 'warming-up', at }))).toBe(true);
+  expect(await denied(addDoc(rows, { ...filed, at: LiteTimestamp.fromMillis(0) }))).toBe(true);
+
+  await writeProblemReport(p.lite, { ...filed, note: 'e2e: B2 deny' });
+  const [kept] = (await admin().collection('problemReports').where('note', '==', 'e2e: B2 deny').get()).docs;
+  if (!kept) throw new Error('the allow write in the deny case did not land');
+  expect(await denied(liteGet(liteDoc(p.lite, 'problemReports', kept.id)))).toBe(true);
+  expect(await denied(updateDoc(doc(p.db, 'problemReports', kept.id), { note: 'rewritten' }))).toBe(true);
+  expect(await denied(deleteDoc(doc(p.db, 'problemReports', kept.id)))).toBe(true);
   await p.close();
 });
 
@@ -164,7 +211,7 @@ test('D3 allow, then deny: one Keep or Bin per player per shot per round, as you
 });
 
 
-test('the whole path: a shot and Mr Fries, in the lobby, on the standings, kept, Keep / Bin on Final, and a beacon row', async ({ browser }) => {
+test('the whole path: a shot and Mr Fries, in the lobby, on the standings, kept, Keep / Bin on Final, and a beacon row and a problem report', async ({ browser }) => {
   test.setTimeout(420_000);
 
   const { host, other: bea, code } = await twoSeats(browser);
@@ -227,4 +274,19 @@ test('the whole path: a shot and Mr Fries, in the lobby, on the standings, kept,
   );
   expect(beaconed.docs[0]?.data()).toMatchObject({ source: 'error', room: code, phase: 'finished', gameId: finished.gameId });
   expect(String(beaconed.docs[0]?.data()['build'])).toMatch(/^index-/);
+
+  // PROJ-242 B1: the same player reports a problem from the final screen. It
+  // carries the room, the screen and the error the page just caught.
+  await bea.getByRole('button', { name: 'Report a problem' }).click();
+  await bea.getByLabel(/what went wrong/i).fill('e2e: froze on Final');
+  await bea.getByRole('button', { name: 'Send' }).click();
+  await expect(bea.locator('.report-problem[role="status"]')).toContainText('Sent');
+  const reported = await until(
+    () => admin().collection('problemReports').where('note', '==', 'e2e: froze on Final').get(),
+    (snapshot) => snapshot.size === 1,
+  );
+  expect(reported.docs[0]?.data()).toMatchObject({ room: code, phase: 'finished', error: 'e2e: uncaught on Final' });
+  expect(String(reported.docs[0]?.data()['build'])).toMatch(/^index-/);
+  // B3: this tab now waits ten minutes, across a reload.
+  expect(await bea.evaluate(() => sessionStorage.getItem('quiz.problemReportAt'))).not.toBeNull();
 });

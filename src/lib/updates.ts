@@ -21,6 +21,7 @@ export const UPDATES: readonly Update[] = [
     date: '2026-12-18',
     lines: [
       'New for Christmas: the Full Fat Quiz of the Year 2026. 167 questions on the year we had, from January to mid-December, asked a month at a time in order, on a Christmas set. It is the first card in the lobby.',
+      'Something gone wrong? There is a Report a problem button at the end of a round and under any error message. Add a line if you like. It sends the room and the screen you were on, not your name.',
     ],
   },
   {

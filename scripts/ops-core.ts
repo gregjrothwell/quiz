@@ -11,7 +11,7 @@
  * with addresses taken out, inside a code span that renders no link, cut short.
  */
 
-import { PROBE_MESSAGE, type ErrorRow } from './error-report';
+import { PROBE_MESSAGE, realReports, type ErrorRow, type ReportRow } from './error-report';
 import type { FreshnessRow } from './freshness-core';
 import { buildFrom } from '../src/engine/clientError';
 
@@ -238,6 +238,8 @@ export function summarise(input: {
   rounds: readonly WeekRound[];
   titles: Readonly<Record<string, string>>;
   errors: readonly ErrorRow[];
+  /** `problemReports` since the week began (or earlier: filtered here). */
+  reports: readonly ReportRow[];
   freshness: readonly FreshnessRow[];
   season: string;
   vault: VaultSeed | null;
@@ -275,7 +277,23 @@ export function summarise(input: {
   if (fresh.length > 0) alerts.push(`${fresh.length} error kind(s) not seen in the ${HISTORY_DAYS} days before this week`);
   lines.push('- Rooms and messages in full: `npm run read-errors -- --since 7d` on the Mac.');
 
-  lines.push('', '#### Problem reports', '- Not built yet: the button is PROJ-242\'s second PR.');
+  /*
+    Problem reports (B1–B3). A count, the screens and the builds: never the
+    note, the room or the last error, because the note is a player's own words
+    and this log is public. Any report is red (A4): somebody said so.
+  */
+  const week = realReports(input.reports.filter((report) => report.at >= weekStart));
+  lines.push('', '#### Problem reports');
+  if (week.reports.length === 0) {
+    lines.push('- None.');
+  } else {
+    const phases = [...new Set(week.reports.map((report) => report.phase ?? 'no room'))].join('/');
+    const builds = new Set(week.reports.map((report) => report.build)).size;
+    lines.push(`- ${week.reports.length} report(s) · ${phases} · ${builds} build(s).`);
+    lines.push('- What they said: `npm run read-errors -- --since 7d` on the Mac.');
+    alerts.push(`${week.reports.length} problem report(s) from players`);
+  }
+  if (week.probes > 0) lines.push(`- ${week.probes} \`check-rules\` probe report(s) left out.`);
 
   const short = shortRunway(freshness, runwayWeeks);
   lines.push('', `#### Packs under ${runwayWeeks} weeks' runway (${season}, at the last fortnight's rate)`);

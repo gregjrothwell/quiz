@@ -34,13 +34,14 @@ import { appendFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { initializeApp } from 'firebase-admin/app';
 import { Timestamp, getFirestore } from 'firebase-admin/firestore';
-import { parseErrorRow, type ErrorRow } from './error-report';
+import { parseErrorRow, parseReportRow, type ErrorRow, type ReportRow } from './error-report';
 import { WINDOW_DAYS, freshness } from './freshness-core';
 import { currentAsked, keptRounds, publishedPacks } from './freshness-read';
 import {
   HISTORY_DAYS,
   RUNWAY_WEEKS,
   SITE,
+  WEEK_MS,
   assetsIn,
   judgeSite,
   summarise,
@@ -117,13 +118,19 @@ async function summary(): Promise<boolean> {
   const db = getFirestore(initializeApp({ projectId }, 'ops'));
   const now = Date.now();
 
-  const [packs, { season, asked }, rounds, errorDocs, seed] = await Promise.all([
+  const [packs, { season, asked }, rounds, errorDocs, reportDocs, seed] = await Promise.all([
     publishedPacks('live'),
     currentAsked(db),
     keptRounds(db, now - WINDOW_DAYS * 86_400_000),
     db.collection('clientErrors').where('at', '>=', Timestamp.fromMillis(now - (HISTORY_DAYS + 7) * 86_400_000)).get(),
+    db.collection('problemReports').where('at', '>=', Timestamp.fromMillis(now - WEEK_MS)).get(),
     db.collection('ops').doc('vault-seed').get(),
   ]);
+  const reports: ReportRow[] = reportDocs.docs.flatMap((snapshot) => {
+    const data = snapshot.data();
+    const row = parseReportRow(data, data['at'] instanceof Timestamp ? data['at'].toMillis() : null);
+    return row ? [row] : [];
+  });
 
   const errors: ErrorRow[] = errorDocs.docs.flatMap((snapshot) => {
     const data = snapshot.data();
@@ -143,6 +150,7 @@ async function summary(): Promise<boolean> {
     rounds,
     titles: Object.fromEntries(packs.map((pack) => [pack.id, pack.title])),
     errors,
+    reports,
     freshness: freshness({ packs, asked, rounds, now }),
     season,
     vault,
