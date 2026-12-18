@@ -1,7 +1,7 @@
 # Quiz of the Year 2026
 
 > **Owner: Greg Rothwell. Last updated: 18 December 2026. Budget: 250 lines.**
-> **Status: draft spec, Greg's calls open.** Nothing built. Ticket PROJ-245.
+> **Status: calls decided 18 December 2026; building.** Ticket PROJ-245. Blind: counts and slugs only.
 
 ## The ask
 
@@ -58,7 +58,7 @@ check of every question before the PR. That is most of the effort, not the code.
 
 ### What is in it — a starting mix, per month
 
-About ten a month. Shares are a target, not a quota; a month gets what it actually had.
+Fifteen a month. Shares are a target, not a quota; a month gets what it actually had.
 
 | Topic | Share | For example |
 |---|---|---|
@@ -77,7 +77,7 @@ The examples are the *kind* of thing, chosen before any research and kept vague 
 call 2 is answered, nothing that could be an answer goes in this file.
 
 **Out:** tragedies and disasters with casualties; crimes with victims; anything still before a
-court; deaths unless call 7 says otherwise; anything whose month is ambiguous (announced in one,
+court; a death's cause or circumstances (deaths are in, call 7); anything whose month is ambiguous (announced in one,
 happened in another — the question names which); anything a source and a second source disagree on.
 
 ## How it is built
@@ -85,9 +85,10 @@ happened in another — the question names which); anything a source and a secon
 1. **Events first, per month, with sources.** Wikipedia's "2026 in the United Kingdom" is an index,
    never the only source. Every question cites at least one news organisation or official body
    (BBC, gov.uk, Official Charts, BAFTA, a governing body) and records the date it was checked.
-2. **Questions from the events**, into `scripts/hand-year-data.ts`: `year-001` slugs (numbers, so a
-   test failure cannot spoil anything, as Blankety Blank does), month, question, answer, three wrong
-   options, level, topic, event date, sources, date checked. A writer script makes
+2. **Questions from the events**, into `scripts/year-2026/01.json` … `12.json` (`YearEntry`,
+   `scripts/year-data.ts`): `y26-MM-NN` slugs (numbers, so a test failure cannot spoil anything, as
+   Blankety Blank does), question, answer, three wrong options, level, topic, event date, sources,
+   date checked. `npx tsx scripts/year-data.ts` prints counts and problems by slug only. A writer script makes
    `public/packs/year-2026.json` (sealed) and `content/answers/year-2026.json`, the
    questions-as-data path ([`questions-as-data.md`](questions-as-data.md)): CI seeds the vault on merge.
 3. **An independent check of every question** by a fresh agent with the data file and the sources
@@ -102,7 +103,7 @@ happened in another — the question names which); anything a source and a secon
 
 | | Criterion | Proved by |
 |---|---|---|
-| A1 | The pack holds the agreed size (call 4), at least 8 a month January to November, at least 4 in December, each month with an easy and a hard | Unit test on the data file |
+| A1 | 180 written (15 a month); after the check's cuts at least 12 a month January to November and 4 in December, each month with an easy and a hard | Unit test on the data files |
 | A2 | Every question carries an event date in 2026 in its own month, at least one source that is not Wikipedia, and a checked date | Unit test |
 | A3 | Every question passed the independent check; the cut ones are gone | The check's log in `.cache/quiz-of-the-year/`, counts in the PR |
 | A4 | A round on this pack plays January first and December last, spread: at 20, all twelve months, none more than twice | Engine unit tests, on a synthetic pack |
@@ -119,28 +120,31 @@ happened in another — the question names which); anything a source and a secon
 ## Cost and time
 
 - **Reads:** the same as any pack of the same round length ([`cost.md`](cost.md)).
-- **Time:** the research and the check are the bulk: roughly a long session for 120 sourced
+- **Time:** the research and the check are the bulk: roughly a long session for 180 sourced
   questions and their check, if web search behaves. The engine change and the pack plumbing are
   well under a session. One PR, since it is one feature (house rule, 22 Oct).
-- **Shelf life:** about four weeks of play, then it retires (call 9). A 2027 edition is the same
+- **Shelf life:** about four weeks of fresh play, then it stays as an archive pack (call 9). A 2027 edition is the same
   pipeline with a new data file, which also fits the public edition's Christmas 2027 push (D30,
   [`public-launch.md`](public-launch.md)): plain-text news questions are not licensed content.
 
-## Greg's calls
+## Greg's calls — decided 18 December 2026
 
-| | Call | Options | Recommended |
-|---|---|---|---|
-| 1 | When is it first played? | Christmas week (which day?) · first week of January | Sets the cut-off and whether there is time. Unknown, so asked first |
-| 2 | Blind or not? | Blind: nobody human sees it before the room, counts only in chat · Not blind: Greg reviews it all and plays knowing it · A colleague who is not playing reviews it | Blind, plus the independent check, plus the question vote as the backstop. Nothing shown until this is answered |
-| 3 | Name | "Full Fat Quiz of the Year 2026" · "2026: The Year in Questions" · other | "Full Fat Quiz of the Year". Channel 4's show is *The Big Fat Quiz of the Year*, so "Big Fat" is theirs; a public edition would want a name of its own |
-| 4 | Size | 72 (6 a month) · **120 (10 a month)** · 180 (15 a month) | 120: six fresh rounds of 20, enough for Christmas week and January at two rounds a day shared with other packs |
-| 5 | Order | **Month by month** (engine change) · shuffled, month chip only (no engine change, faster) | Month by month: it is what was asked for |
-| 6 | Round length | The lobby's 10–25 as now · default to 25 on this pack | As now. 25 is there for a full-fat round; nothing forces it |
-| 7 | Deaths | Out · notable deaths, plainly worded | Out: an office round at Christmas |
-| 8 | Ladder on this pack | **Not offered** · climbs within each month | Not offered: a climb and a calendar fight |
-| 9 | After January | Retire on 31 January 2027 · keep as an archive pack | Retire: the 2027 edition replaces it |
-| 10 | Lobby | First on the show shelf · the featured card until it retires (Random Round goes back after) | First on the show shelf |
-| 11 | The story and A1–A10 | Approve · change | — |
+Page: https://claude.ai/artifact/DaJfTyGjBUHwLE655LQE3E (private). Reply pasted from its bar, so its
+Copy button worked for Greg in claude.ai.
+
+| | Call | Decided |
+|---|---|---|
+| 1 | When first played | **Christmas week.** The day was meant for the note and came through empty: asked again. Cut-off is the research date (`YEAR_CUTOFF`, `scripts/year-data.ts`) until then |
+| 2 | Blind or not | **Blind.** No question, option, event or source in chat, docs, commits or the PR: counts and slugs only. Research and the check run in agents, out of the transcript |
+| 3 | Name | **Full Fat Quiz of the Year 2026** |
+| 4 | Size | **180, 15 a month** (not the recommended 120). Floor after the check's cuts: 12 a month January to November, 4 in December |
+| 5 | Order | Month by month (engine change) |
+| 6 | Round length | The lobby's choice, as now |
+| 7 | Deaths | **In, plainly worded** (not the recommendation): at most one a month, never the cause or circumstances |
+| 8 | Ladder on this pack | Not offered |
+| 9 | After January | **Kept as an archive pack** (not retired) |
+| 10 | Lobby | First on the show shelf |
+| 11 | Story and A1–A10 | Approved |
 
 ## What is not covered
 
