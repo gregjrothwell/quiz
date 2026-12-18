@@ -24,8 +24,11 @@ name: Ops — site
 
 on:
   schedule:
+    # UTC, no `timezone:` key. With `timezone: Europe/London` the documented
+    # shape was accepted and never fired: 0 of 6 slots on 18 December 2026,
+    # no GitHub incident (docs/decisions/tracing.md, "Never fired"). UTC is
+    # London until 29 March 2027; in summer this runs 09:07-19:07 UK.
     - cron: '7 8-18 * * 1-5'
-      timezone: Europe/London
   workflow_dispatch:
     inputs:
       site:
