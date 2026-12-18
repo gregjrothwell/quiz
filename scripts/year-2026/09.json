@@ -41,7 +41,7 @@
  },
  {
   "slug": "y26-09-03",
-  "question": "Summer 2026 became the UK's hottest on record. Which summer, at 16.1°C, held the record before?",
+  "question": "Summer 2026 was the UK's hottest on record. Which year's summer held the record before, at 16.1°C?",
   "correct": "2025",
   "incorrect": [
    "2022",
@@ -84,8 +84,8 @@
   "question": "What did MPs reject by 286 votes to 270?",
   "correct": "Legalising assisted dying",
   "incorrect": [
-   "Lowering the voting age to 15",
-   "A four-day working week",
+   "Banning social media for under-16s",
+   "A ban on smoking in pub gardens",
    "Making voting compulsory"
   ],
   "difficulty": "medium",
@@ -106,7 +106,7 @@
   "incorrect": [
    "Islington North",
    "Hampstead and Highgate",
-   "Camden Town"
+   "Hackney South and Shoreditch"
   ],
   "difficulty": "medium",
   "topic": "politics",
@@ -125,8 +125,8 @@
   "correct": "Esther Rantzen",
   "incorrect": [
    "Anneka Rice",
-   "Floella Benjamin",
-   "Sue Lawley"
+   "Anne Diamond",
+   "Gloria Hunniford"
   ],
   "difficulty": "easy",
   "topic": "deaths",
@@ -155,13 +155,17 @@
    {
     "url": "https://www.harrypotter.com/news/first-cast-revealed-for-one-part-production-of-harry-potter-and-the-cursed-child",
     "publisher": "Harry Potter (official)"
+   },
+   {
+    "url": "https://www.timeout.com/london/news/the-two-part-version-of-harry-potter-and-the-cursed-child-is-set-to-close-in-londons-west-end-012826",
+    "publisher": "Time Out"
    }
   ],
   "checked": "2026-12-18"
  },
  {
   "slug": "y26-09-09",
-  "question": "Who joined Paul Hollywood on the Great British Bake Off judging panel, replacing Prue Leith?",
+  "question": "Who replaced Prue Leith alongside Paul Hollywood on the Bake Off judging panel when the new series began?",
   "correct": "Nigella Lawson",
   "incorrect": [
    "Mary Berry",
@@ -175,6 +179,10 @@
    {
     "url": "https://www.thepinknews.com/2026/09/07/bake-off-2026-date/",
     "publisher": "PinkNews"
+   },
+   {
+    "url": "https://www.channel4.com/press/news/bake-back",
+    "publisher": "Channel 4"
    }
   ],
   "checked": "2026-12-18"
@@ -190,7 +198,7 @@
   ],
   "difficulty": "medium",
   "topic": "viral",
-  "eventDate": "2026-09-15",
+  "eventDate": "2026-09-16",
   "sources": [
    {
     "url": "https://www.lbc.co.uk/news/uk/sleepy-village-of-piddington-votes-to-leave-the-uk-in-symbolic-referendum/",
@@ -215,6 +223,10 @@
    {
     "url": "https://news.stv.tv/world/natural-history-museum-to-reopen-hidden-gallery-closed-since-second-world-war",
     "publisher": "STV News"
+   },
+   {
+    "url": "https://www.timeout.com/london/news/i-took-a-first-look-at-the-reopened-natural-history-museum-gallery-that-was-shut-for-83-years-091526",
+    "publisher": "Time Out"
    }
   ],
   "checked": "2026-12-18"
@@ -233,8 +245,8 @@
   "eventDate": "2026-09-29",
   "sources": [
    {
-    "url": "https://www.aljazeera.com/news/2026/9/29/new-path-uks-burnham-promises-huge-expansion-of-public-services",
-    "publisher": "Al Jazeera"
+    "url": "https://www.gov.uk/government/news/prime-minister-andy-burnham-sets-out-plans-for-a-new-national-care-service",
+    "publisher": "GOV.UK"
    }
   ],
   "checked": "2026-12-18"

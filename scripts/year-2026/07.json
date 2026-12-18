@@ -161,7 +161,7 @@
  },
  {
   "slug": "y26-07-09",
-  "question": "The Bayeux Tapestry arrived in London on loan from France for the first time. Which museum is showing it?",
+  "question": "The Bayeux Tapestry arrived in England on loan from France. Which London museum is showing it?",
   "correct": "The British Museum",
   "incorrect": [
    "The V&A",
@@ -201,7 +201,7 @@
  },
  {
   "slug": "y26-07-11",
-  "question": "Which BBC stand-up showcase was axed after 22 years in a cost-cutting drive?",
+  "question": "Which BBC stand-up showcase was axed after 22 years?",
   "correct": "Live at the Apollo",
   "incorrect": [
    "Have I Got News for You",
@@ -270,11 +270,15 @@
   ],
   "difficulty": "medium",
   "topic": "tv",
-  "eventDate": "2026-07-28",
+  "eventDate": "2026-07-27",
   "sources": [
    {
     "url": "https://www.lbc.co.uk/news/entertainment/love-island-2026-winners-crowned-after-bombshell-filled-series-of-shock-twists/",
     "publisher": "LBC"
+   },
+   {
+    "url": "https://www.capitalfm.com/news/tv-film/love-island/2026-winners-lorenzo-and-julia/",
+    "publisher": "Capital FM"
    }
   ],
   "checked": "2026-12-18"
