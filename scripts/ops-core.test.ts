@@ -196,6 +196,8 @@ const fresh = (title: string, weeksLeft: number | null): FreshnessRow => ({
   playedRandom: 0,
   perWeek: 12.5,
   weeksLeft,
+  unseenByLevel: null,
+  shortLevels: [],
   low: false,
 });
 

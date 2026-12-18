@@ -9,12 +9,16 @@
  */
 
 import { RANDOM_SOURCES, randomQuotas } from '../src/engine/randomRound';
+import { rampPlan } from '../src/engine/state';
+import { DIFFICULTIES, type Difficulty } from '../src/questions/types';
 
 /** A published pack: its id, its title, and the ids of every question in it. */
 export interface PackIds {
   id: string;
   title: string;
   ids: string[];
+  /** Each question's level, by id. Left out, the row counts no levels. */
+  levels?: Record<string, Difficulty>;
 }
 
 /**
@@ -50,6 +54,15 @@ export interface FreshnessRow {
   perWeek: number;
   /** Unseen over {@link perWeek}, to one decimal place; null when nothing takes from it. */
   weeksLeft: number | null;
+  /** Unseen at each level; null when the pack was read without levels. */
+  unseenByLevel: Record<Difficulty, number> | null;
+  /**
+   * Levels with fewer unseen than one Ladder round of {@link roundLength} asks
+   * for ({@link rampPlan}), on a pack that has that level and played its own
+   * round in the window. Empty otherwise.
+   */
+  shortLevels: Difficulty[];
+  /** Under {@link LOW_BELOW} fresh rounds, or short of a level: either, on a played pack. */
   low: boolean;
 }
 
@@ -98,6 +111,24 @@ export function takenBy(round: PlayedRound): Taken[] {
   });
 }
 
+function countLevels(
+  ids: readonly string[],
+  levels: Record<string, Difficulty>,
+  seen: ReadonlySet<string>,
+): { size: Record<Difficulty, number>; unseen: Record<Difficulty, number> } {
+  const size: Record<Difficulty, number> = { easy: 0, medium: 0, hard: 0 };
+  const unseen: Record<Difficulty, number> = { easy: 0, medium: 0, hard: 0 };
+  for (const id of ids) {
+    const level = levels[id] ?? 'medium';
+    size[level] += 1;
+    if (!seen.has(id)) unseen[level] += 1;
+  }
+  return { size, unseen };
+}
+
+const joinLevels = (levels: readonly Difficulty[]): string =>
+  levels.length <= 1 ? (levels[0] ?? '') : `${levels.slice(0, -1).join(', ')} and ${levels[levels.length - 1]}`;
+
 /**
  * One row per pack, lowest first.
  *
@@ -115,6 +146,13 @@ export function takenBy(round: PlayedRound): Taken[] {
  * share.** A Random Round takes two or three from a source, and a median over
  * those and the pack's own rounds of 15 would call a round two questions long,
  * multiplying a pack's fresh rounds five times or more and silencing its alarm.
+ *
+ * **A pack can be low at one level with plenty left overall** (Greg, 18
+ * December 2026). Best of British had 1,306 unseen and The Ladder still said
+ * "Out of easy questions": every one of them was medium. A level is short when
+ * fewer are unseen than one Ladder round of this pack's length asks for. Only
+ * the pack's own rounds arm it: Random Round never climbs, and `games/` does
+ * not record which level a round was played at, so any own round counts.
  */
 export function freshness(input: {
   packs: PackIds[];
@@ -139,6 +177,11 @@ export function freshness(input: {
       const roundLength = median(own.map((entry) => entry.questions)) ?? DEFAULT_ROUND;
       const freshRounds = floorTenth(unseen / roundLength);
       const rate = mine.reduce((sum, entry) => sum + entry.questions, 0) / weeks;
+      const byLevel = pack.levels ? countLevels(pack.ids, pack.levels, seen) : null;
+      const plan = rampPlan(roundLength);
+      const shortLevels = byLevel && own.length > 0
+        ? DIFFICULTIES.filter((level) => byLevel.size[level] > 0 && byLevel.unseen[level] < plan[level])
+        : [];
       return {
         pack: pack.id,
         title: pack.title,
@@ -151,7 +194,9 @@ export function freshness(input: {
         playedRandom: mine.length - own.length,
         perWeek: Math.round(rate * 10) / 10,
         weeksLeft: rate > 0 ? floorTenth(unseen / rate) : null,
-        low: mine.length > 0 && unseen / roundLength < lowBelow,
+        unseenByLevel: byLevel?.unseen ?? null,
+        shortLevels,
+        low: (mine.length > 0 && unseen / roundLength < lowBelow) || shortLevels.length > 0,
       };
     })
     .sort((a, b) => a.freshRounds - b.freshRounds || a.pack.localeCompare(b.pack));
@@ -175,9 +220,23 @@ export function liveSeason(seasons: { season: string; latest: number }[]): strin
 export function notificationFor(rows: FreshnessRow[]): string | null {
   const low = rows.filter((row) => row.low);
   if (low.length === 0) return null;
-  return low
-    .map((row) => `${row.title}: ${row.unseen === 0 ? 'none fresh' : `${row.freshRounds} of a round`}`)
-    .join(' · ');
+  return low.map(describeLow).join(' · ');
+}
+
+function describeLow(row: FreshnessRow): string {
+  const parts: string[] = [];
+  if (row.unseen === 0) parts.push('none fresh');
+  else if (row.freshRounds < LOW_BELOW || row.shortLevels.length === 0) parts.push(`${row.freshRounds} of a round`);
+  if (row.shortLevels.length > 0 && row.unseen > 0) {
+    const out = row.shortLevels.filter((level) => row.unseenByLevel?.[level] === 0);
+    const short = row.shortLevels.filter((level) => !out.includes(level));
+    const ladder = [
+      ...(out.length > 0 ? [`out of ${joinLevels(out)}`] : []),
+      ...(short.length > 0 ? [`short of ${joinLevels(short)}`] : []),
+    ];
+    parts.push(`${ladder.join(', ')} for The Ladder`);
+  }
+  return `${row.title}: ${parts.join('; ')}`;
 }
 
 /** `YYYY-MM-DD` in the Mac's own time, which is Greg's. */

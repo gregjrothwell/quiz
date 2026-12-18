@@ -1,6 +1,6 @@
 # Pack freshness — knowing before a round is all repeats
 
-> **Owner: Greg Rothwell. Last updated: 27 November 2026. Budget: 250 lines.**
+> **Owner: Greg Rothwell. Last updated: 18 December 2026. Budget: 250 lines.**
 
 **Greg, 5 October 2026:** "we need a regular check for if question packs are
 exhausted to keep them fresh." On that day Catchphrase (30 of 30 asked) and
@@ -114,3 +114,26 @@ played now includes Random Rounds, so a pack used only that way can be flagged.
 Nothing else changed LOW: Fine Art (own rounds only) is LOW before and after. This
 fortnight held three Random Rounds; the four-week hand count behind PROJ-203 had ten, so
 per week moves with the window (Sleeves read about 7 a week there, 3.5 here).
+
+## Ladder levels — 18 December 2026 (PROJ-244)
+
+**Greg, 18 December:** Best of British warned "Out of easy questions" in The Ladder while
+that morning's check called it fresh. It was: 1,306 unseen, **every one medium** (0 of 54
+easy, 0 of 44 hard). The check counted a pack whole; The Ladder asks for about 30% easy
+and 30% hard (`rampPlan`).
+
+**Now** the table has easy, medium and hard unseen columns. A level is **short** — starred,
+the row LOW, the notification says "out of easy and hard for The Ladder" — when fewer are
+unseen than one Ladder round of this pack's own length asks for (5/5/5 at 15, 3/4/3 at 10),
+on a pack that **has** that level and played **its own** round in the window. Random Round
+never climbs, so its shares do not arm it; `games/` does not record which level a round was
+played at, so any own round does. Greg's calls: the fallback stays as it is (2a), more
+rated easy and hard questions later (3).
+
+**Live, 18 December 10:06**, `season-2`: Best of British **0\* / 1296 / 0\*, LOW**, the only
+row starred. Also out of a level but not armed, because only Random Round or nobody drew
+on them in the fortnight: Catchphrase easy 0, Sport hard 0, Name that Tune hard 0. Every
+other pack has a Ladder round of each level left. **Not covered:** whether a round was
+played as a Ladder at all, so a pack played only as Mixed can be flagged for a level it
+never needed.
+
