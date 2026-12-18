@@ -24,6 +24,10 @@ down breaks every relative link in it**: fourteen were, repaired 21 September.
 *Six paragraphs of split history condensed to this on 21 September — process
 notes, not chronology; every entry they described is still listed below by date.*
 
+## 2026-12-18 — Live: report a problem, ops schedules in UTC (#247, PROJ-242 Done)
+
+The ops site check never fired on schedule (0 of 6 slots; no schedule ever seen on the account), so `timezone:` went and the crons run in UTC. Then PR 2: a "Report a problem" button, a create-only `problemReports` rule, reports in `read-errors` and the Monday summary (counted, never printed). Greg: "go live". Merged `12e5f06`; live `index-BjcNxLrS`; `check-rules` both ways; allow case failed on master's rules first. [`tracing.md`](decisions/tracing.md).
+
 ## 2026-12-18 — Live: Full Fat Quiz of the Year 2026 (#244, PROJ-245 Done)
 
 Greg: "go live" (waited for the 13:00 usage reset). Merged `637ccc6`; master CI green; vault wrote 167, read back 167/167; live `index-DGl0RESh` and both pack files byte-identical to master's build. Done job has no Jira secrets (PROJ-76), ticket moved by hand.
@@ -80,16 +84,10 @@ Greg took all nine calls as recommended. **`check-rules`' own room had no host**
 
 Greg asked whether to wait for phase 1's rules work; recommended not, since master's lockfile reinstalled the vulnerable Vite in every fresh checkout and a bundler change beside the riskiest rules change gives two suspects. On his yes: merged `d57ef83` 18:51:37Z, rules republished unchanged, Pages 19:03:13Z; live `index-CBzWr_Ng`, 11/11 JS/CSS and `index.html` byte-identical; `rank-harness` green. Headless Chrome is refused by App Check on the live site (403 at the token exchange), so no browser seat; a visible window with the automation flag off was rightly refused as getting round bot detection. Same answer: the room lock defaults off (D39).
 
-## 2026-12-15 — Two editions: the office keeps its stack (D36–D38)
-
-Greg asked whether to keep the current stack for private games, and chose two editions of one codebase. The office keeps `quiz-d686e`, `gregjrothwell.github.io/quiz/` (served from a new public `gregjrothwell.github.io` repo once this one is private) and the licensed rounds, and gets each release a day before the public. The public edition is the same commit on a new Firebase project. This supersedes the office's move and handover (D35) and the licensed-round cut for the office; W5 becomes six-monthly; Apple's risk is now permanent for the office edition. [`public-launch.md`](decisions/public-launch.md#two-editions--greg-15-december-2026-evening).
-
-## 2026-12-15 — The site moves once, at phase 2 (D25 amended, D34, D35, D27)
-
-Greg asked for the trade-offs, then took all four calls as recommended. The move to Cloudflare happens at the start of phase 2 on the final name, flipping this repo private; joining the group is the handover (pick your name, a host confirms). No early split of the answers: 21 test files import one, which reverses the 25 Nov "C first". Paid-plan trigger: 25 groups we did not invite, each playing two weeks running, or a bill backstop. The review page had recommended phase 1 without carrying `cloudflare-move.md` forward. [`public-launch.md`](decisions/public-launch.md).
-
 ## 2026-12-15 — archived, one line each
 
+- **2026-12-15** — [Two editions: the office keeps its stack (D36–D38)](recall/2026-12.md#2026-12-15--two-editions-the-office-keeps-its-stack-d36d38)
+- **2026-12-15** — [The site moves once, at phase 2 (D25 amended, D34, D35, D27)](recall/2026-12.md#2026-12-15--the-site-moves-once-at-phase-2-d25-amended-d34-d35-d27)
 - **2026-12-15** — [Public launch: Greg's 27 calls become the plan of record (PROJ-225)](recall/2026-12.md#2026-12-15--public-launch-gregs-27-calls-become-the-plan-of-record-proj-225)
 - **2026-12-15** — [Live: #223 (gh-pages `028309b`): early reveal and the boot, long answers, Random Round's eight](recall/2026-12.md#2026-12-15--live-223-gh-pages-028309b-early-reveal-and-the-boot-long-answers-random-rounds-eight)
 - **2026-12-15** — [Greg's calls: the boot, and Random Round's eight](recall/2026-12.md#2026-12-15--gregs-calls-the-boot-and-random-rounds-eight)
